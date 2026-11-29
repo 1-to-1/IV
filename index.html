@@ -1,232 +1,89 @@
-from pathlib import Path
-
-html = r'''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08090b">
-<title>Community Modernization Grid | +1HP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b0d">
+<title>GROUNDZERO — Knowledge Architecture</title>
 <style>
-:root {
-  --obsidian:#08090b; --glass:rgba(19,21,25,.76); --glass2:rgba(12,14,17,.92);
-  --edge:rgba(232,226,210,.12); --gold:#d4af57; --gold2:#f1d68c;
-  --goldline:rgba(212,175,87,.52); --red:#c83b43; --redglow:rgba(200,59,67,.22);
-  --ivory:#eee9dd; --silver:#a6abb4; --muted:#727984;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--obsidian);color:var(--ivory);line-height:1.65;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 14% 8%,rgba(183,143,58,.08),transparent 36%),radial-gradient(ellipse at 90% 50%,rgba(110,20,28,.05),transparent 32%),linear-gradient(180deg,#101113,#060708 65%)}
-a{color:inherit}
-.container{width:min(1160px,calc(100% - 40px));margin-inline:auto}
-.trace-grid{position:absolute;inset:0;pointer-events:none;opacity:.25;overflow:hidden}
-.trace-grid svg{width:100%;height:100%;min-height:280px}
-.gold-stroke{stroke:var(--gold);stroke-width:1;fill:none}
-.red-stroke{stroke:var(--red);stroke-width:1.1;fill:none}
-header{position:relative;min-height:660px;display:flex;align-items:center;text-align:center;overflow:hidden;border-bottom:1px solid var(--goldline);background:linear-gradient(140deg,rgba(30,30,29,.6),rgba(8,9,11,.96) 72%)}
-header .hero{position:relative;z-index:2;padding:110px 0 90px}
-.brandline{display:inline-flex;align-items:center;gap:12px;color:var(--gold2);font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;margin-bottom:26px}
-.brandline:before,.brandline:after{content:"";height:1px;width:40px;background:var(--gold)}
-h1{font-size:clamp(2.2rem,6vw,4.6rem);line-height:1.1;letter-spacing:.065em;color:var(--gold2);font-weight:650;text-wrap:balance;text-shadow:0 0 30px rgba(212,175,87,.1)}
-.tagline{max-width:760px;margin:22px auto 0;color:var(--silver);font-size:clamp(1rem,2vw,1.25rem)}
-.hero-mark{width:min(560px,90%);height:145px;margin:35px auto 10px;position:relative}
-.hero-mark svg{width:100%;height:100%}
-.gold-path{stroke:var(--gold);fill:none;stroke-width:1.4;filter:drop-shadow(0 0 4px rgba(212,175,87,.25))}
-.red-path{stroke:var(--red);fill:none;stroke-width:1.2;filter:drop-shadow(0 0 3px var(--redglow))}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-top:28px;padding:13px 23px;text-decoration:none;background:linear-gradient(135deg,#d9b65e,#b68b38);color:#101010;border:1px solid var(--gold2);border-radius:5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;font-size:.82rem;transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 0 24px rgba(212,175,87,.2)}
-.btn .arrow{font-size:1.2rem}
-.btn.secondary{background:transparent;color:var(--gold2);border-color:var(--goldline)}
-nav{position:sticky;top:0;z-index:20;background:rgba(7,8,10,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--goldline)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:70px}
-.nav-brand{text-decoration:none;font-size:.8rem;font-weight:700;letter-spacing:.15em;color:var(--gold2)}
-.nav-links{display:flex;gap:28px;align-items:center}
-.nav-links a{text-decoration:none;color:var(--silver);font-size:.84rem;transition:color .2s}
-.nav-links a:hover{color:var(--gold2)}
-.menu-toggle{display:none;background:none;border:1px solid var(--goldline);color:var(--gold2);padding:8px 12px;border-radius:4px}
-section{position:relative;padding:85px 0}
-.section-kicker{color:var(--red);text-transform:uppercase;letter-spacing:.24em;font-size:.72rem;font-weight:700;margin-bottom:12px}
-.section-title{font-size:clamp(1.65rem,4vw,2.5rem);color:var(--gold2);letter-spacing:.045em;margin-bottom:20px}
-.section-intro{max-width:760px;color:var(--silver)}
-.mission-panel{position:relative;padding:45px;background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--goldline);border-radius:14px;box-shadow:inset 0 1px rgba(255,255,255,.04),0 24px 60px rgba(0,0,0,.3)}
-.mission-panel:after{content:"";position:absolute;left:0;top:28px;bottom:28px;width:2px;background:var(--red);box-shadow:0 0 12px var(--redglow)}
-.mission-panel p{max-width:850px;color:#c3c6cd;font-size:1.08rem}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:36px}
-.card{position:relative;min-height:230px;padding:30px;background:linear-gradient(145deg,rgba(35,37,40,.76),rgba(8,9,11,.94));backdrop-filter:blur(14px);border:1px solid var(--edge);border-radius:12px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
-.card:hover{transform:translateY(-4px);border-color:var(--goldline);box-shadow:0 12px 34px rgba(0,0,0,.4),0 0 18px rgba(212,175,87,.06)}
-.card:before{content:"";position:absolute;left:0;top:24px;bottom:24px;width:2px;background:var(--red);box-shadow:0 0 12px var(--redglow)}
-.card:after{content:"";position:absolute;left:0;top:24px;width:15px;height:15px;border-top:1px solid var(--red);border-right:1px solid var(--red)}
-.card-number{font-size:.72rem;color:var(--red);letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px}
-.card h3{font-size:1.2rem;color:var(--gold2);margin-bottom:10px;letter-spacing:.035em}
-.card p{color:#aeb3bc}
-.card-link{display:inline-block;margin-top:20px;color:var(--gold);text-decoration:none;font-size:.82rem;letter-spacing:.06em}
-.card-link:hover{color:var(--gold2)}
-.trace-divider{height:30px;margin:0 auto;width:min(1160px,calc(100% - 40px));border-top:1px solid var(--goldline);position:relative}
-.trace-divider:before{content:"";position:absolute;left:8%;top:-1px;width:80px;border-top:1px solid var(--red)}
-.trace-divider:after{content:"";position:absolute;right:12%;top:-5px;width:9px;height:9px;border:1px solid var(--gold);transform:rotate(45deg);background:var(--obsidian)}
-.feature-row{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
-.integrity-box{padding:30px;background:var(--glass2);border:1px solid var(--goldline);border-radius:12px;position:relative}
-.integrity-box .trace-label{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
-.integrity-box ul{list-style:none;display:grid;gap:13px}
-.integrity-box li{display:flex;gap:12px;color:#c1c5cc}
-.integrity-box li:before{content:"";width:7px;height:7px;margin-top:9px;background:var(--red);flex:0 0 7px;transform:rotate(45deg)}
-.join-panel{text-align:center;padding:48px 30px;background:linear-gradient(135deg,rgba(30,30,28,.8),rgba(8,9,11,.96));border:1px solid var(--goldline);border-radius:14px}
-.join-panel p{max-width:720px;margin:auto;color:var(--silver)}
-footer{border-top:1px solid var(--goldline);padding:35px 0;background:#070708;color:var(--silver);font-size:.85rem}
-.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.footer-brand{color:var(--gold2);letter-spacing:.12em;font-weight:700}
-.footer-note{color:var(--muted)}
-@media(max-width:760px){
- .nav-inner{min-height:64px}.menu-toggle{display:block}
- .nav-links{display:none;position:absolute;top:64px;left:0;right:0;padding:20px;background:rgba(7,8,10,.97);border-bottom:1px solid var(--goldline);flex-direction:column;align-items:flex-start}
- .nav-links.open{display:flex}
- header{min-height:560px}.hero-mark{height:105px}
- section{padding:62px 0}.grid{grid-template-columns:1fr}
- .feature-row{grid-template-columns:1fr}.mission-panel{padding:30px 24px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+:root{--bg:#090b0d;--panel:#11161b;--panel2:#151b21;--line:#303a44;--muted:#8b99a7;--text:#edf1f5;--red:#e53945;--blue:#2993ed;--green:#4bd66b;--yellow:#f3c72d;--orange:#ff782d;--white:#f2f5f7;--purple:#a44be2;--cyan:#44d6e8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#17222b 0,transparent 60%),var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit;background:#182129;border:1px solid var(--line);border-radius:8px;padding:9px 12px}button:hover{border-color:#8b9aa8;background:#202a33}.top{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 24px;gap:18px;background:#0c1014;position:sticky;top:0;z-index:10}.brand{display:flex;align-items:center;gap:14px;font-weight:800;letter-spacing:7px;font-size:21px}.sigil{height:46px;width:46px;border:2px solid #9ba7b2;clip-path:polygon(50% 0,95% 25%,95% 75%,50% 100%,5% 75%,5% 25%);display:grid;place-items:center;color:var(--red);font-size:25px;background:#111}.brandline{height:30px;border-left:2px solid var(--red);margin:0 5px 0 10px}.tagline{color:#9aa8b6;letter-spacing:2px;font-size:11px}.search{margin-left:auto;max-width:350px;width:100%;display:flex}.search input{width:100%;background:#10161b;border:1px solid var(--line);border-radius:20px;padding:10px 15px;color:var(--text);outline:none}.layout{display:grid;grid-template-columns:190px minmax(0,1fr);min-height:calc(100vh - 76px)}aside{border-right:1px solid var(--line);padding:15px 12px;background:#0d1115;display:flex;flex-direction:column;gap:4px}aside button{background:transparent;border:0;text-align:left;padding:12px 14px;color:#c7d0d9;border-radius:6px}aside button.active,aside button:hover{background:linear-gradient(90deg,#32191d,#151a20);border-left:3px solid var(--red);color:#fff}aside .spacer{height:1px;background:var(--line);margin:10px 4px}.asidefoot{margin-top:auto;color:#65717d;font-size:11px;padding:12px}.main{padding:22px;max-width:1600px;margin:auto;width:100%}.hero{min-height:205px;border:1px solid var(--line);border-radius:13px;overflow:hidden;position:relative;background:linear-gradient(90deg,rgba(5,8,10,.94),rgba(8,11,14,.65)),repeating-linear-gradient(60deg,transparent 0 45px,#26323a 46px 47px),repeating-linear-gradient(-60deg,transparent 0 45px,#26323a 46px 47px);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 0,rgba(0,0,0,.4) 70%);pointer-events:none}.hero-content{position:relative;z-index:1}.hero .sigil{width:72px;height:72px;margin:auto;font-size:38px}.hero h1{letter-spacing:12px;font-size:35px;margin:8px 0 0}.hero p{letter-spacing:4px;font-size:11px;margin:8px 0;color:#b8c4cf}.hero .sidephrase{position:absolute;right:30px;top:50%;transform:translateY(-50%);border-left:2px solid var(--red);padding:10px 15px;text-align:left;color:#9caab7;letter-spacing:1px}.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:16px 0}.tile{background:linear-gradient(145deg,#141a20,#0e1216);border:1px solid var(--line);border-radius:10px;padding:18px 10px;text-align:center;transition:.2s}.tile:hover{transform:translateY(-2px);border-color:#6b7c89}.tile .icon{font-size:24px}.tile strong{display:block;letter-spacing:2px;margin-top:5px}.tile small{color:var(--muted);font-size:10px;letter-spacing:1px}.grid{display:grid;grid-template-columns:1.15fr 1.2fr 1fr;gap:13px}.panel{background:linear-gradient(145deg,#12181e,#0e1317);border:1px solid var(--line);border-radius:11px;padding:16px;min-width:0}.panel h2{font-size:14px;letter-spacing:1.5px;margin:0 0 15px;display:flex;align-items:center;justify-content:space-between}.panel h2 small{font-size:11px;color:var(--muted);font-weight:400;letter-spacing:0}.statlist{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.stat{display:flex;align-items:center;gap:9px}.dot{width:11px;height:11px;border-radius:50%;display:inline-block}.chartrow{display:flex;align-items:center;gap:20px}.donut{width:145px;height:145px;border-radius:50%;background:conic-gradient(var(--blue) 0 48%,var(--green) 48% 61%,var(--yellow) 61% 72%,var(--orange) 72% 83%,var(--red) 83% 91%,var(--white) 91% 100%);display:grid;place-items:center;flex:none}.donut>div{background:#11171d;border-radius:50%;width:95px;height:95px;display:grid;place-items:center;text-align:center;font-size:12px}.donut b{font-size:22px}.conduit{display:flex;align-items:center;justify-content:space-between;position:relative;margin:22px 0 12px}.conduit:before{content:"";height:2px;position:absolute;left:4%;right:4%;top:38px;background:linear-gradient(90deg,var(--blue),var(--green),var(--red));opacity:.8}.key{position:relative;text-align:center;width:30%}.hex{width:70px;height:70px;margin:auto;clip-path:polygon(50% 0,95% 25%,95% 75%,50% 100%,5% 75%,5% 25%);border:0;background:#26323a;display:grid;place-items:center;font-size:23px;outline:2px solid #aab7c2;outline-offset:-3px}.key.on .hex{background:#173623;box-shadow:0 0 18px #45d86b66}.key strong{display:block;margin-top:6px}.key small{display:block;color:var(--muted);font-size:11px}.gate{color:var(--green);text-align:center;font-size:12px;margin-top:14px}.activity{display:flex;flex-direction:column;gap:12px}.event{border-left:2px solid var(--line);padding:0 0 0 12px}.event small{color:var(--muted)}.lower{display:grid;grid-template-columns:1.3fr .8fr 1fr;gap:13px;margin-top:13px}.legendchips{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap}.chip{text-align:center;min-width:58px;font-size:10px}.chip .diamond{width:15px;height:15px;transform:rotate(45deg);margin:5px auto 9px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1;font-size:12px}.view{display:none}.view.active{display:block}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 18px}.sectionhead h1{letter-spacing:2px;font-size:24px}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.record{background:var(--panel);border:1px solid var(--line);padding:14px;border-radius:10px}.record h3{margin:0 0 8px}.record p{color:var(--muted);margin:5px 0}.record .meta{font-size:11px;color:#82909d}.formrow{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.formrow input,.formrow select,.formrow textarea{background:#0c1115;border:1px solid var(--line);color:var(--text);border-radius:7px;padding:10px;min-width:150px}.toggle{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:8px;margin:10px 0;background:#0e1418}.toggle input{width:20px;height:20px;accent-color:var(--green)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}th{color:#a8b4c0;font-size:11px;letter-spacing:1px}td{font-size:13px}.badge{display:inline-block;padding:3px 8px;border-radius:20px;background:#202a33;font-size:11px}.footer{margin-top:20px;border-top:1px solid var(--line);padding:18px;text-align:center;letter-spacing:5px;color:#73808d;font-size:11px}.notice{border:1px solid #6b5523;background:#211b10;color:#f4d68a;padding:12px;border-radius:8px;margin:12px 0}.muted{color:var(--muted)}@media(max-width:1050px){.grid,.lower{grid-template-columns:1fr 1fr}.grid .panel:last-child,.lower .panel:last-child{grid-column:span 2}.tiles{grid-template-columns:repeat(3,1fr)}.hero .sidephrase{display:none}}@media(max-width:720px){.top{padding:0 12px}.brand{font-size:16px;letter-spacing:3px}.tagline,.brandline{display:none}.search{max-width:180px}.layout{grid-template-columns:1fr}aside{flex-direction:row;overflow:auto;border-right:0;border-bottom:1px solid var(--line);padding:6px}aside button{white-space:nowrap;padding:9px}.asidefoot,.spacer{display:none}.main{padding:12px}.grid,.lower{grid-template-columns:1fr}.grid .panel:last-child,.lower .panel:last-child{grid-column:auto}.tiles{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:24px;letter-spacing:6px}.chartrow{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
-<header id="home">
-  <div class="trace-grid" aria-hidden="true">
-    <svg viewBox="0 0 1200 700" preserveAspectRatio="none">
-      <path class="gold-stroke" d="M0 190 H170 L240 260 H420 M1200 170 H1020 L940 250 H780 M0 540 H180 L250 470 H420 M1200 500 H1010 L940 430 H790"/>
-      <path class="red-stroke" d="M240 260 V310 H300 M940 250 V310 H880 M250 470 V410 H310 M940 430 V370 H880"/>
-      <circle cx="240" cy="260" r="3" fill="#d4af57"/><circle cx="940" cy="250" r="3" fill="#d4af57"/>
-    </svg>
-  </div>
-  <div class="container hero">
-    <div class="brandline">+1HP Humanitarian Project</div>
-    <h1>Community<br>Modernization Grid</h1>
-    <p class="tagline">Modernizing Communities Through Coordination, Innovation, and Humanitarian Action</p>
-    <div class="hero-mark" aria-hidden="true">
-      <svg viewBox="0 0 560 145">
-        <path class="gold-path" d="M20 72 H140 L185 30 H280 L325 72 H540"/>
-        <path class="gold-path" d="M140 72 L185 114 H280 L325 72"/>
-        <path class="gold-path" d="M280 30 V114"/>
-        <path class="red-path" d="M185 30 V8 H220 M185 114 V137 H220 M325 72 V48 H355 M325 72 V96 H355"/>
-        <circle cx="140" cy="72" r="4" fill="#d4af57"/><circle cx="325" cy="72" r="4" fill="#d4af57"/>
-        <circle cx="280" cy="30" r="3" fill="#d4af57"/><circle cx="280" cy="114" r="3" fill="#d4af57"/>
-      </svg>
-    </div>
-    <a class="btn" href="#initiatives">Explore Initiatives <span class="arrow">↗</span></a>
-  </div>
+<header class="top">
+  <div class="brand"><div class="sigil">⟂</div>GROUNDZERO</div>
+  <div class="brandline"></div><div class="tagline">KNOWLEDGE ARCHITECTURE · INTEGRITY · CONTINUITY</div>
+  <div class="search"><input id="globalSearch" placeholder="⌕ Search GROUNDZERO..." aria-label="Search entries"></div>
 </header>
-
-<nav aria-label="Main navigation">
-  <div class="container nav-inner">
-    <a class="nav-brand" href="#home">CMG / +1HP</a>
-    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">MENU</button>
-    <div class="nav-links" id="navLinks">
-      <a href="#mission">Mission</a><a href="#initiatives">Initiatives</a><a href="#integrity">Integrity</a><a href="#involvement">Get Involved</a>
-    </div>
-  </div>
-</nav>
-
-<main>
-<section id="mission">
-  <div class="container">
-    <div class="mission-panel">
-      <div class="section-kicker">01 / Mission</div>
-      <h2 class="section-title">Connected systems. Resilient communities.</h2>
-      <p>The Community Modernization Grid (CMG) supports resilient, connected, and future-ready communities through strategic modernization programs, humanitarian systems, and collaborative innovation. CMG brings infrastructure, people, technology, and accountable coordination into a connected framework for community advancement.</p>
-    </div>
-  </div>
+<div class="layout">
+<aside id="nav">
+<button class="active" data-view="home">⌂ &nbsp; Home</button><button data-view="legend">▥ &nbsp; Legend</button><button data-view="index">☷ &nbsp; Index</button><button data-view="sandbox">⬡ &nbsp; Sandbox</button><button data-view="template">▦ &nbsp; Template</button><button data-view="rhombus">◇ &nbsp; Rhombus</button><button data-view="preservation">▣ &nbsp; Preservation</button><div class="spacer"></div><button data-view="events">⚑ &nbsp; Integrity Events</button><button data-view="about">ⓘ &nbsp; About</button><div class="asidefoot">GROUNDZERO v1.0<br>Architectural Framework</div>
+</aside>
+<main class="main">
+<section class="view active" id="home">
+<div class="hero"><div class="hero-content"><div class="sigil">⟂</div><h1>GROUNDZERO</h1><p>DOCUMENTATION · CLASSIFICATION · PRESERVATION</p></div><div class="sidephrase">Structured Knowledge.<br>Controlled Integrity.<br>Future Ready.</div></div>
+<div class="tiles">
+<div class="tile" data-jump="legend"><div class="icon">📖</div><strong>LEGEND</strong><small>CODEX & INDICATORS</small></div><div class="tile" data-jump="index"><div class="icon">▱</div><strong>INDEX</strong><small>CATALOG & CARDS</small></div><div class="tile" data-jump="sandbox"><div class="icon">⬡</div><strong>SANDBOX</strong><small>CONFIGURATION</small></div><div class="tile" data-jump="template"><div class="icon">▦</div><strong>TEMPLATE</strong><small>PRESETS & MODELS</small></div><div class="tile" data-jump="rhombus"><div class="icon">◇</div><strong>RHOMBUS</strong><small>IMPLEMENTATIONS</small></div><div class="tile" data-jump="preservation"><div class="icon">▣</div><strong>PRESERVATION</strong><small>REFERENCES</small></div>
+</div>
+<div class="grid">
+<div class="panel"><h2>SANDBOX OVERVIEW <small><a href="#" data-jump="index">View Index →</a></small></h2><div class="chartrow"><div class="donut"><div><b id="completion">0%</b><span>Entries</span></div></div><div class="statlist" id="stats"></div></div></div>
+<div class="panel"><h2>INTEGRITY CONDUIT <span class="badge" id="gateBadge">INCOMPLETE</span></h2><div class="conduit"><div class="key" id="homeHI"><div class="hex">▱</div><strong>HI</strong><small>Banner & Header</small></div><div class="key" id="homeME"><div class="hex">⬡</div><strong>ME</strong><small>Template or Icon</small></div><div class="key" id="homeLO"><div class="hex">☷</div><strong>LO</strong><small>Footnote & Colorization</small></div></div><div class="gate" id="gateText">Initialize a Sandbox configuration to begin.</div></div>
+<div class="panel"><h2>RECENT ACTIVITY <small><a href="#" data-jump="events">View All →</a></small></h2><div class="activity" id="recent"></div></div>
+</div>
+<div class="lower">
+<div class="panel"><h2>LEGEND INDICATORS</h2><div class="legendchips" id="chips"></div></div>
+<div class="panel"><h2>QUICK ACTIONS</h2><div class="actions"><button data-jump="sandbox">Initialize Sandbox</button><button data-jump="index">Browse Index</button><button data-jump="template">Templates</button></div></div>
+<div class="panel"><h2>ARCHITECTURE SUMMARY</h2><p class="muted">A structured documentation framework for classification, validation, derivative configuration, diagnostic continuity, and preservation routing.</p><p class="muted">Visual status is informative. Integrity requires defined rules and review, not color alone.</p></div>
+</div>
 </section>
-
-<div class="trace-divider" aria-hidden="true"></div>
-
-<section id="initiatives">
-  <div class="container">
-    <div class="section-kicker">02 / Operational branches</div>
-    <h2 class="section-title">Core Programs</h2>
-    <p class="section-intro">Four interconnected program branches form the principal CMG modernization structure. Red fork details represent subordinate pathways within each program.</p>
-    <div class="grid">
-      <article class="card">
-        <div class="card-number">Branch / 01</div>
-        <h3>Community Infrastructure</h3>
-        <p>Support modernization of communication, resource, accessibility, and operational systems through coordinated infrastructure development.</p>
-        <a class="card-link" href="#involvement">Explore participation ↗</a>
-      </article>
-      <article class="card">
-        <div class="card-number">Branch / 02</div>
-        <h3>Humanitarian Response</h3>
-        <p>Build scalable frameworks for crisis response, preparedness, mutual assistance, and community resilience.</p>
-        <a class="card-link" href="#involvement">Explore participation ↗</a>
-      </article>
-      <article class="card">
-        <div class="card-number">Branch / 03</div>
-        <h3>Technology Integration</h3>
-        <p>Leverage digital tools, automation, interoperable systems, and AI-assisted workflows to support practical outcomes.</p>
-        <a class="card-link" href="#integrity">Explore architecture ↗</a>
-      </article>
-      <article class="card">
-        <div class="card-number">Branch / 04</div>
-        <h3>Governance &amp; Policy</h3>
-        <p>Develop transparent, accountable, adaptable governance frameworks with traceable documentation and review.</p>
-        <a class="card-link" href="#integrity">Explore integrity ↗</a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<div class="trace-divider" aria-hidden="true"></div>
-
-<section id="integrity">
-  <div class="container feature-row">
-    <div>
-      <div class="section-kicker">03 / Integrity substrate</div>
-      <h2 class="section-title">Traceable modernization</h2>
-      <p class="section-intro">A structured approach to modernization emphasizes documentation, transparent coordination, defined responsibilities, and reviewable processes. The visual trace system reflects this hierarchy: gold for the primary structure, red for subordinate forks, and obsidian glass for the information surface.</p>
-    </div>
-    <div class="integrity-box">
-      <div class="trace-label">Architecture / Trace principles</div>
-      <ul>
-        <li>Documented origin and responsible stewardship</li>
-        <li>Traceable coordination and decision pathways</li>
-        <li>Transparent program structure and objectives</li>
-        <li>Reviewable records and correction pathways</li>
-        <li>Accessible information and public participation</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section id="involvement">
-  <div class="container">
-    <div class="join-panel">
-      <div class="section-kicker">04 / Public connection</div>
-      <h2 class="section-title">Get Involved</h2>
-      <p>Join partners, volunteers, researchers, and stakeholders helping shape stronger communities through coordinated modernization and humanitarian action.</p>
-      <a class="btn secondary" href="mailto:contact@1hp-project.org">Connect with the project <span class="arrow">↗</span></a>
-    </div>
-  </div>
-</section>
+<section class="view" id="legend"><div class="sectionhead"><h1>LEGEND / CODEX</h1></div><div class="cards" id="legendRecords"></div></section>
+<section class="view" id="index"><div class="sectionhead"><h1>INDEX CATALOGUE</h1><button id="addEntry">＋ Add entry</button></div><div class="formrow"><input id="entryTitle" placeholder="Entry title"><input id="entryBanner" placeholder="Banner family"><input id="entryIcon" placeholder="Icon / classification"><select id="entryStatus"><option>Baseline</option><option>Multiple Versions</option><option>Review Needed</option><option>Conflict</option><option>Operational</option><option>Structural</option><option>Rhombus</option></select><button id="createEntry">Create</button></div><div class="cards" id="entryCards"></div></section>
+<section class="view" id="sandbox"><div class="sectionhead"><h1>SANDBOX ENGINE</h1><button id="newSandbox">＋ Initialize</button></div><div class="notice">Sandbox configuration is mutable. Finalization is only eligible when all three keys are toggled and the entry parameters are present. This prototype stores state locally in this browser.</div><div class="panel"><h2>ACTIVE CONFIGURATION</h2><div class="formrow"><input id="sbName" placeholder="Configuration name"><input id="sbBanner" placeholder="HI — Banner / header"><input id="sbPremise" placeholder="ME — Template / Icon premise"><input id="sbFootnote" placeholder="LO — Footnote / parameters"></div><label class="toggle"><input type="checkbox" id="hi"> <span><b>HI</b> — Banner / Header foundation established</span></label><label class="toggle"><input type="checkbox" id="me"> <span><b>ME</b> — Template or Icon premise established</span></label><label class="toggle"><input type="checkbox" id="lo"> <span><b>LO</b> — Footnote / informational parameters established</span></label><div class="actions"><button id="saveSandbox">Save Configuration</button><button id="finalize">Finalize & Route</button><button id="resetSandbox">Reset keys</button></div><p id="sandboxMessage" class="gate"></p></div><h2 style="margin-top:22px">CONFIGURATION HISTORY</h2><div class="cards" id="sandboxHistory"></div></section>
+<section class="view" id="template"><div class="sectionhead"><h1>TEMPLATE REGISTRY</h1><button id="addTemplate">＋ Add preset</button></div><div class="formrow"><input id="templateName" placeholder="Preset name"><input id="templateDesc" placeholder="Structural description"><button id="createTemplate">Create</button></div><div class="cards" id="templateCards"></div></section>
+<section class="view" id="rhombus"><div class="sectionhead"><h1>RHOMBUS TREE IMPLEMENTATIONS</h1><button id="addRTI">＋ Add implementation</button></div><div class="notice">RTI records represent continuity-bearing implementation and diagnostic references. This prototype records dependencies and status but does not autonomously inspect external systems.</div><div class="formrow"><input id="rtiName" placeholder="Implementation name"><input id="rtiDep" placeholder="External dependency / context"><input id="rtiNote" placeholder="Diagnostic note"><button id="createRTI">Create</button></div><div class="cards" id="rtiCards"></div></section>
+<section class="view" id="preservation"><div class="sectionhead"><h1>PRESERVATION REGISTRY</h1></div><div class="notice">Preservation is represented as a registry state in this prototype. Actual read-only enforcement requires platform permissions, storage controls, or a separate system.</div><div class="tablewrap"><table><thead><tr><th>RECORD</th><th>TYPE</th><th>ROUTED</th><th>DATE</th><th>STATE</th></tr></thead><tbody id="preserved"></tbody></table></div></section>
+<section class="view" id="events"><div class="sectionhead"><h1>INTEGRITY EVENTS</h1><button id="clearEvents">Clear log</button></div><div class="tablewrap"><table><thead><tr><th>EVENT</th><th>DETAIL</th><th>TIME</th></tr></thead><tbody id="eventTable"></tbody></table></div></section>
+<section class="view" id="about"><div class="sectionhead"><h1>ABOUT GROUNDZERO</h1></div><div class="panel"><h2>ARCHITECTURAL PURPOSE</h2><p>GROUNDZERO is a structured workstation for documentation, classification, configuration, diagnostic continuity, and preservation.</p><p><b>HI</b> — foundational Banner / Header relationship.</p><p><b>ME</b> — Template or Icon premise.</p><p><b>LO</b> — footnote, informational parameters, and configuration integrity.</p><p><b>White</b> — operational documentation and reference material.</p><p><b>Black</b> — foundational structural content.</p><p><b>Rhombus Tree Implementation</b> — continuity-bearing implementation and diagnostic pathway.</p><p class="muted">Prototype: local browser storage, no account system, no server-side persistence, no security or cryptographic verification. Do not treat visual indicators as evidence of authenticity.</p></div></section>
+<footer class="footer">ONE SYSTEM · INFINITE POSSIBILITIES</footer>
 </main>
-
-<footer>
-  <div class="container footer-inner">
-    <div><div class="footer-brand">COMMUNITY MODERNIZATION GRID</div><div>+1HP Humanitarian Project</div></div>
-    <div class="footer-note">© 2026 CMG · Coordination · Innovation · Humanitarian Action</div>
-  </div>
-</footer>
+</div>
 <script>
-const toggle=document.getElementById('menuToggle');
-const links=document.getElementById('navLinks');
-toggle.addEventListener('click',()=>{
-  const open=links.classList.toggle('open');
-  toggle.setAttribute('aria-expanded',String(open));
-});
-links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
-  links.classList.remove('open');
-  toggle.setAttribute('aria-expanded','false');
-}));
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const stateKey="groundzero_v1_state";
+const defaultLegend=[
+["Blue","Baseline / initial record","Baseline","var(--blue)"],["Green","Multiple Sandbox versions / multiplicity","Multiple Versions","var(--green)"],["Yellow","Duplicate detected — review","Duplicates","var(--yellow)"],["Orange","Alteration / divergence — review","Review Needed","var(--orange)"],["Red","Conflict / preservation-level review","Conflict","var(--red)"],["White","Operational documentation","Operational","var(--white)"],["Black","Foundational / structural framework","Structural","#090b0d"],["Purple","Rhombus implementation continuity","Rhombus","var(--purple)"]];
+let state=JSON.parse(localStorage.getItem(stateKey)||"null")||{entries:[],templates:[],rti:[],preserved:[],events:[],sandbox:null};
+function persist(){localStorage.setItem(stateKey,JSON.stringify(state));renderAll()}
+function logEvent(event,detail){state.events.unshift({event,detail,time:new Date().toLocaleString()});state.events=state.events.slice(0,300)}
+function navigate(view){$$(".view").forEach(v=>v.classList.toggle("active",v.id===view));$$("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));window.scrollTo({top:0,behavior:"smooth"})}
+$("#nav").addEventListener("click",e=>{let b=e.target.closest("[data-view]");if(b)navigate(b.dataset.view)});
+document.addEventListener("click",e=>{let b=e.target.closest("[data-jump]");if(b){e.preventDefault();navigate(b.dataset.jump)}});
+function renderLegend(){let l=$("#legendRecords");l.innerHTML=defaultLegend.map(x=>`<div class="record"><h3><span class="dot" style="background:${x[3]}"></span> ${x[0]}</h3><p>${x[1]}</p><div class="meta">Indicator semantics are configurable policy, not proof of integrity.</div></div>`).join("");$("#chips").innerHTML=defaultLegend.map(x=>`<div class="chip"><div class="diamond" style="background:${x[3]}"></div>${x[0]}</div>`).join("")}
+function renderEntries(filter=""){let entries=state.entries.filter(e=>(e.title+e.banner+e.icon+e.status).toLowerCase().includes(filter.toLowerCase()));$("#entryCards").innerHTML=entries.map(e=>`<div class="record"><h3>${esc(e.title)}</h3><p><span class="badge">${esc(e.status)}</span></p><p>Banner: ${esc(e.banner||"—")}</p><p>Icon: ${esc(e.icon||"—")}</p><div class="meta">${esc(e.date||"")}</div><button data-delete-entry="${e.id}">Delete</button></div>`).join("")||'<p class="muted">No catalogue entries found.</p>'}
+function renderTemplates(){$("#templateCards").innerHTML=state.templates.map(t=>`<div class="record"><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p><button data-use-template="${t.id}">Load premise into Sandbox</button><button data-delete-template="${t.id}">Delete</button></div>`).join("")||'<p class="muted">No presets registered.</p>'}
+function renderRTI(){$("#rtiCards").innerHTML=state.rti.map(r=>`<div class="record"><h3>◇ ${esc(r.name)}</h3><p><b>Dependency:</b> ${esc(r.dep||"Not specified")}</p><p><b>Diagnostic note:</b> ${esc(r.note||"—")}</p><p class="meta">Continuity reference retained · ${esc(r.date)}</p><button data-delete-rti="${r.id}">Delete</button></div>`).join("")||'<p class="muted">No RTI records registered.</p>'}
+function renderPreserved(){$("#preserved").innerHTML=state.preserved.map(p=>`<tr><td>${esc(p.title)}</td><td>${esc(p.type)}</td><td>${esc(p.route)}</td><td>${esc(p.date)}</td><td><span class="badge">Registry state</span></td></tr>`).join("")||'<tr><td colspan="5" class="muted">No routed records.</td></tr>'}
+function renderEvents(){$("#eventTable").innerHTML=state.events.map(e=>`<tr><td>${esc(e.event)}</td><td>${esc(e.detail)}</td><td>${esc(e.time)}</td></tr>`).join("")||'<tr><td colspan="3" class="muted">No events logged.</td></tr>'}
+function renderSandbox(){let s=state.sandbox;["hi","me","lo"].forEach(k=>$("#"+k).checked=!!s?.[k]);$("#sbName").value=s?.name||"";$("#sbBanner").value=s?.banner||"";$("#sbPremise").value=s?.premise||"";$("#sbFootnote").value=s?.footnote||"";$("#homeHI").classList.toggle("on",!!s?.hi);$("#homeME").classList.toggle("on",!!s?.me);$("#homeLO").classList.toggle("on",!!s?.lo);let valid=!!(s?.hi&&s?.me&&s?.lo&&s.name&&s.banner&&s.premise&&s.footnote);$("#gateBadge").textContent=valid?"VALIDATED":"INCOMPLETE";$("#gateText").textContent=valid?"All three keys and required parameters verified locally. Finalization eligible.":"Complete HI, ME, LO, and all configuration fields.";$("#sandboxMessage").textContent=valid?"Configuration meets local finalization criteria.":"All keys and required fields must be completed before routing.";$("#sandboxHistory").innerHTML=(state.sandboxHistory||[]).map(x=>`<div class="record"><h3>${esc(x.name)}</h3><p>${esc(x.route||"Saved configuration")}</p><p class="meta">${esc(x.date)}</p></div>`).join("")||'<p class="muted">No saved configurations.</p>'}
+function renderRecent(){$("#recent").innerHTML=state.events.slice(0,4).map(e=>`<div class="event"><b>${esc(e.event)}</b><br><small>${esc(e.detail)} · ${esc(e.time)}</small></div>`).join("")||'<div class="muted">No activity yet.</div>'}
+function renderStats(){let counts={"Baseline":0,"Multiple Versions":0,"Duplicates":0,"Review Needed":0,"Conflict":0,"Operational":0,"Structural":0,"Rhombus":0};state.entries.forEach(e=>counts[e.status]=(counts[e.status]||0)+1);let total=state.entries.length;$("#completion").textContent=total?Math.round((counts.Baseline/total)*100)+"%":"0%";$("#stats").innerHTML=Object.entries(counts).map(([k,v])=>`<div class="stat"><span class="dot" style="background:${colorFor(k)}"></span>${k}</div><b>${v}</b>`).join("")}
+function colorFor(k){return({"Baseline":"var(--blue)","Multiple Versions":"var(--green)","Duplicates":"var(--yellow)","Review Needed":"var(--orange)","Conflict":"var(--red)","Operational":"var(--white)","Structural":"#050608","Rhombus":"var(--purple)"})[k]||"var(--blue)"}
+function renderAll(){renderLegend();renderEntries($("#globalSearch").value||"");renderTemplates();renderRTI();renderPreserved();renderEvents();renderSandbox();renderRecent();renderStats()}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("#createEntry").onclick=()=>{let title=$("#entryTitle").value.trim();if(!title)return alert("Entry title is required.");let e={id:crypto.randomUUID(),title,banner:$("#entryBanner").value.trim(),icon:$("#entryIcon").value.trim(),status:$("#entryStatus").value,date:new Date().toLocaleDateString()};state.entries.unshift(e);logEvent("Index entry created",title);["entryTitle","entryBanner","entryIcon"].forEach(x=>$("#"+x).value="");persist()};
+$("#globalSearch").oninput=e=>renderEntries(e.target.value);
+$("#saveSandbox").onclick=()=>{state.sandbox={name:$("#sbName").value.trim(),banner:$("#sbBanner").value.trim(),premise:$("#sbPremise").value.trim(),footnote:$("#sbFootnote").value.trim(),hi:$("#hi").checked,me:$("#me").checked,lo:$("#lo").checked};logEvent("Sandbox configuration saved",state.sandbox.name||"Unnamed configuration");persist()};
+$("#finalize").onclick=()=>{let s={name:$("#sbName").value.trim(),banner:$("#sbBanner").value.trim(),premise:$("#sbPremise").value.trim(),footnote:$("#sbFootnote").value.trim(),hi:$("#hi").checked,me:$("#me").checked,lo:$("#lo").checked};if(!(s.name&&s.banner&&s.premise&&s.footnote&&s.hi&&s.me&&s.lo)){alert("Finalization blocked: complete all HI–ME–LO keys and required fields.");return}let route=confirm("Route as operational White Sheet / reference? Choose Cancel to route as foundational Black structural content.");let type=route?"White — Operational":"Black — Structural";state.preserved.unshift({title:s.name,type,route:type,date:new Date().toLocaleString()});state.sandboxHistory=state.sandboxHistory||[];state.sandboxHistory.unshift({name:s.name,route:type,date:new Date().toLocaleString()});state.sandbox=null;logEvent("Configuration finalized and routed",s.name+" → "+type);persist();navigate("preservation")};
+$("#resetSandbox").onclick=()=>{state.sandbox=null;logEvent("Sandbox keys reset","Active configuration cleared");persist()};
+$("#newSandbox").onclick=()=>{state.sandbox={name:"",banner:"",premise:"",footnote:"",hi:false,me:false,lo:false};logEvent("Sandbox initialized","New configuration session");persist()};
+["hi","me","lo"].forEach(k=>$("#"+k).onchange=()=>{state.sandbox=state.sandbox||{name:"",banner:"",premise:"",footnote:"",hi:false,me:false,lo:false};state.sandbox[k]=$("#"+k).checked;logEvent("Integrity key toggled",k.toUpperCase()+" "+(state.sandbox[k]?"enabled":"disabled"));persist()});
+$("#createTemplate").onclick=()=>{let name=$("#templateName").value.trim();if(!name)return alert("Preset name required.");state.templates.unshift({id:crypto.randomUUID(),name,desc:$("#templateDesc").value.trim()});logEvent("Template preset created",name);$("#templateName").value=$("#templateDesc").value="";persist()};
+$("#createRTI").onclick=()=>{let name=$("#rtiName").value.trim();if(!name)return alert("Implementation name required.");state.rti.unshift({id:crypto.randomUUID(),name,dep:$("#rtiDep").value.trim(),note:$("#rtiNote").value.trim(),date:new Date().toLocaleDateString()});logEvent("RTI registered",name);$("#rtiName").value=$("#rtiDep").value=$("#rtiNote").value="";persist()};
+document.addEventListener("click",e=>{let b=e.target.closest("button");if(!b)return;if(b.dataset.deleteEntry){state.entries=state.entries.filter(x=>x.id!==b.dataset.deleteEntry);logEvent("Index entry deleted",b.dataset.deleteEntry);persist()}if(b.dataset.deleteTemplate){state.templates=state.templates.filter(x=>x.id!==b.dataset.deleteTemplate);logEvent("Template deleted",b.dataset.deleteTemplate);persist()}if(b.dataset.deleteRti){state.rti=state.rti.filter(x=>x.id!==b.dataset.deleteRti);logEvent("RTI deleted",b.dataset.deleteRti);persist()}if(b.dataset.useTemplate){let t=state.templates.find(x=>x.id===b.dataset.useTemplate);if(t){navigate("sandbox");$("#sbPremise").value=t.name+": "+t.desc;state.sandbox=state.sandbox||{name:"",banner:"",premise:"",footnote:"",hi:false,me:false,lo:false};state.sandbox.premise=$("#sbPremise").value;persist()}}});
+$("#clearEvents").onclick=()=>{if(confirm("Clear the integrity event log?")){state.events=[];persist()}};
+$("#globalSearch").addEventListener("keydown",e=>{if(e.key==="Enter")navigate("index")});
+renderAll();
 </script>
 </body>
 </html>
-'''
-path = Path("/mnt/data/community_modernization_grid.html")
-path.write_text(html, encoding="utf-8")
-print(path, path.exists(), path.stat().st_size)
