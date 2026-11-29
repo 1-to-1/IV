@@ -1,4 +1,6 @@
-<!DOCTYPE html>
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -223,5 +225,8 @@ links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
 }));
 </script>
 </body>
-                                                          </html>
-    
+</html>
+'''
+path = Path("/mnt/data/community_modernization_grid.html")
+path.write_text(html, encoding="utf-8")
+print(path, path.exists(), path.stat().st_size)
