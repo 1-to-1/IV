@@ -1,53 +1,126 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080a0c">
-<title>CMG · GroundZero</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111519">
+<title>CMG | Substrate Architecture</title>
 <style>
-:root{--bg:#080a0c;--ivory:#e9e3d3;--muted:#a29b8d;--gold:#c6a04e;--gold2:#735a2e;--red:#d32232;--green:#83bb45;--panel:#090b0e;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ivory);font-family:Georgia,'Times New Roman',serif}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.page{max-width:1500px;margin:auto;padding:14px}.frame{position:relative;border:1px solid var(--gold);background:#050607;overflow:hidden;box-shadow:0 0 28px #000}.frame:before,.frame:after{content:"";position:absolute;inset:5px;pointer-events:none;border:1px solid #8b6d35;clip-path:polygon(0 3%,18% 3%,20% 0,80% 0,82% 3%,100% 3%,100% 97%,80% 97%,78% 100%,22% 100%,20% 97%,0 97%);opacity:.65}.frame:after{inset:10px;border-color:#c6a04e33;clip-path:none}.header{position:relative;padding:24px 30px 20px;border-bottom:1px solid var(--gold2);display:flex;align-items:end;justify-content:space-between;gap:20px}.logo{font-size:clamp(38px,5vw,72px);font-weight:bold;letter-spacing:.09em;line-height:1}.logo small{display:block;font-size:12px;letter-spacing:.14em;line-height:1.6;color:var(--gold);font-weight:normal}.micro{font:10px/1.7 var(--mono);letter-spacing:.13em;color:var(--muted);text-align:right}.gold{color:var(--gold)}.red{color:var(--red)}.layout{display:grid;grid-template-columns:minmax(200px,250px) minmax(400px,1fr) minmax(220px,270px);gap:12px;padding:12px;position:relative}.rail{display:flex;flex-direction:column;gap:12px;min-width:0}.panel{position:relative;border:1px solid var(--gold2);padding:16px;background:linear-gradient(135deg,#111315aa,#060708);clip-path:polygon(0 0,calc(100% - 15px) 0,100% 15px,100% 100%,15px 100%,0 calc(100% - 15px));}.panel:after{content:"";position:absolute;left:12px;top:-1px;width:38px;height:2px;background:var(--gold)}.panel h2{font-size:13px;letter-spacing:.13em;font-weight:normal;margin:0 0 12px}.panel h3{font-size:12px;letter-spacing:.08em;font-weight:normal;margin:12px 0 5px}.panel p{font-size:12px;color:var(--muted);margin:5px 0}.keyrow{display:grid;grid-template-columns:28px 9px 1fr;align-items:center;gap:10px;margin:15px 0;font-size:14px}.orb{height:20px;width:20px;border-radius:50%;background:var(--red);box-shadow:0 0 10px #d3223244;border:1px solid #ff6868}.bullet{width:5px;height:5px;background:var(--red);border-radius:50%}.meter{display:flex;gap:4px;margin:10px 0}.meter span{height:8px;flex:1;background:#292b2b;border:1px solid #4a453a}.meter span.on{background:linear-gradient(#e5bd58,#a77a27);border-color:var(--gold)}.status{color:var(--green);display:flex;align-items:center;gap:10px}.status i{display:inline-block;width:13px;height:13px;background:var(--green)}.lock{float:right;color:var(--gold);font-size:22px}.center{min-height:610px;position:relative;border:1px solid var(--gold);overflow:hidden;background:#07090b;isolation:isolate}.center:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#23171988,transparent 65%),linear-gradient(180deg,#0c0e10,#050607)}.honey{position:absolute;inset:0;opacity:.8;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='90' viewBox='0 0 104 90'%3E%3Cg fill='none' stroke='%23b68b3d' stroke-opacity='.55' stroke-width='1'%3E%3Cpath d='M26 1 51 15 51 44 26 58 1 44 1 15Z M78 1 103 15 103 44 78 58 53 44 53 15Z M52 46 77 60 77 89 52 103 27 89 27 60Z'/%3E%3C/g%3E%3C/svg%3E");background-size:104px 90px;mask-image:radial-gradient(ellipse at center,black 50%,transparent 95%)}.central-svg{position:absolute;inset:0;width:100%;height:100%}.fork{stroke:var(--red);stroke-width:7;fill:none;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #d32232)}.fork-thin{stroke:#ff3946;stroke-width:2;fill:none}.trace{stroke:var(--gold);stroke-width:1.7;fill:none;filter:drop-shadow(0 0 2px #c6a04e)}.node{fill:#ffdb73;stroke:var(--gold);stroke-width:2}.core{fill:#080a0c;stroke:var(--gold);stroke-width:3}.core-inner{fill:none;stroke:var(--gold);stroke-width:1.5}.center-label{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font:10px var(--mono);letter-spacing:.2em;color:#b5a16e;white-space:nowrap}.legend{display:grid;grid-template-columns:30px 1fr;align-items:center;gap:9px;margin:12px 0;font-size:13px}.symbol{height:24px;display:grid;place-items:center;color:var(--gold);font:18px var(--mono)}.hex{width:23px;height:21px;border:1px solid var(--gold);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}.glass{width:23px;height:21px;background:linear-gradient(135deg,#52585b,#111);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);border:1px solid #555}.lineicon{width:25px;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);height:9px}.forkicon{font-size:28px;color:var(--red)}.keyseq{border-top:1px solid var(--gold2);padding-top:12px;margin-top:15px}.keyseq div{margin:8px 0;font-size:13px}.keyseq b{color:var(--red);font-weight:normal;margin-right:14px}.indicator{display:flex;gap:10px;align-items:center;font-size:12px;margin:9px 0}.indicator span{height:8px;width:26px;display:inline-block;background:var(--red)}.indicator:nth-child(2) span{background:var(--gold)}.indicator:nth-child(3) span{background:var(--ivory)}.bottom-terminal{border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);margin:0 12px 12px;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px;background:#070809}.bottom-terminal .slogan{font:10px var(--mono);letter-spacing:.15em;color:var(--gold)}.groundzero{font-size:24px;letter-spacing:.25em;text-align:center}.version{font:10px var(--mono);letter-spacing:.1em;color:var(--muted)}.oversight{padding:14px 12px 24px;border-top:1px solid var(--gold2)}.oversight-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px}.oversight h2{font:12px var(--mono);letter-spacing:.14em;color:var(--gold)}.oversight p{font-size:13px;color:var(--muted)}.pyramid{border:1px solid var(--gold);background:#0b0d0f}.pyramid-toggle{width:100%;background:none;border:0;text-align:left;padding:15px;display:flex;justify-content:space-between;align-items:center}.pyramid-toggle small{display:block;color:var(--muted);font:10px var(--mono);margin-top:5px}.pyramid-content{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}.pyramid[data-open="true"] .pyramid-content{grid-template-rows:1fr}.pyramid-inner{overflow:hidden;min-height:0}.pyramid[data-open="true"] .pyramid-inner{border-top:1px solid var(--gold2)}.levels{padding:12px;display:grid;gap:6px}.level{background:#080a0c;border:1px solid #55452b;text-align:left;padding:10px;display:grid;grid-template-columns:35px 1fr auto;align-items:center;gap:8px;font-size:12px}.level:hover,.level[aria-pressed="true"]{border-color:var(--gold);background:#19140d}.level b{color:var(--red);font:11px var(--mono)}.level small{font:9px var(--mono);color:var(--muted)}.criteria{border-left:1px solid var(--gold);padding:12px;margin:5px 0 0 10px;background:#111}.criteria strong{font:10px var(--mono);color:var(--gold)}.criteria p{font-size:12px;color:var(--muted)}.contact{border:1px solid var(--gold);padding:18px;background:#0a0c0e}.contact h2{font:12px var(--mono);letter-spacing:.14em}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.contact input,.contact textarea{background:#07090b;border:1px solid var(--gold2);color:var(--ivory);padding:10px;width:100%}.contact textarea{grid-column:1/-1;min-height:90px}.contact button{background:#101214;border:1px solid var(--gold);padding:10px 15px;font:10px var(--mono);letter-spacing:.1em}.note{font:10px var(--mono);color:var(--muted)}
-@media(max-width:1050px){.layout{grid-template-columns:200px minmax(350px,1fr)}.rail.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.center{grid-row:1;grid-column:2}.rail.left{grid-row:1;grid-column:1}.oversight-grid{grid-template-columns:1fr}}
-@media(max-width:700px){.page{padding:6px}.header{padding:20px;align-items:start}.micro{display:none}.layout{display:flex;flex-direction:column}.center{min-height:470px;order:1}.rail.left{order:2}.rail.right{order:3;display:flex}.bottom-terminal{flex-direction:column;text-align:center}.groundzero{font-size:19px}.oversight-grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.contact textarea{grid-column:auto}.level{grid-template-columns:35px 1fr}.level small{grid-column:2}.center-label{font-size:8px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+:root{--bg:#111519;--surface:#171d22;--surface2:#1c242a;--ink:#e5e8e8;--muted:#a1adb4;--gold:#b99a58;--goldline:#78643e;--red:#bd4148;--green:#739782;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--max:1050px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,Segoe UI,Arial,sans-serif}.wrap{max-width:var(--max);width:calc(100% - 36px);margin:auto}header{border-bottom:1px solid var(--goldline)}.head{padding:30px 0 24px;display:flex;justify-content:space-between;gap:20px;align-items:end}.brand{font:600 30px/1.1 var(--mono);letter-spacing:.1em}.brand span{display:block;font:11px/1.8 var(--mono);letter-spacing:.15em;color:var(--muted);margin-top:7px}.meta{text-align:right;font:10px/1.8 var(--mono);letter-spacing:.12em;color:var(--muted)}.meta b{color:var(--gold);font-weight:normal}.toprule{height:2px;background:linear-gradient(90deg,var(--red),var(--gold),transparent)}main{padding:40px 0 65px}.eyebrow{font:10px var(--mono);letter-spacing:.16em;color:var(--gold)}h1{font-size:clamp(28px,4vw,43px);font-weight:550;line-height:1.2;margin:12px 0 10px;letter-spacing:-.02em}.lead{max-width:780px;color:var(--muted);margin:0 0 30px}.panel{border:1px solid var(--goldline);background:var(--surface);margin:20px 0}.panelhead{padding:14px 18px;border-bottom:1px solid var(--goldline);display:flex;justify-content:space-between;align-items:center;gap:15px}.panelhead h2{font:12px var(--mono);letter-spacing:.13em;margin:0}.panelhead small{font:10px var(--mono);color:var(--muted)}.content{padding:20px}.foundation{font:13px/1.7 var(--mono);white-space:pre-wrap;color:#d7dcdd;margin:0}.copybar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-top:1px solid #344047;background:var(--surface2)}button{border:1px solid var(--goldline);background:#20282e;color:var(--ink);padding:9px 13px;cursor:pointer;font:10px var(--mono);letter-spacing:.12em}button:hover{border-color:var(--gold);background:#263038}.copy-status{font:10px var(--mono);color:var(--muted)}.architecture{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.unit{border:1px solid var(--goldline);background:var(--surface);padding:16px;min-height:150px}.unit .num{font:10px var(--mono);color:var(--gold);letter-spacing:.12em}.unit h3{font-size:15px;margin:8px 0}.unit p{font-size:12px;color:var(--muted);margin:0}.unit:first-child .num,.unit:first-child h3{color:var(--red)}.sectionnote{font-size:12px;color:var(--muted);margin:0}.pyramid{border:1px solid var(--goldline);background:var(--surface)}.toggle{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;background:transparent;border:0;padding:16px 18px}.toggle .label{font:12px var(--mono);letter-spacing:.12em}.toggle small{display:block;color:var(--muted);font:10px var(--mono);margin-top:4px}.arrow{color:var(--gold);transition:transform .25s}.pyramid[data-open="true"] .arrow{transform:rotate(180deg)}.disclosure{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s}.pyramid[data-open="true"] .disclosure{grid-template-rows:1fr}.inner{overflow:hidden;min-height:0}.pyramid[data-open="true"] .inner{border-top:1px solid var(--goldline)}.levels{padding:12px;display:grid;gap:7px}.level{width:100%;text-align:left;display:grid;grid-template-columns:35px 1fr auto;align-items:center;gap:10px;padding:11px;border:1px solid #465159;background:#141a1f}.level[aria-pressed="true"],.level:hover{border-color:var(--gold)}.level .id{font:10px var(--mono);color:var(--red)}.level .name{font-size:13px}.level small{font:9px var(--mono);color:var(--muted)}.criteria{border-left:2px solid var(--gold);background:var(--surface2);padding:14px;margin:4px 0 0}.criteria strong{font:10px var(--mono);letter-spacing:.12em;color:var(--gold)}.criteria p{font-size:12px;color:var(--muted);margin:8px 0 0}.contact{padding:20px}.contact p{color:var(--muted);font-size:13px;margin:0}.footer{border-top:1px solid var(--goldline);padding:22px 0;color:var(--muted);font:10px var(--mono);letter-spacing:.1em;display:flex;justify-content:space-between;gap:15px}.status{color:var(--green)}
+@media(max-width:760px){.architecture{grid-template-columns:repeat(2,1fr)}.head{align-items:start}.meta{display:none}}
+@media(max-width:500px){.architecture{grid-template-columns:1fr}.wrap{width:calc(100% - 24px)}.content{padding:15px}.level{grid-template-columns:35px 1fr}.level small{grid-column:2}.footer{flex-direction:column}.copybar{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="page"><div class="frame">
-<header class="header"><div><div class="logo">CMG<small>CONFIGURATION<br>MANAGEMENT GRID</small></div></div><div class="micro"><span class="gold">LEGEND / CODEX</span><br>GROUNDZERO · SUBSTRATE REF. OH-01</div></header>
-<section class="layout">
-<aside class="rail left">
-<div class="panel"><h2>HI <span class="red">·</span> Integrity</h2><div class="keyrow"><span class="orb"></span><span class="bullet"></span><span>HI</span></div><div class="keyrow"><span class="orb"></span><span class="bullet"></span><span>ME <span class="muted">· Alignment</span></span></div><div class="keyrow"><span class="orb"></span><span class="bullet"></span><span>LO <span class="muted">· Compliance</span></span></div></div>
-<div class="panel"><h2>SANDBOX</h2><p>Mutable Environment</p><div class="meter"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div><h3>STATUS</h3><p class="status"><i></i> Operational</p></div>
-<div class="panel"><h2>INDEX</h2><p>12,847 Entries</p><div class="meter"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div><h3>PRESERVATION <span class="lock">♙</span></h3><p>Read-Only</p></div>
-</aside>
-<div class="center" aria-label="Honeycomb Nexus and Red Fork Sequence illustration"><div class="honey"></div>
-<svg class="central-svg" viewBox="0 0 600 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-<!-- Circuit perimeter and terminal channels -->
-<g class="trace"><path d="M0 150H110L150 180H220L255 210"/><path d="M0 510H120L165 475H220L255 440"/><path d="M600 150H490L450 180H380L345 210"/><path d="M600 510H480L435 475H380L345 440"/><path d="M300 0V115"/><path d="M300 585V700"/><path d="M65 80H155L185 110H220"/><path d="M535 80H445L415 110H380"/><path d="M65 620H155L185 590H220"/><path d="M535 620H445L415 590H380"/></g>
-<g><circle class="node" cx="110" cy="150" r="6"/><circle class="node" cx="150" cy="180" r="5"/><circle class="node" cx="120" cy="510" r="6"/><circle class="node" cx="165" cy="475" r="5"/><circle class="node" cx="490" cy="150" r="6"/><circle class="node" cx="450" cy="180" r="5"/><circle class="node" cx="480" cy="510" r="6"/><circle class="node" cx="435" cy="475" r="5"/><circle class="node" cx="300" cy="115" r="8"/><circle class="node" cx="300" cy="585" r="8"/></g>
-<!-- central hexagonal shield -->
-<path class="trace" d="M300 190L395 245V365L300 420L205 365V245Z" stroke-width="5"/><path class="trace" d="M300 200L385 250V360L300 410L215 360V250Z" stroke-width="1"/>
-<!-- red fork routed through Nexus -->
-<path class="fork" d="M300 118V580M300 330L245 290V240M300 330L355 290V240"/><path class="fork-thin" d="M292 118V580M308 118V580M245 240V290L300 330L355 290V240"/>
-<!-- fork central inset -->
-<path d="M300 215L300 395M300 325L255 290V255M300 325L345 290V255" fill="none" stroke="#d32232" stroke-width="2"/>
-<!-- central hex medallion -->
-<path class="core" d="M300 240L365 278V358L300 396L235 358V278Z"/><path class="core-inner" d="M300 250L355 282V354L300 386L245 354V282Z"/><path class="fork" d="M300 267V370M300 320L265 300V280M300 320L335 300V280" stroke-width="4"/>
-<circle class="node" cx="300" cy="190" r="6"/><circle class="node" cx="300" cy="420" r="6"/>
-</svg><div class="center-label">III / HONEYCOMB NEXUS · TERMINAL BASE</div></div>
-<aside class="rail right">
-<div class="panel"><h2>LEGEND / CODEX</h2><div class="legend"><div class="symbol">◎</div><div>Oversight Trace</div></div><div class="legend"><div class="symbol forkicon">⑂</div><div>Red Fork Sequence</div></div><div class="legend"><div class="symbol"><span class="hex"></span></div><div>Honeycomb Nexus</div></div><div class="legend"><div class="symbol"><span class="glass"></span></div><div>Obsidian Glass</div></div><div class="legend"><div class="symbol">●</div><div>Reference Node</div></div><div class="legend"><div class="symbol"><span class="lineicon"></span></div><div>Terminal Pathway</div></div><div class="keyseq"><h2>KEY SEQUENCE</h2><div><b>I</b> Red Fork</div><div><b>II</b> Gold Oversight</div><div><b>III</b> Honeycomb</div><div><b>IV</b> Oversight Surface</div></div></div>
-<div class="panel"><h2>INDICATORS</h2><div class="indicator"><span></span>Active</div><div class="indicator"><span></span>Verified</div><div class="indicator"><span></span>Stable</div><p class="note">Signals are illustrative, not live system status.</p></div>
-</aside>
+<div class="toprule"></div>
+<header><div class="wrap head"><div class="brand">CMG<span>CONFIGURATION MANAGEMENT GRID</span></div><div class="meta"><b>GROUNDZERO</b><br>SUBSTRATE ARCHITECTURE · BASELINE</div></div></header>
+<main class="wrap">
+<div class="eyebrow">ARCHITECTURE / SCIENTIFIC PRESENTATION</div>
+<h1>CMG Substrate</h1>
+<p class="lead">A compact architectural reference for sequence, oversight connectivity, containment geometry, and the Oversight Surface. This presentation prioritizes structural definition and traceable relationships over visual effects.</p>
+
+<section class="panel" aria-labelledby="foundation-title">
+<div class="panelhead"><h2 id="foundation-title">ORIGINAL FOUNDATION / COPY-READY TEXT</h2><small>SUBSTRATE PREMISE</small></div>
+<div class="content"><pre class="foundation" id="foundation-text">CMG SUBSTRATE
+│
+├── I· RED FORK SEQUENCE
+│      └── Slight directional pitch
+│       ├── Channeled underneath sprawling honeycomb Nexus
+│       ├── Resurface out terminals as sequenced lettering
+│       └── Trace terminal pathways
+│
+├── II· GOLD OVERSIGHT CIRCUIT
+│       ├── Trace illuminated channels
+│       ├── Junctions
+│       ├── Reference nodes
+│       └── Terminals
+│
+├── III· OBSIDIAN GLASS
+├── ALIGNED HONEYCOMB INLAY
+└── Consistent geometric cell grid
+│       ├── Reference nodes
+├── Gold circuitry
+│       └── Surface containment overlay
+│
+│
+│
+└── IV· OVERSIGHT SURFACE
+├── Ivory technical text
+├── Cypherpunk stylization
+├── Subtle nesting
+├── Obsidian matte backdrop
+├── Red-tuned indicators
+└── Structured bullet references
+ 
+OBSIDIAN HONEYCOMB
+ 
+CMG Visual Substrate Premise
+ 
+Architecture: CMG Substrate
+Reference: Obsidian Honeycomb
+Structural identity: Red Fork Sequence · Gold Oversight Circuit · Obsidian Glass · Honeycomb Nexus
+ 
+The reference image establishes compositional direction, not a rigid stylistic template.
+ 
+Visual principles
+ 
+- Preserve the red fork sequence and its subsurface continuity.
+- Maintain the geometrically aligned Honeycomb Nexus.
+- Retain gold oversight pathways while moderating density and luminosity.
+- Preserve intentional void and spatial separation.
+- Use matte obsidian as the foundational surface.
+- Use green selectively as symbolic activity/reference signaling.
+- Surface technical indicators in ivory with restrained red-tuned accents.
+- Allow effects and stylization to generalize around the initial content.
+- Avoid ornamental saturation, excessive glow, unnecessary circuitry, and indiscriminate honeycomb coverage.
+ 
+Aesthetic priority: Structural clarity &gt; decorative density.
+ 
+Spatial priority: Content &gt; substrate effects &gt; decorative embellishment.
+ 
+Oversight priority: Traceable reference geometry without visual overstatement.
+ 
+Continuity: Preserve the architectural premise across future CMG SVG implementations while permitting contextual variation.</pre></div>
+<div class="copybar"><button type="button" id="copy-foundation">COPY ORIGINAL FOUNDATION</button><span class="copy-status" id="copy-status" aria-live="polite">Copy text as displayed.</span></div>
 </section>
-<div class="bottom-terminal"><div class="slogan">ONE SYSTEM · INFINITE POSSIBILITIES.</div><div class="groundzero">GROUNDZERO</div><div class="version">RTI // CMG // v1.0.0</div></div>
-<section class="oversight"><div class="oversight-grid"><div><h2>IV / OVERSIGHT SURFACE</h2><p>Criteria convergence, configuration references, and document continuity. The visual substrate is a compositional reference; functional status and preservation controls require implementation.</p></div><div class="pyramid" id="pyramid" data-open="false"><button class="pyramid-toggle" id="toggle" aria-expanded="false"><span><strong>△ PYRAMID / CRITERIA INDEX</strong><small>Sliding disclosure · Select a level</small></span><span id="arrow">⌄</span></button><div class="pyramid-content"><div class="pyramid-inner"><div class="levels"><button class="level" data-key="foundation" aria-pressed="true"><b>01</b><span>Foundation</span><small>BASE PREMISE</small></button><button class="level" data-key="configuration" aria-pressed="false"><b>02</b><span>Configuration</span><small>STATE / KEYS</small></button><button class="level" data-key="classification" aria-pressed="false"><b>03</b><span>Classification</span><small>TAXONOMY</small></button><button class="level" data-key="catalogue" aria-pressed="false"><b>04</b><span>Catalogue</span><small>INDEX / RECORDS</small></button><button class="level" data-key="oversight" aria-pressed="false"><b>05</b><span>Oversight</span><small>REVIEW / TRACE</small></button><button class="level" data-key="preservation" aria-pressed="false"><b>06</b><span>Preservation</span><small>CONTINUITY</small></button><div class="criteria" aria-live="polite"><strong id="criterion-title">01 / FOUNDATION</strong><p id="criterion-text">Define the substrate, structural divisions, workspace scope, and source references.</p></div></div></div></div></div></div></section>
-<section class="contact" id="contact"><h2>CONTACT / INQUIRY</h2><form class="formgrid" id="contact-form"><input name="name" placeholder="Name" aria-label="Name" required><input type="email" name="email" placeholder="Email" aria-label="Email" required><input name="subject" placeholder="Subject" aria-label="Subject" required><textarea name="message" placeholder="Message" aria-label="Message" required></textarea><button type="submit">PREPARE MESSAGE ↗</button></form><p class="note" id="contact-note">Endpoint not configured. No messages are transmitted by this page until a contact method is connected.</p></section>
-</div></div>
+
+<section class="panel">
+<div class="panelhead"><h2>STRUCTURAL DIVISIONS</h2><small>I—IV / SUMMARY</small></div>
+<div class="content architecture">
+<article class="unit"><div class="num">I / SEQUENCE</div><h3>Red Fork Sequence</h3><p>Directional, subsurface sequence routing with resurfaced terminals and traceable pathways.</p></article>
+<article class="unit"><div class="num">II / CONNECTIVITY</div><h3>Gold Oversight Circuit</h3><p>Component boundary outlines or terminal references, illuminated traces, junctions, nodes, and endpoints.</p></article>
+<article class="unit"><div class="num">III / CONTAINMENT</div><h3>Obsidian Glass · Honeycomb Nexus</h3><p>Aligned geometric cell grid as terminal base, conjoined to the fork through defined inlay.</p></article>
+<article class="unit"><div class="num">IV / PRESENTATION</div><h3>Oversight Surface</h3><p>Technical text, criteria, indicators, and reference geometry presented in a restrained, readable interface.</p></article>
+</div>
+</section>
+
+<section class="panel">
+<div class="panelhead"><h2>CRITERIA INDEX</h2><small>DISCLOSURE / SELECTION</small></div>
+<div class="content"><p class="sectionnote">Expandable criteria selector. The compact state reduces visual load; selection surfaces the corresponding reference.</p>
+<div class="pyramid" id="pyramid" data-open="false">
+<button class="toggle" id="pyramid-toggle" type="button" aria-expanded="false" aria-controls="pyramid-content"><span><span class="label">PYRAMID / CRITERIA</span><small>SELECT A LEVEL TO VIEW ITS REFERENCE</small></span><span class="arrow">⌄</span></button>
+<div class="disclosure" id="pyramid-content"><div class="inner"><div class="levels">
+<button class="level" data-key="foundation" aria-pressed="true"><span class="id">01</span><span class="name">Foundation</span><small>BASE PREMISE</small></button>
+<button class="level" data-key="configuration" aria-pressed="false"><span class="id">02</span><span class="name">Configuration</span><small>STATE / KEYS</small></button>
+<button class="level" data-key="classification" aria-pressed="false"><span class="id">03</span><span class="name">Classification</span><small>TAXONOMY</small></button>
+<button class="level" data-key="catalogue" aria-pressed="false"><span class="id">04</span><span class="name">Catalogue</span><small>INDEX / RECORDS</small></button>
+<button class="level" data-key="oversight" aria-pressed="false"><span class="id">05</span><span class="name">Oversight</span><small>REVIEW / TRACE</small></button>
+<button class="level" data-key="preservation" aria-pressed="false"><span class="id">06</span><span class="name">Preservation</span><small>CONTINUITY</small></button>
+<div class="criteria" aria-live="polite"><strong id="criteria-heading">01 / FOUNDATION</strong><p id="criteria-copy">Define the substrate, structural divisions, scope, and source references.</p></div>
+</div></div></div></div></div>
+</section>
+
+<section class="panel contact" id="contact"><div class="panelhead" style="padding:0 0 14px;border-bottom:1px solid var(--goldline);margin-bottom:14px"><h2>CONTACT</h2><small>FOOTER / INQUIRY</small></div><p>Contact method reserved for integration. Connect a verified email recipient or form endpoint before publication.</p></section>
+</main>
+<footer><div class="wrap footer"><span>CMG · OBSIDIAN HONEYCOMB</span><span>STRUCTURAL CLARITY / TECHNICAL PRESENTATION</span></div></footer>
 <script>
-const pyr=document.getElementById('pyramid'),tog=document.getElementById('toggle');tog.addEventListener('click',()=>{const open=pyr.dataset.open==='true';pyr.dataset.open=String(!open);tog.setAttribute('aria-expanded',String(!open));});
-const criteria={foundation:['01 / FOUNDATION','Define the substrate, structural divisions, workspace scope, and source references.'],configuration:['02 / CONFIGURATION','Identify configuration states, key dependencies, transitions, and document configuration.'],classification:['03 / CLASSIFICATION','Define classification categories, labels, boundaries, and unresolved states.'],catalogue:['04 / CATALOGUE','Connect entries to identifiers, metadata, references, and index locations.'],oversight:['05 / OVERSIGHT','Surface review indicators, reference pathways, changes, and distinctions between observation, evidence, analysis, and conclusion.'],preservation:['06 / PRESERVATION','Define provenance, preservation status, version history, and continuity requirements.']};
-document.querySelectorAll('.level').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.level').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const d=criteria[b.dataset.key];document.getElementById('criterion-title').textContent=d[0];document.getElementById('criterion-text').textContent=d[1];}));
-const EMAIL='';document.getElementById('contact-form').addEventListener('submit',e=>{e.preventDefault();if(!EMAIL){document.getElementById('contact-note').textContent='Contact method not configured; no message sent. Configure a verified recipient or form endpoint.';return;}const f=new FormData(e.currentTarget);location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(f.get('subject'))+'&body='+encodeURIComponent('Name: '+f.get('name')+'\nEmail: '+f.get('email')+'\n\n'+f.get('message'));});
+const pyramid=document.getElementById('pyramid'),toggle=document.getElementById('pyramid-toggle');
+toggle.addEventListener('click',()=>{const open=pyramid.dataset.open==='true';pyramid.dataset.open=String(!open);toggle.setAttribute('aria-expanded',String(!open));});
+const criteria={foundation:['01 / FOUNDATION','Define the substrate, structural divisions, scope, and source references.'],configuration:['02 / CONFIGURATION','Identify configuration states, dependencies, transitions, and document state.'],classification:['03 / CLASSIFICATION','Define classification categories, boundaries, labels, and unresolved states.'],catalogue:['04 / CATALOGUE','Connect entries to identifiers, metadata, source references, and index locations.'],oversight:['05 / OVERSIGHT','Present review indicators, traceable references, documented changes, and distinctions between observation, evidence, analysis, and conclusion.'],preservation:['06 / PRESERVATION','Define provenance, preservation status, version history, and continuity requirements.']};
+document.querySelectorAll('.level').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.level').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));const item=criteria[btn.dataset.key];document.getElementById('criteria-heading').textContent=item[0];document.getElementById('criteria-copy').textContent=item[1];}));
+document.getElementById('copy-foundation').addEventListener('click',async()=>{const text=document.getElementById('foundation-text').innerText;const status=document.getElementById('copy-status');try{await navigator.clipboard.writeText(text);status.textContent='Foundation copied to clipboard.';}catch(e){const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();try{document.execCommand('copy');status.textContent='Foundation copied to clipboard.';}catch(err){status.textContent='Clipboard access blocked; select and copy the text manually.';}area.remove();}});
 </script>
-</body></html>
+</body>
+</html>
