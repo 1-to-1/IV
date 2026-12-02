@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 680" role="img" aria-labelledby="title desc">
+<title id="title">CMG Obsidian Glass Shield</title><desc id="desc">Obsidian shield containment with aligned honeycomb, restrained gold terminals and central reference geometry.</desc>
+<defs>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#252a30"/><stop offset=".45" stop-color="#101418"/><stop offset="1" stop-color="#080a0d"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#70552d"/><stop offset=".5" stop-color="#c3a263"/><stop offset="1" stop-color="#806039"/></linearGradient>
+ <pattern id="hex" width="64" height="110.852" patternUnits="userSpaceOnUse"><path d="M16 1H48L64 28.713 48 56.426H16L0 28.713Z M16 56.426H48L64 84.139 48 111.852H16L0 84.139Z" fill="none" stroke="#9a8052" stroke-opacity=".42" stroke-width="1"/></pattern>
+ <clipPath id="clip"><path d="M400 58 682 220V456L400 620 118 456V220Z"/></clipPath>
+</defs>
+<g id="shield-frame"><path d="M400 58 682 220V456L400 620 118 456V220Z" fill="url(#glass)" stroke="url(#gold)" stroke-width="2"/><path d="M400 76 666 229V447L400 602 134 447V229Z" fill="none" stroke="#4b5158" stroke-width="1.2"/></g>
+<g id="honeycomb" clip-path="url(#clip)"><rect x="118" y="58" width="564" height="562" fill="url(#hex)"/><path d="M400 178 575 279V397L400 498 225 397V279Z" fill="#07090c" fill-opacity=".65" stroke="#806a46" stroke-opacity=".5"/></g>
+<g id="reference-geometry" fill="none" stroke="#b69a65" stroke-opacity=".58"><path d="M400 205V471M270 338H530M308 272 492 404M492 272 308 404"/><circle cx="400" cy="338" r="82"/><circle cx="400" cy="338" r="58" stroke-dasharray="3 7"/></g>
+<g id="terminal"><circle cx="400" cy="338" r="11" fill="#101419" stroke="url(#gold)" stroke-width="2"/><circle cx="400" cy="338" r="3.5" fill="#b94449"/><path d="M384 338H416M400 322V354" stroke="#b69a65"/></g>
+<g id="gold-terminals" fill="none" stroke="url(#gold)" stroke-width="1.8"><path d="M118 220H88V190M682 220H712V190M118 456H88V486M682 456H712V486M400 58V32M400 620V648"/></g>
+<g fill="#c3a263"><circle cx="88" cy="190" r="3.5"/><circle cx="712" cy="190" r="3.5"/><circle cx="88" cy="486" r="3.5"/><circle cx="712" cy="486" r="3.5"/><circle cx="400" cy="32" r="3.5"/><circle cx="400" cy="648" r="3.5"/></g>
+</svg>
