@@ -1,0 +1,16 @@
+assets/
+│
+├── svg/
+│   └── cmg-substrate.svg
+│
+├── css/
+│   └── cmg.css
+│
+├── js/
+│   ├── directory.js
+│   ├── navigation.js
+│   └── public-feed.js
+│
+└── media/
+    ├── icons/
+    └── reference/
