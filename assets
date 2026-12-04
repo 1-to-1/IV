@@ -1,0 +1,8 @@
+Structure
+index.html — lightweight semantic page shell and content hierarchy.
+assets/css/cmg.css — design tokens, layout, components, and base styles.
+assets/css/substrate.css — Obsidian Shield / substrate presentation.
+assets/css/responsive.css — responsive and reduced-motion rules.
+assets/js/cmg.js — directory, profile, accordion, and character-counter behavior.
+assets/svg/obsidian-shield-construct.svg — localized Honeycomb Nexus and four-layer substrate illustration.
+docs/IMPLEMENTATION-STATUS.md — deployed versus proposed capability register.
