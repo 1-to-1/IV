@@ -1,0 +1,386 @@
+
+/* =========================================================
+   CMG — RESPONSIVE LAYOUT SYSTEM
+   Community Modernization Grid
+   ========================================================= */
+
+/* 01 — RESPONSIVE FOUNDATIONS */
+
+:root {
+  --cmg-mobile-padding: 18px;
+  --cmg-tablet-padding: 28px;
+  --cmg-desktop-padding: 48px;
+}
+
+html {
+  width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  min-width: 320px;
+  width: 100%;
+  overflow-x: clip;
+}
+
+.cmg-app,
+.cmg-main,
+.cmg-section,
+.cmg-panel {
+  min-width: 0;
+}
+
+
+/* 02 — LARGE DESKTOP */
+
+@media (min-width: 1440px) {
+  .cmg-main {
+    padding-inline: var(--cmg-desktop-padding);
+  }
+
+  .cmg-hero {
+    min-height: 460px;
+  }
+
+  .cmg-hero-art img {
+    max-height: 390px;
+  }
+
+  .cmg-branch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* 03 — STANDARD DESKTOP */
+
+@media (max-width: 1200px) {
+  .cmg-hero {
+    gap: 24px;
+  }
+
+  .cmg-hero-art img {
+    max-height: 320px;
+  }
+
+  .cmg-substrate {
+    gap: 14px;
+  }
+}
+
+
+/* 04 — TABLET LANDSCAPE */
+
+@media (max-width: 1000px) {
+  .cmg-app {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .cmg-sidebar {
+    width: 220px;
+    padding-inline: 16px;
+  }
+
+  .cmg-main {
+    padding-inline: var(--cmg-tablet-padding);
+  }
+
+  .cmg-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 0.8fr);
+    min-height: 350px;
+  }
+
+  .cmg-title {
+    font-size: clamp(26px, 3.5vw, 40px);
+  }
+
+  .cmg-branch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* 05 — TABLET PORTRAIT */
+
+@media (max-width: 760px) {
+  .cmg-app {
+    display: block;
+  }
+
+  .cmg-sidebar {
+    position: relative;
+    z-index: 30;
+    width: 100%;
+    height: auto;
+    padding: 15px 20px;
+    overflow: visible;
+    border-right: 0;
+    border-bottom: 1px solid var(--cmg-border);
+  }
+
+  .cmg-brand {
+    margin-bottom: 12px;
+  }
+
+  .cmg-connectivity {
+    margin-bottom: 12px;
+  }
+
+  .cmg-sidebar-footer {
+    margin-top: 18px;
+  }
+
+  .cmg-main {
+    width: 100%;
+    padding: 26px var(--cmg-mobile-padding) 50px;
+  }
+
+  .cmg-header {
+    margin-bottom: 30px;
+  }
+
+  .cmg-hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .cmg-hero-art img {
+    max-height: 280px;
+  }
+
+  .cmg-section {
+    margin-top: 48px;
+  }
+
+  .cmg-substrate {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cmg-menu-toggle {
+    display: inline-flex;
+  }
+
+  .cmg-nav[data-collapsed="true"] {
+    display: none;
+  }
+
+  .cmg-footer {
+    margin-top: 55px;
+  }
+}
+
+
+/* 06 — MOBILE */
+
+@media (max-width: 540px) {
+  .cmg-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .cmg-header-meta {
+    font-size: 9px;
+  }
+
+  .cmg-title {
+    font-size: clamp(25px, 8vw, 34px);
+    letter-spacing: 0.045em;
+  }
+
+  .cmg-subtitle {
+    font-size: 12px;
+  }
+
+  .cmg-hero {
+    gap: 20px;
+    padding: 22px;
+  }
+
+  .cmg-hero-description {
+    font-size: 13px;
+  }
+
+  .cmg-hero-art img {
+    width: min(100%, 260px);
+    max-height: 250px;
+  }
+
+  .cmg-branch-grid,
+  .cmg-substrate {
+    grid-template-columns: 1fr;
+  }
+
+  .cmg-branch {
+    padding: 19px;
+  }
+
+  .cmg-branch p {
+    min-height: 0;
+  }
+
+  .cmg-layer-visual {
+    min-height: 145px;
+  }
+
+  .cmg-layer-visual img {
+    height: 145px;
+  }
+
+  .cmg-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cmg-status-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cmg-button {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .cmg-profile-menu {
+    right: 0;
+    max-width: calc(100vw - 36px);
+  }
+}
+
+
+/* 07 — SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .cmg-main {
+    padding-inline: 14px;
+  }
+
+  .cmg-sidebar {
+    padding-inline: 14px;
+  }
+
+  .cmg-brand-name {
+    font-size: 11px;
+  }
+
+  .cmg-title {
+    font-size: 25px;
+  }
+
+  .cmg-status-list {
+    grid-template-columns: 1fr;
+  }
+
+  .cmg-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+
+/* 08 — LANDSCAPE MOBILE */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .cmg-sidebar {
+    position: relative;
+    height: auto;
+  }
+
+  .cmg-hero {
+    min-height: 260px;
+  }
+
+  .cmg-hero-art img {
+    max-height: 210px;
+  }
+}
+
+
+/* 09 — TOUCH INTERACTION */
+
+@media (hover: none) and (pointer: coarse) {
+  .cmg-nav a,
+  .cmg-button,
+  .cmg-profile-button,
+  .cmg-branch a {
+    min-height: 44px;
+  }
+
+  .cmg-nav a {
+    padding-block: 11px;
+  }
+
+  .cmg-button {
+    padding-inline: 18px;
+  }
+}
+
+
+/* 10 — ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* 11 — PRINT */
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+
+  .cmg-sidebar,
+  .cmg-menu-toggle,
+  .cmg-profile,
+  .cmg-button {
+    display: none !important;
+  }
+
+  .cmg-app {
+    display: block;
+  }
+
+  .cmg-main {
+    max-width: none;
+    padding: 0;
+  }
+
+  .cmg-panel,
+  .cmg-branch,
+  .cmg-layer {
+    break-inside: avoid;
+    background: white;
+    border: 1px solid #999;
+    color: black;
+  }
+
+  .cmg-hero {
+    background: white;
+    border: 1px solid #999;
+  }
+
+  .cmg-title,
+  .cmg-section-title,
+  .cmg-branch h3 {
+    color: black;
+  }
+
+  .cmg-hero-description,
+  .cmg-branch p,
+  .cmg-layer p {
+    color: #444;
+  }
+}
