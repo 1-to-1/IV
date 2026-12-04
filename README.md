@@ -1,35 +1,35 @@
-# CMG Assets — IV Substrate Starter Pack
+# Community Modernization Grid (CMG) — Implementation v1
 
-This package is the initial `assets/` layer for the Community Modernization Grid website.
+Humanitarian Project (+1HP)  
+Architectural Substrate · Information Integrity · Connectional System
 
-## Directory
+## Structure
 
-- `assets/svg/cmg-substrate.svg` — combined master composition.
-- `assets/svg/cmg-shield.svg` — shield and contained Nexus.
-- `assets/svg/honeycomb-nexus.svg` — modular honeycomb field.
-- `assets/svg/red-fork-sequence.svg` — red fork paths.
-- `assets/svg/gold-sight-circuitry.svg` — gold pathways and terminals.
-- `assets/svg/oversight-surface.svg` — perimeter reference geometry.
-- `assets/css/cmg.css` — base tokens and site styles.
-- `assets/css/responsive.css` — responsive adjustments.
-- `assets/css/substrate.css` — substrate presentation.
-- `assets/css/components.css` — reusable UI components.
+- `index.html` — lightweight semantic page shell and content hierarchy.
+- `assets/css/cmg.css` — design tokens, layout, components, and base styles.
+- `assets/css/substrate.css` — Obsidian Shield / substrate presentation.
+- `assets/css/responsive.css` — responsive and reduced-motion rules.
+- `assets/js/cmg.js` — directory, profile, accordion, and character-counter behavior.
+- `assets/svg/obsidian-shield-construct.svg` — localized Honeycomb Nexus and four-layer substrate illustration.
+- `docs/IMPLEMENTATION-STATUS.md` — deployed versus proposed capability register.
 
-## Add to GitHub
+## Deploy
 
-Upload or create each file using its full path in the repository. GitHub creates directories when a file is committed. Keep the SVG source files as text; they remain scalable and editable.
+Keep the repository paths intact. GitHub Pages can serve the root `index.html` when Pages is configured for the selected branch and root directory.
 
-## Connect CSS in `index.html`
+## Important implementation boundary
 
-Place these links in the document `<head>` in this order:
+This release is a static front-end implementation. Public messaging, private correspondence, email delivery, administrator authentication, Voice Overhead broadcasting, moderation, dashboard synchronization, Discord/Telegram relay, and persistent feed storage are **not connected**. The associated controls are intentionally disabled so the interface does not imply that messages are being delivered or stored.
 
-```html
-<link rel="stylesheet" href="assets/css/cmg.css">
-<link rel="stylesheet" href="assets/css/responsive.css">
-<link rel="stylesheet" href="assets/css/substrate.css">
-<link rel="stylesheet" href="assets/css/components.css">
-```
+No raw IP address, inferred identity, or geolocation is collected by this static page.
 
-Display the master SVG once. Do not stack the master with all component SVGs unless you intentionally build a layered composition; that would duplicate geometry.
+## Design notes
 
-This is a starter asset implementation, not a live GitHub deployment. Geometry can be refined against the original reference artwork.
+- Obsidian foundation: `#090b0d`
+- Panel: `#101417`
+- Ivory: `#e7e3d8`
+- Gold: `#a88a4c`
+- Red: `#b94a43`
+- Green: `#7fa58a`
+
+The Honeycomb Nexus is localized within the shield rather than repeated as a full-page background.
