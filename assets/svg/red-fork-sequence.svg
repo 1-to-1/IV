@@ -1,0 +1,135 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 800 700"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">CMG Red Fork Sequence</title>
+  <desc id="desc">Directional red branching architecture with a central axial pathway, paired lateral forks, terminal nodes, and subsurface continuity.</desc>
+
+  <defs>
+    <linearGradient id="obsidian" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#151b1e"/>
+      <stop offset=".5" stop-color="#090b0d"/>
+      <stop offset="1" stop-color="#101417"/>
+    </linearGradient>
+
+    <linearGradient id="redTrace" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#71332f"/>
+      <stop offset=".5" stop-color="#b94a43"/>
+      <stop offset="1" stop-color="#d16a5d"/>
+    </linearGradient>
+
+    <filter id="redGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <pattern id="guideGrid" width="40" height="40"
+             patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40"
+            fill="none"
+            stroke="#929b9b"
+            stroke-opacity=".08"
+            stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="700" fill="url(#obsidian)"/>
+  <rect width="800" height="700" fill="url(#guideGrid)"/>
+
+  <!-- Architectural boundary -->
+  <path d="M400 75 V570"
+        fill="none"
+        stroke="#929b9b"
+        stroke-opacity=".25"
+        stroke-width="1"
+        stroke-dasharray="5 9"/>
+
+  <!-- Central directional sequence -->
+  <g fill="none"
+     stroke="url(#redTrace)"
+     stroke-width="4"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+
+    <path d="M400 85 V220"/>
+    <path d="M400 220 L300 310 L300 430"/>
+    <path d="M400 220 L500 310 L500 430"/>
+    <path d="M300 430 L225 500"/>
+    <path d="M500 430 L575 500"/>
+    <path d="M400 220 V500"/>
+    <path d="M400 500 V570"/>
+  </g>
+
+  <!-- Secondary branching -->
+  <g fill="none"
+     stroke="#b94a43"
+     stroke-opacity=".65"
+     stroke-width="2">
+
+    <path d="M300 310 L245 310"/>
+    <path d="M500 310 L555 310"/>
+    <path d="M225 500 L175 500"/>
+    <path d="M575 500 L625 500"/>
+    <path d="M400 370 L355 415"/>
+    <path d="M400 370 L445 415"/>
+  </g>
+
+  <!-- Directional markers -->
+  <g fill="#b94a43">
+    <path d="M390 110 L400 90 L410 110 Z"/>
+    <path d="M290 420 L300 440 L310 420 Z"/>
+    <path d="M490 420 L500 440 L510 420 Z"/>
+    <path d="M390 555 L400 575 L410 555 Z"/>
+  </g>
+
+  <!-- Terminal nodes -->
+  <g fill="#b94a43" filter="url(#redGlow)">
+    <circle cx="400" cy="85" r="5"/>
+    <circle cx="300" cy="310" r="4"/>
+    <circle cx="500" cy="310" r="4"/>
+    <circle cx="225" cy="500" r="5"/>
+    <circle cx="575" cy="500" r="5"/>
+    <circle cx="400" cy="570" r="5"/>
+  </g>
+
+  <!-- Terminal rings -->
+  <g fill="none" stroke="#b94a43" stroke-opacity=".5">
+    <circle cx="400" cy="85" r="11"/>
+    <circle cx="225" cy="500" r="11"/>
+    <circle cx="575" cy="500" r="11"/>
+    <circle cx="400" cy="570" r="11"/>
+  </g>
+
+  <!-- Reference labels -->
+  <g font-family="monospace"
+     font-size="11"
+     letter-spacing="2"
+     fill="#929b9b">
+
+    <text x="425" y="105">AXIAL ORIGIN</text>
+    <text x="320" y="295">LEFT FORK</text>
+    <text x="520" y="295">RIGHT FORK</text>
+    <text x="130" y="485">TERMINAL A</text>
+    <text x="635" y="485">TERMINAL B</text>
+    <text x="420" y="595">SEQUENCE END</text>
+  </g>
+
+  <!-- Layer designation -->
+  <g font-family="monospace" text-anchor="middle">
+    <text x="400" y="635"
+          fill="#e7e3d8"
+          font-size="15"
+          letter-spacing="4">I — RED FORK SEQUENCE</text>
+
+    <text x="400" y="660"
+          fill="#b94a43"
+          font-size="10"
+          letter-spacing="3">DIRECTIONAL SUBSURFACE CONTINUITY</text>
+  </g>
+
+</svg>
