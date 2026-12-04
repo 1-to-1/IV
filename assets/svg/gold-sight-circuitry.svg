@@ -1,0 +1,170 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 800 700"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">CMG Gold Sight Circuitry</title>
+  <desc id="desc">Gold architectural circuitry with aligned hexagonal references, branching observation pathways, centralizing terminals, and restrained illumination.</desc>
+
+  <defs>
+    <linearGradient id="obsidian" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#20282b"/>
+      <stop offset=".5" stop-color="#090b0d"/>
+      <stop offset="1" stop-color="#151b1e"/>
+    </linearGradient>
+
+    <linearGradient id="goldTrace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#806b3e"/>
+      <stop offset=".5" stop-color="#a88a4c"/>
+      <stop offset="1" stop-color="#c5a66a"/>
+    </linearGradient>
+
+    <filter id="goldGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <g id="hexReference">
+      <path d="M0 -42 L36 -21 L36 21 L0 42 L-36 21 L-36 -21 Z"
+            fill="none"
+            stroke="#a88a4c"
+            stroke-opacity=".65"
+            stroke-width="1.5"/>
+      <path d="M0 -30 L26 -15 L26 15 L0 30 L-26 15 L-26 -15 Z"
+            fill="none"
+            stroke="#a88a4c"
+            stroke-opacity=".2"
+            stroke-width="1"/>
+    </g>
+
+    <g id="terminal">
+      <circle r="5" fill="#a88a4c"/>
+      <circle r="11" fill="none"
+              stroke="#a88a4c" stroke-opacity=".45"/>
+    </g>
+  </defs>
+
+  <rect width="800" height="700" fill="url(#obsidian)"/>
+
+  <!-- Reference geometry -->
+  <g>
+    <use href="#hexReference" x="400" y="160"/>
+    <use href="#hexReference" x="300" y="218"/>
+    <use href="#hexReference" x="500" y="218"/>
+    <use href="#hexReference" x="200" y="276"/>
+    <use href="#hexReference" x="400" y="276"/>
+    <use href="#hexReference" x="600" y="276"/>
+    <use href="#hexReference" x="300" y="392"/>
+    <use href="#hexReference" x="500" y="392"/>
+    <use href="#hexReference" x="400" y="450"/>
+  </g>
+
+  <!-- Gold observation pathways -->
+  <g fill="none"
+     stroke="url(#goldTrace)"
+     stroke-width="2.5"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+
+    <path d="M400 95 V160"/>
+    <path d="M400 160 L300 218"/>
+    <path d="M400 160 L500 218"/>
+
+    <path d="M300 218 L200 276"/>
+    <path d="M500 218 L600 276"/>
+
+    <path d="M200 276 L145 330 L145 430"/>
+    <path d="M600 276 L655 330 L655 430"/>
+
+    <path d="M200 276 L300 392"/>
+    <path d="M600 276 L500 392"/>
+
+    <path d="M300 392 L400 450"/>
+    <path d="M500 392 L400 450"/>
+
+    <path d="M400 450 V525"/>
+  </g>
+
+  <!-- Centralizing observation structure -->
+  <path d="M400 220
+           L475 263
+           L475 349
+           L400 392
+           L325 349
+           L325 263 Z"
+        fill="#101417"
+        stroke="#a88a4c"
+        stroke-width="2.5"/>
+
+  <path d="M400 241
+           L455 273
+           L455 337
+           L400 369
+           L345 337
+           L345 273 Z"
+        fill="none"
+        stroke="#e7e3d8"
+        stroke-opacity=".4"
+        stroke-width="1.2"/>
+
+  <g font-family="monospace" text-anchor="middle">
+    <text x="400" y="307"
+          fill="#e7e3d8"
+          font-size="22"
+          letter-spacing="4">SIGHT</text>
+    <text x="400" y="330"
+          fill="#a88a4c"
+          font-size="10"
+          letter-spacing="3">REFERENCE</text>
+  </g>
+
+  <!-- Terminal nodes -->
+  <g filter="url(#goldGlow)">
+    <use href="#terminal" x="400" y="95"/>
+    <use href="#terminal" x="200" y="276"/>
+    <use href="#terminal" x="600" y="276"/>
+    <use href="#terminal" x="145" y="430"/>
+    <use href="#terminal" x="655" y="430"/>
+    <use href="#terminal" x="400" y="525"/>
+  </g>
+
+  <!-- Secondary alignment marks -->
+  <g fill="none" stroke="#a88a4c" stroke-opacity=".45">
+    <path d="M120 276 H175"/>
+    <path d="M625 276 H680"/>
+    <path d="M145 450 V480"/>
+    <path d="M655 450 V480"/>
+    <path d="M375 525 H425"/>
+  </g>
+
+  <!-- Technical labels -->
+  <g font-family="monospace"
+     font-size="10"
+     letter-spacing="2"
+     fill="#929b9b">
+
+    <text x="420" y="88">ORIGIN</text>
+    <text x="110" y="260">REFERENCE A</text>
+    <text x="690" y="260" text-anchor="end">REFERENCE B</text>
+    <text x="145" y="505" text-anchor="middle">TERMINAL A</text>
+    <text x="655" y="505" text-anchor="middle">TERMINAL B</text>
+  </g>
+
+  <!-- Layer designation -->
+  <g font-family="monospace" text-anchor="middle">
+    <text x="400" y="610"
+          fill="#e7e3d8"
+          font-size="15"
+          letter-spacing="4">II — GOLD SIGHT CIRCUITRY</text>
+
+    <text x="400" y="638"
+          fill="#a88a4c"
+          font-size="10"
+          letter-spacing="3">ALIGNMENT · OBSERVATION · REFERENCE</text>
+  </g>
+
+</svg>
