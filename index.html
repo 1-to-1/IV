@@ -2,802 +2,1109 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="stylesheet" href="assets/css/cmg.css">
-<link rel="stylesheet" href="assets/css/responsive.css">
-<link rel="stylesheet" href="assets/css/substrate.css">
-<link rel="stylesheet" href="assets/css/components.css">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090b0d">
-<title>CMG | Community Modernization Grid</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<style>
-:root {
-  --bg: #090b0d;
-  --panel: #101417;
-  --glass: rgba(18, 22, 25, .92);
-  --ivory: #e7e3d8;
-  --muted: #929b9b;
-  --gold: #a88a4c;
-  --red: #b94a43;
-  --green: #7fa58a;
-  --line: rgba(168,138,76,.38);
-}
+  <meta
+    name="description"
+    content="Community Modernization Grid — an architectural substrate for information integrity, connectional systems, and community modernization."
+  >
 
-* { box-sizing: border-box; }
+  <meta name="theme-color" content="#090b0d">
 
-html { scroll-behavior: smooth; }
+  <title>CMG | Community Modernization Grid — +1HP</title>
 
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ivory);
-  font-family: "Segoe UI", Arial, sans-serif;
-  line-height: 1.65;
-}
+  <!-- CMG Stylesheets -->
+  <link rel="stylesheet" href="assets/css/cmg.css">
+  <link rel="stylesheet" href="assets/css/substrate.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  font: inherit;
-}
-
-.shell {
-  width: min(1120px, 92%);
-  margin: auto;
-}
-
-/* HEADER */
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: rgba(9,11,13,.96);
-  border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(12px);
-}
-
-.topbar {
-  min-height: 68px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: .78rem;
-  letter-spacing: .14em;
-}
-
-.status {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 10px rgba(127,165,138,.45);
-}
-
-.brand strong {
-  color: var(--ivory);
-  font-weight: 600;
-}
-
-.brand span:last-child {
-  color: var(--muted);
-}
-
-.menu-button {
-  border: 1px solid var(--line);
-  color: var(--ivory);
-  background: transparent;
-  padding: 8px 13px;
-  cursor: pointer;
-}
-
-.menu-button:hover {
-  border-color: var(--gold);
-}
-
-/* DIRECTORY */
-
-.directory {
-  display: none;
-  border-top: 1px solid var(--line);
-  padding: 16px 0 20px;
-}
-
-.directory.open { display: block; }
-
-.directory-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-}
-
-.directory a,
-.directory button {
-  display: block;
-  text-align: left;
-  padding: 10px;
-  color: var(--muted);
-  border: 1px solid rgba(255,255,255,.07);
-  background: transparent;
-  cursor: pointer;
-}
-
-.directory a:hover,
-.directory button:hover {
-  color: var(--ivory);
-  border-color: var(--gold);
-}
-
-.profile {
-  margin-top: 12px;
-  padding: 12px;
-  border-left: 2px solid var(--gold);
-  color: var(--muted);
-  display: none;
-}
-
-.profile.open { display: block; }
-
-/* HERO */
-
-.hero {
-  position: relative;
-  padding: 100px 0 82px;
-  overflow: hidden;
-  border-bottom: 1px solid var(--line);
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: .22;
-  pointer-events: none;
-  background-image:
-    linear-gradient(30deg, transparent 48%, rgba(168,138,76,.18) 49%, transparent 50%),
-    linear-gradient(150deg, transparent 48%, rgba(168,138,76,.18) 49%, transparent 50%);
-  background-size: 58px 100px;
-  mask-image: linear-gradient(to right, transparent, black, transparent);
-}
-
-.hero-content {
-  position: relative;
-  max-width: 760px;
-}
-
-.eyebrow {
-  color: var(--green);
-  letter-spacing: .2em;
-  font-size: .72rem;
-  text-transform: uppercase;
-}
-
-h1 {
-  margin: 18px 0;
-  font-size: clamp(2.5rem, 7vw, 5.4rem);
-  line-height: .98;
-  font-weight: 500;
-  letter-spacing: -.045em;
-}
-
-h1 span {
-  display: block;
-  color: var(--gold);
-}
-
-.hero-subtitle {
-  color: var(--muted);
-  max-width: 570px;
-  font-size: 1rem;
-}
-
-.shield-mark {
-  margin-top: 35px;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  border: 1px solid var(--line);
-  padding: 10px 16px;
-  color: var(--ivory);
-  font-size: .72rem;
-  letter-spacing: .15em;
-}
-
-.shield-mark i {
-  width: 8px;
-  height: 8px;
-  background: var(--red);
-  display: inline-block;
-  transform: rotate(45deg);
-}
-
-/* SUBSTRATE */
-
-.substrate {
-  position: relative;
-  margin: 36px 0;
-  padding: 20px;
-  background: var(--glass);
-  border: 1px solid var(--line);
-  overflow: hidden;
-}
-
-.substrate::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: .16;
-  background:
-    linear-gradient(30deg, transparent 47%, var(--gold) 48%, transparent 49%),
-    linear-gradient(150deg, transparent 47%, var(--gold) 48%, transparent 49%);
-  background-size: 42px 72px;
-}
-
-.substrate-label {
-  position: relative;
-  color: var(--muted);
-  font-size: .68rem;
-  letter-spacing: .18em;
-}
-
-.fork-line {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 15px;
-  color: var(--red);
-  font-size: .8rem;
-  letter-spacing: .12em;
-}
-
-.fork-line::before {
-  content: "";
-  height: 1px;
-  width: 48px;
-  background: var(--red);
-}
-
-.terminal-line {
-  position: relative;
-  height: 1px;
-  margin-top: 16px;
-  background: linear-gradient(90deg, var(--red), var(--gold), transparent);
-}
-
-/* SECTIONS */
-
-section.content-section {
-  padding: 64px 0;
-  border-bottom: 1px solid rgba(168,138,76,.2);
-}
-
-.section-heading {
-  display: flex;
-  align-items: baseline;
-  gap: 15px;
-  margin-bottom: 25px;
-}
-
-.section-number {
-  color: var(--green);
-  font-size: .78rem;
-  letter-spacing: .15em;
-}
-
-h2 {
-  margin: 0;
-  font-size: 1.55rem;
-  font-weight: 500;
-  letter-spacing: .04em;
-}
-
-p {
-  color: #b6b9b4;
-  max-width: 780px;
-}
-
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-}
-
-.card {
-  background: var(--panel);
-  border: 1px solid rgba(168,138,76,.22);
-  padding: 22px;
-}
-
-.card h3 {
-  margin: 0 0 10px;
-  color: var(--ivory);
-  font-size: 1rem;
-  font-weight: 500;
-}
-
-.card p {
-  margin-bottom: 0;
-  font-size: .9rem;
-}
-
-.operational-list {
-  display: grid;
-  gap: 12px;
-}
-
-.operation {
-  border: 1px solid rgba(168,138,76,.25);
-  background: var(--panel);
-}
-
-.operation summary {
-  cursor: pointer;
-  list-style: none;
-  padding: 17px 20px;
-  display: flex;
-  gap: 16px;
-  align-items: center;
-}
-
-.operation summary::-webkit-details-marker {
-  display: none;
-}
-
-.operation summary::after {
-  content: "+";
-  margin-left: auto;
-  color: var(--gold);
-}
-
-.operation[open] summary::after {
-  content: "−";
-}
-
-.operation-number {
-  color: var(--green);
-  font-size: .8rem;
-  letter-spacing: .12em;
-}
-
-.operation-content {
-  padding: 0 20px 20px 55px;
-}
-
-.operation-content p {
-  margin-top: 0;
-}
-
-.explore {
-  color: var(--gold);
-  font-size: .82rem;
-  letter-spacing: .06em;
-}
-
-/* CONTACT */
-
-.contact-panel {
-  margin: 55px 0;
-  padding: 30px;
-  border: 1px solid var(--line);
-  background: var(--glass);
-}
-
-.contact-panel h2 {
-  margin-bottom: 10px;
-}
-
-.contact-form {
-  display: grid;
-  gap: 12px;
-  max-width: 600px;
-}
-
-.contact-form input,
-.contact-form textarea {
-  width: 100%;
-  padding: 12px;
-  color: var(--ivory);
-  background: #080a0c;
-  border: 1px solid rgba(168,138,76,.35);
-  outline: none;
-}
-
-.contact-form textarea {
-  min-height: 100px;
-  resize: vertical;
-}
-
-.contact-form button {
-  width: fit-content;
-  padding: 10px 20px;
-  background: transparent;
-  border: 1px solid var(--gold);
-  color: var(--ivory);
-  cursor: pointer;
-}
-
-.form-note {
-  color: var(--muted);
-  font-size: .76rem;
-}
-
-footer {
-  padding: 25px 0 40px;
-  color: var(--muted);
-  font-size: .75rem;
-  border-top: 1px solid var(--line);
-}
-
-@media (max-width: 650px) {
-  .directory-grid,
-  .card-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .hero {
-    padding: 72px 0 55px;
-  }
-
-  section.content-section {
-    padding: 45px 0;
-  }
-
-  .contact-panel {
-    padding: 20px;
-  }
-}
-</style>
+  <!-- Optional browser icon -->
+  <link rel="icon" href="assets/svg/cmg-shield.svg" type="image/svg+xml">
 </head>
 
 <body>
 
-<header>
-  <div class="shell topbar">
-    <a class="brand" href="#top">
-      <span class="status"></span>
-      <strong>CMG</strong>
-      <span>/ +1HP</span>
-    </a>
+  <a class="skip-link" href="#main-content">
+    Skip to main content
+  </a>
 
-    <button class="menu-button" id="menuButton"
-      aria-expanded="false" aria-controls="directory">
-      ☰ DIRECTORY
-    </button>
-  </div>
+  <!-- =====================================================
+       APPLICATION SHELL
+       ===================================================== -->
 
-  <nav class="directory" id="directory">
-    <div class="shell">
-      <div class="directory-grid">
-        <a href="#mission">I / Mission</a>
-        <a href="#initiatives">II / Initiatives</a>
-        <a href="#efforts">III / Efforts</a>
-        <a href="#operational">IV / Operational</a>
-        <button id="profileButton">Jonathan Edward Bower / Profile</button>
-        <a href="#contact">Get Involved</a>
-        <a href="https://github.com/1-to-1/IV"
-           target="_blank" rel="noopener">GitHub Repository ↗</a>
-      </div>
+  <div class="cmg-shell">
 
-      <div class="profile" id="profile">
-        <a href="https://github.com/1-to-1/IV"
-           target="_blank" rel="noopener">Documentation ↗</a>
-        <p>Biography and identification materials can be connected here.</p>
-      </div>
-    </div>
-  </nav>
-</header>
+    <!-- SIDEBAR -->
+    <aside class="cmg-sidebar" id="cmg-sidebar">
 
-<main id="top">
+      <div class="cmg-sidebar__header">
 
-  <div class="hero">
-    <div class="shell hero-content">
-      <div class="eyebrow">+1HP Humanitarian Project</div>
+        <a class="cmg-brand" href="#home" aria-label="CMG home">
 
-      <h1>
-        Community Modernization
-        <span>Grid</span>
-      </h1>
+          <span class="cmg-brand__mark" aria-hidden="true">
+            +1HP
+          </span>
 
-      <p class="hero-subtitle">
-        Connected systems. Resilient communities.
-        A coordinated framework for modernization,
-        humanitarian application, and institutional integrity.
-      </p>
+          <span>
+            <span class="cmg-brand__name">
+              COMMUNITY
+            </span>
 
-      <div class="shield-mark">
-        <i></i>
-        OBSIDIAN SHIELD CONSTRUCT
-      </div>
-    </div>
-  </div>
+            <span class="cmg-brand__descriptor">
+              MODERNIZATION GRID
+            </span>
+          </span>
 
-  <div class="shell">
-    <div class="substrate">
-      <div class="substrate-label">CMG SUBSTRATE / IV STRUCTURAL FOUNDATION</div>
-      <div class="fork-line">I · RED FORK SEQUENCE</div>
-      <div class="terminal-line"></div>
-      <div class="fork-line">II · GOLD SIGHT CIRCUITRY</div>
-      <div class="terminal-line"></div>
-      <div class="fork-line">III · OBSIDIAN GLASS SHIELD</div>
-      <div class="terminal-line"></div>
-      <div class="fork-line">IV · OVERSIGHT SURFACE</div>
-    </div>
+        </a>
 
-    <section class="content-section" id="mission">
-      <div class="section-heading">
-        <span class="section-number">I</span>
-        <h2>MISSION</h2>
-      </div>
-
-      <h3>Connected systems. Resilient communities.</h3>
-
-      <p>
-        The Community Modernization Grid supports resilient,
-        articulacy-connected, future-ready communities through
-        strategic modernization programs, systemic humanitarian
-        application, and collaborative epistemic innovation.
-      </p>
-
-      <p>
-        CMG connects people, technology, infrastructure, and
-        accountable coordination within a framework designed
-        for continuity and advancement.
-      </p>
-    </section>
-
-    <section class="content-section" id="initiatives">
-      <div class="section-heading">
-        <span class="section-number">II</span>
-        <h2>INITIATIVES</h2>
-      </div>
-
-      <div class="card-grid">
-        <article class="card">
-          <h3>Epistemic #1 — HEALTH</h3>
-          <p>
-            Incentive structures supporting health-oriented
-            modernization and coordinated community resources.
-          </p>
-        </article>
-
-        <article class="card">
-          <h3>Epistemic #2 — SCIENCE</h3>
-          <p>
-            Integrity articulacy, professional cognitive quasi
-            research assurance, and quality return aggregation.
-          </p>
-        </article>
-
-        <article class="card">
-          <h3>Structural Identity</h3>
-          <p>
-            Analytical persuasion, omni-scale interpretation,
-            and structural alignment.
-          </p>
-        </article>
-
-        <article class="card">
-          <h3>Ground Zero Continuity</h3>
-          <p>
-            Obsolete ambiguity, humanitarian oscillation,
-            and continuity of documentation.
-          </p>
-        </article>
-
-        <article class="card">
-          <h3>Epistemic Articulacy</h3>
-          <p>
-            Ground Zero consecration, archaeological cognition,
-            and articulated analytical review.
-          </p>
-        </article>
-
-        <article class="card">
-          <h3>Research Assurance</h3>
-          <p>
-            Quality return aggregation and alignment across
-            interconnected research domains.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section class="content-section" id="efforts">
-      <div class="section-heading">
-        <span class="section-number">III</span>
-        <h2>EFFORTS</h2>
-      </div>
-
-      <div class="card-grid">
-        <article class="card">
-          <h3>Efficiency</h3>
-          <p>
-            Ecological, economical, and environmental
-            effectiveness and awareness.
-          </p>
-        </article>
-
-        <article class="card">
-          <h3>Epistemic Recon</h3>
-          <p>
-            Established articulacy assistance, decentralized
-            duality descent, and modernization integrity.
-          </p>
-        </article>
-
-        <article class="card">
-          <h3>Knowledge & Modernization</h3>
-          <p>
-            Knowledge is power. Modernization integrity,
-            resilience, and temporal accountability cognition.
-          </p>
-        </article>
-
-        <article class="card">
-          <h3>Structural Continuity</h3>
-          <p>
-            Transpired ascension integrity and analytical
-            continuity across operational domains.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section class="content-section" id="operational">
-      <div class="section-heading">
-        <span class="section-number">IV</span>
-        <h2>OPERATIONAL</h2>
-      </div>
-
-      <p>
-        Four interconnected branches establish the operational
-        surface. Select a branch to reveal its subordinate description.
-      </p>
-
-      <div class="operational-list">
-
-        <details class="operation">
-          <summary>
-            <span class="operation-number">01</span>
-            <strong>Community Infrastructure</strong>
-          </summary>
-          <div class="operation-content">
-            <p>
-              Support modernization of communication, resources,
-              accessibility, and coordinated community infrastructure
-              through sustainable development.
-            </p>
-            <a class="explore" href="#contact">Explore incentives ↗</a>
-          </div>
-        </details>
-
-        <details class="operation">
-          <summary>
-            <span class="operation-number">02</span>
-            <strong>Humanitarian Response</strong>
-          </summary>
-          <div class="operation-content">
-            <p>
-              Build scalable frameworks for crisis response,
-              preparedness, mutual assistance, quantitative sources,
-              and communicative resiliency.
-            </p>
-            <a class="explore" href="#contact">Explore participation ↗</a>
-          </div>
-        </details>
-
-        <details class="operation">
-          <summary>
-            <span class="operation-number">03</span>
-            <strong>Technology Integration</strong>
-          </summary>
-          <div class="operation-content">
-            <p>
-              Leverage digital tools, automation precision,
-              interoperable systems, and AI-assisted workflows
-              to support humanitarian applications and
-              evidence-based technical implementation.
-            </p>
-            <a class="explore" href="#contact">Explore architecture ↗</a>
-          </div>
-        </details>
-
-        <details class="operation">
-          <summary>
-            <span class="operation-number">04</span>
-            <strong>Governance & Incentives</strong>
-          </summary>
-          <div class="operation-content">
-            <p>
-              Develop transparent, adaptable governance and
-              modernization integrity frameworks with traceability,
-              documentation, and analytical review.
-            </p>
-            <a class="explore" href="#contact">Explore integrity ↗</a>
-          </div>
-        </details>
-
-      </div>
-    </section>
-
-    <section class="contact-panel" id="contact">
-      <div class="section-number">+1HP / CONNECTION TERMINAL</div>
-      <h2>Get Involved</h2>
-      <p>Connect with the Community Modernization Grid.</p>
-
-      <form class="contact-form" id="contactForm">
-        <input type="text" id="sender"
-          maxlength="40" placeholder="Identification / alias"
-          aria-label="Identification or alias" required>
-
-        <textarea id="message" maxlength="64"
-          placeholder="Public message — 64 characters maximum"
-          aria-label="Public message" required></textarea>
-
-        <button type="submit">SUBMIT MESSAGE</button>
-
-        <div class="form-note">
-          Front-end demonstration only. Message submission is not
-          connected to a server or private inbox.
-          <span id="counter">0 / 64</span>
+        <div class="cmg-connectivity">
+          <span class="cmg-nav__indicator"></span>
+          <span>System interface</span>
         </div>
-      </form>
-    </section>
+
+      </div>
+
+      <!-- PRIMARY NAVIGATION -->
+      <nav class="cmg-nav" aria-label="Primary navigation">
+
+        <span class="cmg-nav__label">Directory</span>
+
+        <a
+          class="cmg-nav__item"
+          href="#mission"
+          aria-current="page"
+        >
+          <span class="cmg-nav__icon">I</span>
+          <span>Mission</span>
+        </a>
+
+        <a class="cmg-nav__item" href="#initiatives">
+          <span class="cmg-nav__icon">II</span>
+          <span>Initiatives</span>
+        </a>
+
+        <a class="cmg-nav__item" href="#efforts">
+          <span class="cmg-nav__icon">III</span>
+          <span>Efforts</span>
+        </a>
+
+        <a class="cmg-nav__item" href="#operational">
+          <span class="cmg-nav__icon">IV</span>
+          <span>Operational</span>
+        </a>
+
+        <div class="cmg-nav__separator"></div>
+
+        <span class="cmg-nav__label">Participation</span>
+
+        <a class="cmg-nav__item" href="#get-involved">
+          <span class="cmg-nav__icon">+</span>
+          <span>Get Involved</span>
+        </a>
+
+        <a class="cmg-nav__item" href="#project">
+          <span class="cmg-nav__icon">↗</span>
+          <span>Humanitarian Project</span>
+        </a>
+
+      </nav>
+
+      <!-- SIDEBAR FOOTER -->
+      <div class="cmg-sidebar__footer">
+
+        <a
+          class="cmg-profile-button"
+          href="https://github.com/1-to-1/IV"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+
+          <span class="cmg-profile-button__avatar">
+            JB
+          </span>
+
+          <span>
+            <span class="cmg-profile-button__name">
+              Jonathan Edward Bower
+            </span>
+
+            <span class="cmg-profile-button__role">
+              Project Profile
+            </span>
+          </span>
+
+        </a>
+
+        <div class="cmg-sidebar__meta">
+          <span>+1HP</span>
+          <span>CMG / IV</span>
+        </div>
+
+      </div>
+
+    </aside>
+
+    <!-- MAIN APPLICATION AREA -->
+    <div class="cmg-main">
+
+      <!-- TOP BAR -->
+      <header class="cmg-topbar">
+
+        <button
+          class="cmg-menu-toggle"
+          id="cmg-menu-toggle"
+          type="button"
+          aria-label="Open navigation"
+          aria-controls="cmg-sidebar"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="cmg-topbar__identity">
+          <span>+1HP</span>
+          <span class="cmg-topbar__separator">/</span>
+          <span>Community Modernization</span>
+        </div>
+
+        <a
+          class="cmg-topbar__external"
+          href="https://github.com/1-to-1/IV"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Repository ↗
+        </a>
+
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main id="main-content">
+
+        <!-- =================================================
+             HOME / HERO
+             ================================================= -->
+
+        <section class="cmg-hero" id="home">
+
+          <div class="cmg-hero__content">
+
+            <div class="cmg-eyebrow">
+              HUMANITARIAN PROJECT <span>·</span> +1HP
+            </div>
+
+            <h1 class="cmg-hero__title">
+              Community
+              <span>Modernization</span>
+              <strong>GRID</strong>
+            </h1>
+
+            <p class="cmg-hero__descriptor">
+              Architectural Substrate
+              <span>·</span>
+              Information Integrity
+              <span>·</span>
+              Connectional System
+            </p>
+
+            <p class="cmg-hero__statement">
+              Connected systems.
+              <br>
+              Resilient communities.
+            </p>
+
+            <div class="cmg-hero__actions">
+
+              <a class="cmg-button cmg-button--primary"
+                 href="#mission">
+                Explore CMG
+              </a>
+
+              <a class="cmg-button cmg-button--secondary"
+                 href="#operational">
+                Operational Architecture
+              </a>
+
+            </div>
+
+          </div>
+
+          <div class="cmg-hero__visual">
+
+            <div class="cmg-hero__visual-label">
+              OBSIDIAN SHIELD CONSTRUCT
+            </div>
+
+            <img
+              class="cmg-hero__shield"
+              src="assets/svg/cmg-substrate.svg"
+              alt="CMG Obsidian Shield Construct with honeycomb nexus, Red Fork Sequence, and Gold Sight Circuitry"
+              fetchpriority="high"
+            >
+
+            <div class="cmg-hero__visual-footer">
+              <span>STRUCTURAL FOUNDATION</span>
+              <span>IV</span>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- =================================================
+             MISSION
+             ================================================= -->
+
+        <section class="cmg-section" id="mission">
+
+          <div class="cmg-section__heading">
+
+            <div class="cmg-eyebrow">
+              I / FOUNDATIONAL PURPOSE
+            </div>
+
+            <h2>Mission</h2>
+
+            <p>
+              Establishing an architectural framework for
+              information integrity, institutional accountability,
+              and connectional modernization.
+            </p>
+
+          </div>
+
+          <div class="cmg-mission-grid">
+
+            <article class="cmg-card">
+
+              <span class="cmg-card__eyebrow">
+                Principle 01
+              </span>
+
+              <h3 class="cmg-card__title">
+                Information Integrity
+              </h3>
+
+              <p class="cmg-card__body">
+                Preserve source attribution, documentary
+                continuity, classification accuracy, and
+                traceable information relationships.
+              </p>
+
+            </article>
+
+            <article class="cmg-card">
+
+              <span class="cmg-card__eyebrow">
+                Principle 02
+              </span>
+
+              <h3 class="cmg-card__title">
+                Architectural Modernization
+              </h3>
+
+              <p class="cmg-card__body">
+                Develop modular systems that support
+                interoperability, maintainability, and
+                independently identifiable implementations.
+              </p>
+
+            </article>
+
+            <article class="cmg-card">
+
+              <span class="cmg-card__eyebrow">
+                Principle 03
+              </span>
+
+              <h3 class="cmg-card__title">
+                Connectional Systems
+              </h3>
+
+              <p class="cmg-card__body">
+                Organize relationships between people,
+                institutions, technologies, and public-interest
+                infrastructure.
+              </p>
+
+            </article>
+
+          </div>
+
+          <div class="cmg-mission-statement">
+            <p>Evidence Builds Trust.</p>
+            <p>Law Is To Be Made Clear.</p>
+          </div>
+
+        </section>
+
+        <!-- =================================================
+             INITIATIVES
+             ================================================= -->
+
+        <section class="cmg-section" id="initiatives">
+
+          <div class="cmg-section__heading">
+
+            <div class="cmg-eyebrow">
+              II / DEVELOPMENT FRAMEWORK
+            </div>
+
+            <h2>Initiatives</h2>
+
+            <p>
+              Modular initiatives establish the structural
+              relationships between research, infrastructure,
+              governance, and modernization.
+            </p>
+
+          </div>
+
+          <div class="cmg-initiative-grid">
+
+            <article class="cmg-card cmg-card--gold">
+
+              <span class="cmg-card__eyebrow">
+                Research Architecture
+              </span>
+
+              <h3 class="cmg-card__title">
+                Epistemic Articulacy
+              </h3>
+
+              <p class="cmg-card__body">
+                A research-oriented framework for semantic
+                differentiation, classification, evidence
+                relationships, and analytical reconstruction.
+              </p>
+
+            </article>
+
+            <article class="cmg-card">
+
+              <span class="cmg-card__eyebrow">
+                Integrity Architecture
+              </span>
+
+              <h3 class="cmg-card__title">
+                Modernization Integrity
+              </h3>
+
+              <p class="cmg-card__body">
+                Modular information structures designed to
+                preserve provenance, version relationships,
+                and documentary distinctions.
+              </p>
+
+            </article>
+
+            <article class="cmg-card">
+
+              <span class="cmg-card__eyebrow">
+                Systems Development
+              </span>
+
+              <h3 class="cmg-card__title">
+                Connectional Infrastructure
+              </h3>
+
+              <p class="cmg-card__body">
+                Architectural components for connecting
+                community systems, technical resources,
+                and public-interest implementations.
+              </p>
+
+            </article>
+
+          </div>
+
+        </section>
+
+        <!-- =================================================
+             EFFORTS
+             ================================================= -->
+
+        <section class="cmg-section" id="efforts">
+
+          <div class="cmg-section__heading">
+
+            <div class="cmg-eyebrow">
+              III / IMPLEMENTATION EFFORTS
+            </div>
+
+            <h2>Efforts</h2>
+
+            <p>
+              Research and implementation activities are
+              organized as distinct workstreams with
+              identifiable source material and development status.
+            </p>
+
+          </div>
+
+          <div class="cmg-efforts-list">
+
+            <article class="cmg-effort">
+
+              <div class="cmg-effort__index">01</div>
+
+              <div class="cmg-effort__content">
+
+                <h3>Research and Documentation</h3>
+
+                <p>
+                  Structured research records, technical
+                  documentation, and source-based analysis.
+                </p>
+
+              </div>
+
+              <span class="cmg-status cmg-status--proposed">
+                Development
+              </span>
+
+            </article>
+
+            <article class="cmg-effort">
+
+              <div class="cmg-effort__index">02</div>
+
+              <div class="cmg-effort__content">
+
+                <h3>Information Architecture</h3>
+
+                <p>
+                  Classification systems, modular repositories,
+                  and traceable information relationships.
+                </p>
+
+              </div>
+
+              <span class="cmg-status cmg-status--proposed">
+                Development
+              </span>
+
+            </article>
+
+            <article class="cmg-effort">
+
+              <div class="cmg-effort__index">03</div>
+
+              <div class="cmg-effort__content">
+
+                <h3>Community Infrastructure</h3>
+
+                <p>
+                  Frameworks for community participation,
+                  resource coordination, and system connectivity.
+                </p>
+
+              </div>
+
+              <span class="cmg-status cmg-status--proposed">
+                Development
+              </span>
+
+            </article>
+
+          </div>
+
+        </section>
+
+        <!-- =================================================
+             OPERATIONAL ARCHITECTURE
+             ================================================= -->
+
+        <section class="cmg-section" id="operational">
+
+          <div class="cmg-section__heading">
+
+            <div class="cmg-eyebrow">
+              IV / OPERATIONAL ARCHITECTURE
+            </div>
+
+            <h2>Operational</h2>
+
+            <p>
+              Four interconnected branches organize the
+              CMG operational framework.
+            </p>
+
+          </div>
+
+          <div class="cmg-module-grid">
+
+            <article class="cmg-module">
+
+              <span class="cmg-module__number">
+                01 / INFRASTRUCTURE
+              </span>
+
+              <h3 class="cmg-module__title">
+                Community Infrastructure
+              </h3>
+
+              <p class="cmg-module__description">
+                Community systems, infrastructure
+                relationships, and modernization resources.
+              </p>
+
+              <a class="cmg-module__action"
+                 href="#get-involved">
+                Explore incentives →
+              </a>
+
+            </article>
+
+            <article class="cmg-module">
+
+              <span class="cmg-module__number">
+                02 / RESPONSE
+              </span>
+
+              <h3 class="cmg-module__title">
+                Humanitarian Response
+              </h3>
+
+              <p class="cmg-module__description">
+                Humanitarian coordination, resource
+                connectivity, and participation structures.
+              </p>
+
+              <a class="cmg-module__action"
+                 href="#get-involved">
+                Explore participation →
+              </a>
+
+            </article>
+
+            <article class="cmg-module">
+
+              <span class="cmg-module__number">
+                03 / TECHNOLOGY
+              </span>
+
+              <h3 class="cmg-module__title">
+                Technology Integration
+              </h3>
+
+              <p class="cmg-module__description">
+                Modular technical systems, interoperability,
+                and architectural implementation.
+              </p>
+
+              <a class="cmg-module__action"
+                 href="#architecture">
+                Explore architecture →
+              </a>
+
+            </article>
+
+            <article class="cmg-module">
+
+              <span class="cmg-module__number">
+                04 / GOVERNANCE
+              </span>
+
+              <h3 class="cmg-module__title">
+                Governance and Incentives
+              </h3>
+
+              <p class="cmg-module__description">
+                Accountability structures, evidence
+                relationships, and incentive architecture.
+              </p>
+
+              <a class="cmg-module__action"
+                 href="#integrity">
+                Explore integrity →
+              </a>
+
+            </article>
+
+          </div>
+
+        </section>
+
+        <!-- =================================================
+             ARCHITECTURAL SUBSTRATE
+             ================================================= -->
+
+        <section class="cmg-section" id="architecture">
+
+          <div class="cmg-section__heading">
+
+            <div class="cmg-eyebrow">
+              STRUCTURAL FOUNDATION / IV
+            </div>
+
+            <h2>Obsidian Shield Construct</h2>
+
+            <p>
+              Four architectural layers establish the
+              visual and structural substrate of CMG.
+            </p>
+
+          </div>
+
+          <div class="cmg-substrate-display">
+
+            <div class="cmg-substrate-display__main">
+
+              <img
+                src="assets/svg/cmg-shield.svg"
+                alt="Obsidian Shield Construct"
+                loading="lazy"
+              >
+
+            </div>
+
+            <div class="cmg-substrate-display__layers">
+
+              <article class="cmg-substrate-layer">
+
+                <span class="cmg-substrate-layer__index">
+                  I
+                </span>
+
+                <div>
+                  <h3>Red Fork Sequence</h3>
+
+                  <p>
+                    Directional pathways, branching
+                    relationships, and terminal references.
+                  </p>
+                </div>
+
+                <span class="cmg-substrate-layer__color"
+                      aria-label="Red layer"></span>
+
+              </article>
+
+              <article class="cmg-substrate-layer">
+
+                <span class="cmg-substrate-layer__index">
+                  II
+                </span>
+
+                <div>
+                  <h3>Gold Sight Circuitry</h3>
+
+                  <p>
+                    Observation pathways, alignment
+                    references, and terminal connections.
+                  </p>
+                </div>
+
+                <span class="cmg-substrate-layer__color"
+                      aria-label="Gold layer"></span>
+
+              </article>
+
+              <article class="cmg-substrate-layer">
+
+                <span class="cmg-substrate-layer__index">
+                  III
+                </span>
+
+                <div>
+                  <h3>Obsidian Glass Shield</h3>
+
+                  <p>
+                    Structural containment and
+                    architectural separation.
+                  </p>
+                </div>
+
+                <span class="cmg-substrate-layer__color"
+                      aria-label="Obsidian layer"></span>
+
+              </article>
+
+              <article class="cmg-substrate-layer">
+
+                <span class="cmg-substrate-layer__index">
+                  IV
+                </span>
+
+                <div>
+                  <h3>Oversight Surface</h3>
+
+                  <p>
+                    Technical presentation, classification,
+                    and observable system relationships.
+                  </p>
+                </div>
+
+                <span class="cmg-substrate-layer__color"
+                      aria-label="Ivory layer"></span>
+
+              </article>
+
+            </div>
+
+          </div>
+
+          <!-- Individual substrate assets -->
+
+          <div class="cmg-substrate-assets">
+
+            <figure class="cmg-substrate-asset">
+              <img
+                src="assets/svg/honeycomb-nexus.svg"
+                alt="Obsidian Honeycomb Nexus"
+                loading="lazy"
+              >
+              <figcaption>Obsidian Honeycomb Nexus</figcaption>
+            </figure>
+
+            <figure class="cmg-substrate-asset">
+              <img
+                src="assets/svg/red-fork-sequence.svg"
+                alt="Red Fork Sequence"
+                loading="lazy"
+              >
+              <figcaption>I / Red Fork Sequence</figcaption>
+            </figure>
+
+            <figure class="cmg-substrate-asset">
+              <img
+                src="assets/svg/gold-sight-circuitry.svg"
+                alt="Gold Sight Circuitry"
+                loading="lazy"
+              >
+              <figcaption>II / Gold Sight Circuitry</figcaption>
+            </figure>
+
+            <figure class="cmg-substrate-asset">
+              <img
+                src="assets/svg/oversight-surface.svg"
+                alt="Oversight Surface"
+                loading="lazy"
+              >
+              <figcaption>IV / Oversight Surface</figcaption>
+            </figure>
+
+          </div>
+
+        </section>
+
+        <!-- =================================================
+             INFORMATION INTEGRITY
+             ================================================= -->
+
+        <section class="cmg-section" id="integrity">
+
+          <div class="cmg-section__heading">
+
+            <div class="cmg-eyebrow">
+              INFORMATION CLASSIFICATION
+            </div>
+
+            <h2>Integrity Framework</h2>
+
+            <p>
+              Information categories distinguish source
+              material, evidentiary status, analytical
+              interpretation, and implementation activity.
+            </p>
+
+          </div>
+
+          <div class="cmg-integrity-grid">
+
+            <article class="cmg-integrity-item">
+              <span class="cmg-status">Observation</span>
+              <p>Recorded observation or directly perceived event.</p>
+            </article>
+
+            <article class="cmg-integrity-item">
+              <span class="cmg-status">Source record</span>
+              <p>Identifiable originating document or data source.</p>
+            </article>
+
+            <article class="cmg-integrity-item">
+              <span class="cmg-status cmg-status--verified">
+                Verified fact
+              </span>
+              <p>Information supported by adequate verification.</p>
+            </article>
+
+            <article class="cmg-integrity-item">
+              <span class="cmg-status">Interpretation</span>
+              <p>Analytical meaning assigned to available information.</p>
+            </article>
+
+            <article class="cmg-integrity-item">
+              <span class="cmg-status cmg-status--review">
+                Hypothesis
+              </span>
+              <p>Proposition requiring further examination.</p>
+            </article>
+
+            <article class="cmg-integrity-item">
+              <span class="cmg-status cmg-status--proposed">
+                Proposed implementation
+              </span>
+              <p>Planned functionality not yet established as operational.</p>
+            </article>
+
+            <article class="cmg-integrity-item">
+              <span class="cmg-status cmg-status--verified">
+                Operational status
+              </span>
+              <p>Implementation state supported by current system evidence.</p>
+            </article>
+
+          </div>
+
+          <div class="cmg-notice" style="margin-top: 1.5rem;">
+
+            <h3 class="cmg-notice__title">
+              Classification distinction
+            </h3>
+
+            <p class="cmg-notice__body">
+              A source record, an observation, an interpretation,
+              and a verified conclusion are not interchangeable.
+              Their relationships should remain identifiable
+              throughout documentation and analysis.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- =================================================
+             GET INVOLVED
+             ================================================= -->
+
+        <section class="cmg-section" id="get-involved">
+
+          <div class="cmg-section__heading">
+
+            <div class="cmg-eyebrow">
+              PARTICIPATION / CONNECTION
+            </div>
+
+            <h2>Get Involved</h2>
+
+            <p>
+              Explore the project, examine the architecture,
+              and connect through the Humanitarian Project.
+            </p>
+
+          </div>
+
+          <div class="cmg-participation-panel">
+
+            <div>
+
+              <span class="cmg-card__eyebrow">
+                HUMANITARIAN PROJECT / +1HP
+              </span>
+
+              <h3>
+                Build through evidence.
+                <br>
+                Connect through architecture.
+              </h3>
+
+              <p>
+                Project participation and implementation
+                resources are organized through the public
+                project repository and project channels.
+              </p>
+
+            </div>
+
+            <div class="cmg-participation-panel__actions">
+
+              <a
+                class="cmg-button cmg-button--primary"
+                href="https://github.com/1-to-1/IV"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Explore Repository ↗
+              </a>
+
+              <a
+                class="cmg-button cmg-button--secondary"
+                href="https://linktr.ee/1HP_Project"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Connect with +1HP ↗
+              </a>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- =================================================
+             PROJECT IDENTITY
+             ================================================= -->
+
+        <section class="cmg-section cmg-project-section"
+                 id="project">
+
+          <div class="cmg-project-section__identity">
+
+            <span class="cmg-eyebrow">
+              PROJECT IDENTITY
+            </span>
+
+            <h2>Humanitarian Project</h2>
+
+            <p class="cmg-project-section__mark">
+              +1HP
+            </p>
+
+            <p>
+              Community Modernization Grid is presented as
+              a project-facing architectural layer within
+              the Humanitarian Project.
+            </p>
+
+          </div>
+
+          <div class="cmg-project-section__details">
+
+            <div class="cmg-record">
+              <span class="cmg-record__label">Project</span>
+              <span class="cmg-record__value">
+                Humanitarian Project (+1HP)
+              </span>
+            </div>
+
+            <div class="cmg-record">
+              <span class="cmg-record__label">Architecture</span>
+              <span class="cmg-record__value">
+                Community Modernization Grid
+              </span>
+            </div>
+
+            <div class="cmg-record">
+              <span class="cmg-record__label">Repository</span>
+              <span class="cmg-record__value">
+                <a
+                  class="cmg-link"
+                  href="https://github.com/1-to-1/IV"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  github.com/1-to-1/IV
+                </a>
+              </span>
+            </div>
+
+            <div class="cmg-record">
+              <span class="cmg-record__label">Framework</span>
+              <span class="cmg-record__value">
+                Epistemic Articulacy · Modernization Integrity
+              </span>
+            </div>
+
+          </div>
+
+        </section>
+
+      </main>
+
+      <!-- ===================================================
+           FOOTER
+           =================================================== -->
+
+      <footer class="cmg-footer">
+
+        <div class="cmg-footer__main">
+
+          <div>
+            <p class="cmg-footer__motto">
+              Evidence Builds Trust.
+            </p>
+
+            <p class="cmg-footer__motto">
+              Law Is To Be Made Clear.
+            </p>
+          </div>
+
+          <div class="cmg-footer__links">
+
+            <a href="#home">Back to top ↑</a>
+
+            <a
+              href="https://github.com/1-to-1/IV"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub Repository ↗
+            </a>
+
+          </div>
+
+        </div>
+
+        <div class="cmg-footer__bottom">
+
+          <span>
+            +1HP / COMMUNITY MODERNIZATION GRID
+          </span>
+
+          <span>
+            Architectural Substrate · Information Integrity · Connectional System
+          </span>
+
+        </div>
+
+      </footer>
+
+    </div>
   </div>
-</main>
 
-<footer>
-  <div class="shell">
-    HUMANITARIAN PROJECT (+1HP) · COMMUNITY MODERNIZATION GRID
-    <br>
-    Evidence Builds Trust. Law Is To Be Made Clear.
-    <br>
-    <a href="https://github.com/1-to-1/IV"
-       target="_blank" rel="noopener">Repository / IV ↗</a>
-  </div>
-</footer>
+  <!-- =====================================================
+       MINIMAL NAVIGATION INTERACTION
+       ===================================================== -->
 
-<script>
-const menuButton = document.getElementById("menuButton");
-const directory = document.getElementById("directory");
-const profileButton = document.getElementById("profileButton");
-const profile = document.getElementById("profile");
+  <script>
+    (() => {
+      const toggle = document.getElementById("cmg-menu-toggle");
+      const sidebar = document.getElementById("cmg-sidebar");
 
-menuButton.addEventListener("click", () => {
-  const isOpen = directory.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded", String(isOpen));
-});
+      if (!toggle || !sidebar) return;
 
-profileButton.addEventListener("click", () => {
-  profile.classList.toggle("open");
-});
+      const closeMenu = () => {
+        sidebar.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Open navigation");
+      };
 
-const message = document.getElementById("message");
-const counter = document.getElementById("counter");
+      toggle.addEventListener("click", () => {
+        const isOpen = sidebar.classList.toggle("is-open");
 
-message.addEventListener("input", () => {
-  counter.textContent = message.value.length + " / 64";
-});
+        toggle.setAttribute("aria-expanded", String(isOpen));
+        toggle.setAttribute(
+          "aria-label",
+          isOpen ? "Close navigation" : "Open navigation"
+        );
+      });
 
-document.getElementById("contactForm")
-  .addEventListener("submit", (event) => {
-    event.preventDefault();
-    alert("Demonstration only: backend messaging is not connected.");
-  });
-</script>
+      sidebar.querySelectorAll("a[href^='#']").forEach((link) => {
+        link.addEventListener("click", closeMenu);
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeMenu();
+      });
+    })();
+  </script>
 
 </body>
 </html>
