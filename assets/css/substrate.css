@@ -1,571 +1,238 @@
-
-/* =========================================================
-   CMG — SUBSTRATE SYSTEM
-   File: assets/css/substrate.css
-
-   Architectural layers:
-   I.   Red Fork Sequence
-   II.  Gold Sight Circuitry
-   III. Obsidian Glass Shield
-   IV.  Oversight Surface
-
-   Visual principle:
-   Localized geometry, structural alignment, restrained
-   luminosity, and preservation of negative space.
-   ========================================================= */
+/* =====================================================
+   CMG — OBSIDIAN HONEYCOMB SUBSTRATE
+   Structural Layer / IV Foundation
+   ===================================================== */
 
 :root {
   --substrate-obsidian: #090b0d;
-  --substrate-glass: #101417;
-  --substrate-glass-soft: rgba(16, 20, 23, 0.78);
+  --substrate-glass: rgba(18, 23, 26, 0.82);
+  --substrate-border: rgba(168, 138, 76, 0.22);
 
-  --substrate-ivory: #e7e3d8;
-  --substrate-gold: #a88a4c;
   --substrate-red: #b94a43;
+  --substrate-gold: #a88a4c;
+  --substrate-orange: #d47b42;
+  --substrate-ivory: #e7e3d8;
   --substrate-green: #7fa58a;
-  --substrate-muted: #929b9b;
-
-  --substrate-line: rgba(231, 227, 216, 0.12);
-  --substrate-gold-line: rgba(168, 138, 76, 0.48);
-  --substrate-red-line: rgba(185, 74, 67, 0.48);
-  --substrate-green-line: rgba(127, 165, 138, 0.42);
-
-  --substrate-radius: 14px;
-  --substrate-radius-small: 7px;
-
-  --substrate-shadow:
-    0 18px 48px rgba(0, 0, 0, 0.32);
 }
 
-/* ---------------------------------------------------------
-   BASE SUBSTRATE
-   --------------------------------------------------------- */
+/* ROOT SUBSTRATE */
 
 .cmg-substrate {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  color: var(--substrate-ivory);
+
   background:
-    radial-gradient(
-      ellipse at 50% 42%,
-      rgba(168, 138, 76, 0.055),
-      transparent 48%
-    ),
     linear-gradient(
       145deg,
-      #0c1012 0%,
-      var(--substrate-obsidian) 56%,
-      #0b0e10 100%
-    );
-  border: 1px solid var(--substrate-line);
-  border-radius: var(--substrate-radius);
-  box-shadow: var(--substrate-shadow);
+      rgba(255, 255, 255, 0.018),
+      transparent 42%
+    ),
+    var(--substrate-obsidian);
 }
 
-.cmg-substrate::before,
-.cmg-substrate::after {
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  content: "";
-}
+/* HONEYCOMB FOUNDATION */
 
 .cmg-substrate::before {
+  content: "";
+  position: absolute;
   inset: 0;
-  opacity: 0.32;
+  z-index: -1;
+  pointer-events: none;
+
   background-image:
     linear-gradient(
       30deg,
-      transparent 49.5%,
-      rgba(231, 227, 216, 0.035) 50%,
-      transparent 50.5%
+      transparent 48.8%,
+      rgba(168, 138, 76, 0.09) 49.5%,
+      rgba(168, 138, 76, 0.09) 50.5%,
+      transparent 51.2%
     ),
     linear-gradient(
       150deg,
-      transparent 49.5%,
-      rgba(231, 227, 216, 0.025) 50%,
-      transparent 50.5%
+      transparent 48.8%,
+      rgba(168, 138, 76, 0.09) 49.5%,
+      rgba(168, 138, 76, 0.09) 50.5%,
+      transparent 51.2%
     );
-  background-size: 42px 72px;
+
+  background-size: 48px 84px;
+  opacity: 0.55;
 }
 
-.cmg-substrate::after {
-  inset: 0;
-  background:
-    linear-gradient(
-      90deg,
-      transparent,
-      rgba(168, 138, 76, 0.025),
-      transparent
-    );
-  opacity: 0.7;
-}
+/* OBSIDIAN GLASS SURFACE */
 
-/* ---------------------------------------------------------
-   OBSIDIAN HONEYCOMB
-   Localized structural geometry; avoid blanket coverage.
-   --------------------------------------------------------- */
-
-.substrate-honeycomb {
+.substrate-visual {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  background-color: var(--substrate-obsidian);
-}
 
-.substrate-honeycomb::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  pointer-events: none;
-  content: "";
-  opacity: 0.24;
-  background-image:
-    linear-gradient(
-      30deg,
-      transparent 48.8%,
-      rgba(168, 138, 76, 0.34) 49.5%,
-      rgba(168, 138, 76, 0.34) 50.5%,
-      transparent 51.2%
-    ),
-    linear-gradient(
-      150deg,
-      transparent 48.8%,
-      rgba(168, 138, 76, 0.34) 49.5%,
-      rgba(168, 138, 76, 0.34) 50.5%,
-      transparent 51.2%
-    ),
-    linear-gradient(
-      90deg,
-      transparent 49%,
-      rgba(168, 138, 76, 0.24) 50%,
-      transparent 51%
-    );
-  background-size: 34px 58px;
-  mask-image:
+  background:
     radial-gradient(
       ellipse at center,
-      #000 0%,
-      rgba(0, 0, 0, 0.72) 34%,
-      transparent 76%
+      rgba(168, 138, 76, 0.055),
+      transparent 68%
     );
 }
 
-.substrate-honeycomb__nexus {
-  position: relative;
-  width: min(100%, 520px);
-  min-height: 260px;
-  margin-inline: auto;
-  display: grid;
-  place-items: center;
-}
-
-.substrate-honeycomb__nexus::before {
-  position: absolute;
-  width: 48%;
-  aspect-ratio: 1;
+.substrate-visual::before {
   content: "";
-  border: 1px solid var(--substrate-gold-line);
-  transform: rotate(30deg);
-  opacity: 0.7;
-}
-
-.substrate-honeycomb__nexus::after {
   position: absolute;
-  width: 34%;
-  aspect-ratio: 1;
-  content: "";
-  border: 1px solid rgba(231, 227, 216, 0.16);
-  transform: rotate(30deg);
-}
+  inset: 12px;
+  z-index: -1;
 
-.substrate-honeycomb__core {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  width: 94px;
-  aspect-ratio: 1;
-  place-items: center;
-  color: var(--substrate-ivory);
-  background:
-    radial-gradient(
-      circle,
-      rgba(168, 138, 76, 0.13),
-      rgba(16, 20, 23, 0.96) 72%
-    );
-  border: 1px solid var(--substrate-gold);
-  clip-path: polygon(
-    25% 0,
-    75% 0,
-    100% 50%,
-    75% 100%,
-    25% 100%,
-    0 50%
-  );
-  font-size: 0.78rem;
-  letter-spacing: 0.16em;
-  text-align: center;
-}
+  border: 1px solid rgba(231, 227, 216, 0.055);
 
-/* ---------------------------------------------------------
-   LAYER I — RED FORK SEQUENCE
-   Directional branching and terminal references.
-   --------------------------------------------------------- */
-
-.substrate-red-fork {
-  position: relative;
-  color: var(--substrate-ivory);
-}
-
-.substrate-red-fork__axis {
-  position: relative;
-  width: 1px;
-  min-height: 100px;
-  margin-inline: auto;
   background:
     linear-gradient(
-      to bottom,
-      transparent,
-      var(--substrate-red),
-      transparent
+      135deg,
+      rgba(255, 255, 255, 0.025),
+      transparent 45%,
+      rgba(0, 0, 0, 0.15)
     );
+
+  pointer-events: none;
 }
 
-.substrate-red-fork__branch {
+/* SUBSTRATE IMAGE */
+
+.substrate-image {
   position: relative;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 14px;
+  z-index: 1;
+
+  filter:
+    drop-shadow(0 0 12px rgba(0, 0, 0, 0.4));
 }
 
-.substrate-red-fork__branch::before,
-.substrate-red-fork__branch::after {
-  height: 1px;
-  content: "";
-  background: var(--substrate-red-line);
-}
+/* LAYER I — RED FORK SEQUENCE */
 
-.substrate-red-fork__node {
-  display: grid;
-  width: 9px;
-  aspect-ratio: 1;
-  place-items: center;
-  background: var(--substrate-red);
-  border-radius: 50%;
-  box-shadow: 0 0 12px rgba(185, 74, 67, 0.28);
-}
-
-.substrate-red-fork__terminal {
+.substrate-layer-red {
   color: var(--substrate-red);
-  font-size: 0.72rem;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+  border-color: rgba(185, 74, 67, 0.4);
 }
 
-.substrate-red-fork__path {
-  position: relative;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--substrate-red),
-    transparent
-  );
+.substrate-layer-red svg,
+.red-fork {
+  stroke: var(--substrate-red);
 }
 
-/* ---------------------------------------------------------
-   LAYER II — GOLD SIGHT CIRCUITRY
-   Observation, alignment, and terminal references.
-   --------------------------------------------------------- */
+/* LAYER II — GOLD SIGHT CIRCUITRY */
 
-.substrate-gold-circuit {
-  position: relative;
-  color: var(--substrate-ivory);
-}
-
-.substrate-gold-circuit__line {
-  position: relative;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--substrate-gold),
-    transparent
-  );
-  opacity: 0.72;
-}
-
-.substrate-gold-circuit__node {
-  position: relative;
-  display: inline-block;
-  width: 7px;
-  aspect-ratio: 1;
-  background: var(--substrate-gold);
-  transform: rotate(45deg);
-}
-
-.substrate-gold-circuit__terminal {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
+.substrate-layer-gold {
   color: var(--substrate-gold);
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  border-color: rgba(168, 138, 76, 0.4);
 }
 
-.substrate-gold-circuit__terminal::before {
-  width: 17px;
-  height: 1px;
-  content: "";
-  background: var(--substrate-gold);
+.substrate-layer-gold svg,
+.gold-circuitry {
+  stroke: var(--substrate-gold);
 }
 
-.substrate-gold-circuit__frame {
-  position: relative;
-  padding: 1.2rem;
-  border: 1px solid var(--substrate-gold-line);
-  border-radius: var(--substrate-radius-small);
-}
+/* LAYER III — OBSIDIAN GLASS SHIELD */
 
-.substrate-gold-circuit__frame::before {
-  position: absolute;
-  top: -1px;
-  left: 18px;
-  width: 36px;
-  height: 1px;
-  content: "";
-  background: var(--substrate-gold);
-}
+.substrate-layer-shield {
+  color: var(--substrate-orange);
 
-/* ---------------------------------------------------------
-   LAYER III — OBSIDIAN GLASS SHIELD
-   Structural containment and visual separation.
-   --------------------------------------------------------- */
-
-.substrate-shield {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding: clamp(1.5rem, 4vw, 3.5rem);
-  color: var(--substrate-ivory);
   background:
     linear-gradient(
       145deg,
       rgba(255, 255, 255, 0.035),
-      transparent 35%
+      transparent 60%
     ),
-    linear-gradient(
-      160deg,
-      rgba(16, 20, 23, 0.96),
-      rgba(9, 11, 13, 0.98)
-    );
-  border: 1px solid rgba(231, 227, 216, 0.16);
-  border-radius: var(--substrate-radius);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.045),
-    0 20px 54px rgba(0, 0, 0, 0.34);
+    var(--substrate-glass);
+
+  border: 1px solid var(--substrate-border);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
-.substrate-shield::before {
+/* LAYER IV — OVERSIGHT SURFACE */
+
+.substrate-layer-oversight {
+  color: var(--substrate-ivory);
+
+  background: rgba(9, 11, 13, 0.7);
+  border: 1px solid rgba(231, 227, 216, 0.12);
+}
+
+/* DIRECTIONAL CONTINUITY */
+
+.substrate-direction {
+  position: relative;
+  overflow: hidden;
+}
+
+.substrate-direction::after {
+  content: "";
   position: absolute;
-  z-index: -1;
-  inset: 12px;
+  inset: 0;
   pointer-events: none;
-  content: "";
-  border: 1px solid rgba(168, 138, 76, 0.14);
-  border-radius: calc(var(--substrate-radius) - 5px);
-}
 
-.substrate-shield__title {
-  margin: 0;
-  color: var(--substrate-ivory);
-  font-size: clamp(1.25rem, 2vw, 1.8rem);
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.substrate-shield__designation {
-  margin-top: 0.55rem;
-  color: var(--substrate-muted);
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.substrate-shield__construct {
-  position: relative;
-  display: grid;
-  min-height: 220px;
-  place-items: center;
-}
-
-/* ---------------------------------------------------------
-   LAYER IV — OVERSIGHT SURFACE
-   Technical presentation and epistemic status indicators.
-   --------------------------------------------------------- */
-
-.substrate-oversight {
-  position: relative;
-  padding: clamp(1rem, 3vw, 2rem);
-  color: var(--substrate-ivory);
-  background: rgba(9, 11, 13, 0.68);
-  border: 1px solid var(--substrate-line);
-  border-radius: var(--substrate-radius-small);
-}
-
-.substrate-oversight__heading {
-  margin: 0 0 1rem;
-  color: var(--substrate-ivory);
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.17em;
-  text-transform: uppercase;
-}
-
-.substrate-oversight__rule {
-  height: 1px;
-  margin-block: 1rem;
   background: linear-gradient(
-    90deg,
-    var(--substrate-gold-line),
-    transparent
+    110deg,
+    transparent 35%,
+    rgba(185, 74, 67, 0.035) 50%,
+    transparent 65%
   );
 }
 
-.substrate-oversight__text {
-  color: var(--substrate-muted);
-  font-size: 0.86rem;
-  line-height: 1.7;
-}
-
-.substrate-oversight__indicator {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.substrate-oversight__indicator::before {
-  width: 7px;
-  aspect-ratio: 1;
-  content: "";
-  background: currentColor;
-  border-radius: 50%;
-}
-
-.substrate-oversight__indicator--red {
-  color: var(--substrate-red);
-}
-
-.substrate-oversight__indicator--gold {
-  color: var(--substrate-gold);
-}
-
-.substrate-oversight__indicator--green {
-  color: var(--substrate-green);
-}
-
-/* ---------------------------------------------------------
-   SUBSTRATE LAYER LABELS
-   --------------------------------------------------------- */
-
-.substrate-layer-label {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--substrate-muted);
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.substrate-layer-label__index {
-  color: var(--substrate-gold);
-  font-variant-numeric: tabular-nums;
-}
-
-.substrate-layer-label__line {
-  flex: 1;
-  height: 1px;
-  background: var(--substrate-line);
-}
-
-/* ---------------------------------------------------------
-   STRUCTURAL DIVIDERS AND TERMINAL MARKERS
-   --------------------------------------------------------- */
-
-.substrate-divider {
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--substrate-line) 18%,
-    var(--substrate-line) 82%,
-    transparent
-  );
-}
+/* GOLD TERMINAL POINTS */
 
 .substrate-terminal {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--substrate-muted);
-  font-family: monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-}
-
-.substrate-terminal::before {
   width: 6px;
-  aspect-ratio: 1;
-  content: "";
-  background: var(--substrate-gold);
-  transform: rotate(45deg);
+  height: 6px;
+
+  border: 1px solid var(--substrate-gold);
+  border-radius: 50%;
+
+  background: rgba(168, 138, 76, 0.15);
+
+  box-shadow:
+    0 0 7px rgba(168, 138, 76, 0.2);
 }
 
-/* ---------------------------------------------------------
-   ACCESSIBILITY AND MOTION
-   --------------------------------------------------------- */
+/* CONNECTIVITY INDICATOR */
 
-@media (prefers-reduced-motion: no-preference) {
-  .substrate-gold-circuit__node,
-  .substrate-red-fork__node {
-    transition:
-      opacity 180ms ease,
-      box-shadow 180ms ease;
-  }
+.substrate-connectivity {
+  width: 7px;
+  height: 7px;
 
-  .substrate-gold-circuit__frame:hover {
-    border-color: rgba(168, 138, 76, 0.68);
-  }
+  border-radius: 50%;
+  background: var(--substrate-green);
+
+  box-shadow:
+    0 0 8px rgba(127, 165, 138, 0.35);
 }
+
+/* SUBSTRATE LABELS */
+
+.substrate-technical-label {
+  color: var(--substrate-ivory);
+
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* STRUCTURAL BOUNDARIES */
+
+.substrate-boundary {
+  border: 1px solid rgba(168, 138, 76, 0.18);
+}
+
+.substrate-boundary-red {
+  border-color: rgba(185, 74, 67, 0.3);
+}
+
+.substrate-boundary-gold {
+  border-color: rgba(168, 138, 76, 0.3);
+}
+
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
-  .substrate-gold-circuit *,
-  .substrate-red-fork *,
-  .substrate-shield * {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-@media (forced-colors: active) {
-  .cmg-substrate,
-  .substrate-shield,
-  .substrate-oversight {
-    border: 1px solid CanvasText;
-  }
-
-  .substrate-red-fork__node,
-  .substrate-gold-circuit__node {
-    outline: 1px solid CanvasText;
+  .substrate-direction::after {
+    transition: none;
   }
 }
