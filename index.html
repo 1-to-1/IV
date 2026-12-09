@@ -5,104 +5,985 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090b0d">
 <title>CMG — Community Modernization Grid | +1HP</title>
+
 <style>
 :root{
-  color-scheme:dark;--bg:#090b0d;--panel:#101417;--panel2:#141a1d;
-  --ivory:#e7e3d8;--gold:#a88a4c;--red:#b94a43;--green:#7fa58a;
-  --muted:#929b9b;--line:rgba(231,227,216,.12);--mono:ui-monospace,SFMono-Regular,Consolas,monospace;
-  --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif
+  color-scheme:dark;
+  --bg:#090b0d;
+  --panel:#101417;
+  --panel2:#141a1d;
+  --ivory:#e7e3d8;
+  --gold:#a88a4c;
+  --red:#b94a43;
+  --green:#7fa58a;
+  --muted:#929b9b;
+  --line:rgba(231,227,216,.12);
+  --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ivory);font-family:var(--sans);letter-spacing:.01em}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ivory);
+  font-family:var(--sans);
+  letter-spacing:.01em;
+}
+
 button,a{font:inherit}
 a{color:inherit;text-decoration:none}
-.shell{min-height:100vh;display:grid;grid-template-columns:260px minmax(0,1fr)}
-.sidebar{position:sticky;top:0;height:100vh;padding:26px 20px 20px;border-right:1px solid var(--line);background:#0c1012;display:flex;flex-direction:column;z-index:5}
-.brand{display:flex;align-items:center;gap:12px;padding:3px 5px 26px}
-.brand-mark{width:36px;height:36px;border:1px solid var(--green);border-radius:50%;display:grid;place-items:center;color:var(--green);font:18px var(--mono);box-shadow:0 0 18px #7fa58a20}
-.brand small,.eyebrow{font:10px var(--mono);letter-spacing:.17em;text-transform:uppercase;color:var(--muted)}
-.brand strong{display:block;font-size:13px;letter-spacing:.08em}
-.brand small{display:block;margin-top:4px}
-.nav-label{margin:22px 8px 10px;color:#667174;font:10px var(--mono);letter-spacing:.18em;text-transform:uppercase}
+
+.shell{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:260px minmax(0,1fr);
+}
+
+.sidebar{
+  position:sticky;
+  top:0;
+  height:100vh;
+  padding:26px 20px 20px;
+  border-right:1px solid var(--line);
+  background:#0c1012;
+  display:flex;
+  flex-direction:column;
+  z-index:5;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:3px 5px 26px;
+}
+
+.brand-mark{
+  width:36px;
+  height:36px;
+  border:1px solid var(--green);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:var(--green);
+  font:18px var(--mono);
+  box-shadow:0 0 18px #7fa58a20;
+}
+
+.brand small,.eyebrow{
+  font:10px var(--mono);
+  letter-spacing:.17em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+.brand strong{
+  display:block;
+  font-size:13px;
+  letter-spacing:.08em;
+}
+
+.brand small{
+  display:block;
+  margin-top:4px;
+}
+
+.nav-label{
+  margin:22px 8px 10px;
+  color:#667174;
+  font:10px var(--mono);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+
 nav{display:grid;gap:5px}
-nav a{padding:11px 12px;border:1px solid transparent;border-radius:4px;color:#b9c0bd;font-size:13px;transition:.2s}
-nav a:hover,nav a.active{background:#141a1d;border-color:var(--line);color:var(--ivory)}
-nav a.active:before{content:"";display:inline-block;width:6px;height:6px;background:var(--green);border-radius:50%;margin:0 10px 1px 0;box-shadow:0 0 9px var(--green)}
-.status{margin-top:auto;padding:14px;border:1px solid var(--line);background:#0e1315;border-radius:4px}
-.status-line{display:flex;align-items:center;gap:8px;color:var(--muted);font:10px var(--mono);letter-spacing:.1em}
-.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 10px #7fa58a88}
-.status p{font-size:11px;line-height:1.6;color:#899392;margin:10px 0 0}
+
+nav a{
+  padding:11px 12px;
+  border:1px solid transparent;
+  border-radius:4px;
+  color:#b9c0bd;
+  font-size:13px;
+  transition:.2s;
+}
+
+nav a:hover,nav a.active{
+  background:#141a1d;
+  border-color:var(--line);
+  color:var(--ivory);
+}
+
+nav a.active:before{
+  content:"";
+  display:inline-block;
+  width:6px;
+  height:6px;
+  background:var(--green);
+  border-radius:50%;
+  margin:0 10px 1px 0;
+  box-shadow:0 0 9px var(--green);
+}
+
+.status{
+  margin-top:auto;
+  padding:14px;
+  border:1px solid var(--line);
+  background:#0e1315;
+  border-radius:4px;
+}
+
+.status-line{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:var(--muted);
+  font:10px var(--mono);
+  letter-spacing:.1em;
+}
+
+.dot{
+  width:7px;
+  height:7px;
+  background:var(--green);
+  border-radius:50%;
+  box-shadow:0 0 10px #7fa58a88;
+}
+
+.status p{
+  font-size:11px;
+  line-height:1.6;
+  color:#899392;
+  margin:10px 0 0;
+}
+
 main{min-width:0}
-.topbar{height:62px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,4vw,58px);color:var(--muted);font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+
+.topbar{
+  height:62px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 clamp(20px,4vw,58px);
+  color:var(--muted);
+  font:10px var(--mono);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
 .topbar span:last-child{color:var(--green)}
-.content{max-width:1320px;margin:auto;padding:0 clamp(20px,4vw,58px) 70px}
-.hero{min-height:570px;display:grid;grid-template-columns:minmax(280px,.82fr) minmax(400px,1.18fr);gap:28px;align-items:center;padding:48px 0 36px;border-bottom:1px solid var(--line)}
+
+.content{
+  max-width:1320px;
+  margin:auto;
+  padding:0 clamp(20px,4vw,58px) 70px;
+}
+
+.hero{
+  min-height:570px;
+  display:grid;
+  grid-template-columns:minmax(280px,.82fr) minmax(400px,1.18fr);
+  gap:28px;
+  align-items:center;
+  padding:48px 0 36px;
+  border-bottom:1px solid var(--line);
+}
+
 .hero-copy{position:relative;z-index:2}
-.eyebrow{color:var(--green);margin-bottom:18px}
-h1{font-size:clamp(36px,5vw,64px);line-height:.98;letter-spacing:-.055em;font-weight:520;margin:0}
-h1 span{display:block;color:var(--gold);font-weight:400}
-.lede{max-width:480px;color:#aeb6b2;font-size:14px;line-height:1.85;margin:24px 0}
-.motto{font:12px/1.9 var(--mono);color:var(--ivory);border-left:2px solid var(--red);padding-left:14px;margin:28px 0}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
-.action{padding:11px 15px;border:1px solid var(--line);border-radius:3px;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}
-.action.primary{background:#1a211e;border-color:#526a59;color:#dce7dc}
+
+.eyebrow{
+  color:var(--green);
+  margin-bottom:18px;
+}
+
+h1{
+  font-size:clamp(36px,5vw,64px);
+  line-height:.98;
+  letter-spacing:-.055em;
+  font-weight:520;
+  margin:0;
+}
+
+h1 span{
+  display:block;
+  color:var(--gold);
+  font-weight:400;
+}
+
+.lede{
+  max-width:480px;
+  color:#aeb6b2;
+  font-size:14px;
+  line-height:1.85;
+  margin:24px 0;
+}
+
+.motto{
+  font:12px/1.9 var(--mono);
+  color:var(--ivory);
+  border-left:2px solid var(--red);
+  padding-left:14px;
+  margin:28px 0;
+}
+
+.actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:26px;
+}
+
+.action{
+  padding:11px 15px;
+  border:1px solid var(--line);
+  border-radius:3px;
+  font:10px var(--mono);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+
+.action.primary{
+  background:#1a211e;
+  border-color:#526a59;
+  color:#dce7dc;
+}
+
 .action:hover{border-color:var(--gold)}
-.visual{position:relative;min-height:430px;overflow:hidden;border:1px solid #ffffff12;background:radial-gradient(ellipse at 50% 50%,#1b2424 0,#101719 40%,#0b0f11 75%);border-radius:5px}
-.visual:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff08,transparent 38%,#0005);pointer-events:none}
-.visual svg{position:absolute;width:100%;height:100%;inset:0}
-.visual-caption{position:absolute;z-index:2;left:18px;right:18px;bottom:15px;display:flex;justify-content:space-between;gap:10px;color:#84908d;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}
-.honey{fill:none;stroke:#77817c;stroke-width:1;opacity:.16}
-.axis{stroke:#e7e3d8;stroke-width:1.6;opacity:.85;filter:url(#softGlow)}
-.axis-halo{stroke:#e7e3d8;stroke-width:9;opacity:.12;filter:url(#softGlow)}
-.fork{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:url(#redGlow)}
-.fork-thin{fill:none;stroke:#e07869;stroke-width:1;opacity:.65}
-.circuit{fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
-.terminal{fill:#111817;stroke:var(--gold);stroke-width:1.5}
-.terminal.active{fill:var(--gold);filter:url(#goldGlow)}
-.eyelet{fill:#0b1110;stroke:var(--green);stroke-width:2.5;filter:url(#greenGlow)}
+
+.visual{
+  position:relative;
+  min-height:430px;
+  overflow:hidden;
+  border:1px solid #ffffff12;
+  background:radial-gradient(
+    ellipse at 50% 50%,
+    #1b2424 0,
+    #101719 40%,
+    #0b0f11 75%
+  );
+  border-radius:5px;
+}
+
+.visual:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,#ffffff08,transparent 38%,#0005);
+  pointer-events:none;
+}
+
+.visual svg{
+  position:absolute;
+  width:100%;
+  height:100%;
+  inset:0;
+}
+
+.visual-caption{
+  position:absolute;
+  z-index:2;
+  left:18px;
+  right:18px;
+  bottom:15px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  color:#84908d;
+  font:9px var(--mono);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.honey{
+  fill:none;
+  stroke:#77817c;
+  stroke-width:1;
+  opacity:.16;
+}
+
+.axis{
+  stroke:#e7e3d8;
+  stroke-width:1.6;
+  opacity:.85;
+  filter:url(#softGlow);
+}
+
+.axis-halo{
+  stroke:#e7e3d8;
+  stroke-width:9;
+  opacity:.12;
+  filter:url(#softGlow);
+}
+
+.fork{
+  fill:none;
+  stroke:var(--red);
+  stroke-width:3;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  filter:url(#redGlow);
+}
+
+.fork-thin{
+  fill:none;
+  stroke:#e07869;
+  stroke-width:1;
+  opacity:.65;
+}
+
+.circuit{
+  fill:none;
+  stroke:var(--gold);
+  stroke-width:1.5;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  opacity:.85;
+}
+
+.terminal{
+  fill:#111817;
+  stroke:var(--gold);
+  stroke-width:1.5;
+}
+
+.terminal.active{
+  fill:var(--gold);
+  filter:url(#goldGlow);
+}
+
+.eyelet{
+  fill:#0b1110;
+  stroke:var(--green);
+  stroke-width:2.5;
+  filter:url(#greenGlow);
+}
+
 .eyelet-core{fill:var(--green)}
-.section{padding:62px 0;border-bottom:1px solid var(--line)}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}
-.section h2{font-size:clamp(23px,3vw,34px);font-weight:450;letter-spacing:-.035em;margin:7px 0 0}
-.section-index{font:10px var(--mono);color:var(--gold);letter-spacing:.15em}
-.section-intro{max-width:620px;color:#9da7a3;font-size:13px;line-height:1.8;margin:0 0 25px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.card{background:linear-gradient(145deg,#141a1d,#0e1315);border:1px solid var(--line);padding:21px;min-height:160px;border-radius:4px}
-.card .tag{font:9px var(--mono);letter-spacing:.15em;color:var(--gold);text-transform:uppercase}
-.card h3{font-size:16px;font-weight:500;margin:17px 0 9px}
-.card p{color:#9da7a3;font-size:12px;line-height:1.75;margin:0}
-.card.red{border-top:2px solid var(--red)}.card.gold{border-top:2px solid var(--gold)}.card.green{border-top:2px solid var(--green)}
-.operations{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.operation{padding:22px;background:#101618;border:1px solid var(--line);border-radius:4px}
-.operation h3{font-size:14px;font-weight:500;margin:0 0 10px}
-.operation p{font-size:12px;color:#9da7a3;line-height:1.7;margin:0}
-.chat-demo{margin-top:16px;border:1px solid var(--line);background:#0b1012;border-radius:4px;padding:16px}
-.chat-head{display:flex;justify-content:space-between;color:var(--muted);font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.message{padding:14px 0;color:#c5cbc6;font-size:12px;line-height:1.7}
-.message small{display:block;color:var(--green);font:9px var(--mono);margin-bottom:5px}
+
+.section{
+  padding:62px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.section-head{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:20px;
+  margin-bottom:26px;
+}
+
+.section h2{
+  font-size:clamp(23px,3vw,34px);
+  font-weight:450;
+  letter-spacing:-.035em;
+  margin:7px 0 0;
+}
+
+.section-index{
+  font:10px var(--mono);
+  color:var(--gold);
+  letter-spacing:.15em;
+}
+
+.section-intro{
+  max-width:620px;
+  color:#9da7a3;
+  font-size:13px;
+  line-height:1.8;
+  margin:0 0 25px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.card{
+  background:linear-gradient(145deg,#141a1d,#0e1315);
+  border:1px solid var(--line);
+  padding:21px;
+  min-height:160px;
+  border-radius:4px;
+}
+
+.card .tag{
+  font:9px var(--mono);
+  letter-spacing:.15em;
+  color:var(--gold);
+  text-transform:uppercase;
+}
+
+.card h3{
+  font-size:16px;
+  font-weight:500;
+  margin:17px 0 9px;
+}
+
+.card p{
+  color:#9da7a3;
+  font-size:12px;
+  line-height:1.75;
+  margin:0;
+}
+
+.card.red{border-top:2px solid var(--red)}
+.card.gold{border-top:2px solid var(--gold)}
+.card.green{border-top:2px solid var(--green)}
+
+.operations{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.operation{
+  padding:22px;
+  background:#101618;
+  border:1px solid var(--line);
+  border-radius:4px;
+}
+
+.operation h3{
+  font-size:14px;
+  font-weight:500;
+  margin:0 0 10px;
+}
+
+.operation p{
+  font-size:12px;
+  color:#9da7a3;
+  line-height:1.7;
+  margin:0;
+}
+
+.chat-demo{
+  margin-top:16px;
+  border:1px solid var(--line);
+  background:#0b1012;
+  border-radius:4px;
+  padding:16px;
+}
+
+.chat-head{
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font:9px var(--mono);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--line);
+}
+
+.message{
+  padding:14px 0;
+  color:#c5cbc6;
+  font-size:12px;
+  line-height:1.7;
+}
+
+.message small{
+  display:block;
+  color:var(--green);
+  font:9px var(--mono);
+  margin-bottom:5px;
+}
+
 .chat-input{display:flex;gap:8px}
-.chat-input input{min-width:0;flex:1;background:#12191b;border:1px solid var(--line);border-radius:3px;padding:11px;color:var(--ivory);font-size:12px}
-.chat-input button{background:#1a211e;border:1px solid #526a59;color:var(--ivory);padding:0 15px;border-radius:3px;font:10px var(--mono);text-transform:uppercase}
-.chat-note{font-size:10px;color:#78827f;margin:9px 0 0}
-footer{padding:30px 0 0;display:flex;justify-content:space-between;gap:20px;color:#78827f;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}
-@keyframes terminalPulse{0%,100%{opacity:.35}50%{opacity:1}}
-@keyframes eyeletTravel{0%{transform:translateY(-138px)}100%{transform:translateY(138px)}}
-@keyframes forkBreathe{0%,100%{opacity:.65}50%{opacity:1}}
-#eyeletGroup{animation:eyeletTravel 5.2s ease-in-out infinite alternate}
+
+.chat-input input{
+  min-width:0;
+  flex:1;
+  background:#12191b;
+  border:1px solid var(--line);
+  border-radius:3px;
+  padding:11px;
+  color:var(--ivory);
+  font-size:12px;
+}
+
+.chat-input button{
+  background:#1a211e;
+  border:1px solid #526a59;
+  color:var(--ivory);
+  padding:0 15px;
+  border-radius:3px;
+  font:10px var(--mono);
+  text-transform:uppercase;
+}
+
+.chat-note{
+  font-size:10px;
+  color:#78827f;
+  margin:9px 0 0;
+}
+
+footer{
+  padding:30px 0 0;
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  color:#78827f;
+  font:9px var(--mono);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+/* -------------------------------------------
+   DOCUMENTATION CONTROL
+   Kept subordinate to the existing directory.
+-------------------------------------------- */
+
+.docs-trigger{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:18px;
+  padding:11px 12px;
+  border:1px solid var(--line);
+  border-radius:4px;
+  background:#101618;
+  color:#b9c0bd;
+  text-align:left;
+  cursor:pointer;
+  font:11px var(--mono);
+  letter-spacing:.04em;
+  transition:border-color .2s,background .2s,color .2s;
+}
+
+.docs-trigger:hover,
+.docs-trigger[aria-expanded="true"]{
+  border-color:#526a59;
+  background:#141d19;
+  color:var(--ivory);
+}
+
+.docs-trigger-mark{
+  color:var(--green);
+  font-size:15px;
+  line-height:1;
+}
+
+.docs-trigger-label{flex:1}
+
+.docs-indicator{
+  color:var(--muted);
+  font-size:11px;
+}
+
+/* Drawer */
+
+.docs-panel{
+  position:fixed;
+  z-index:12;
+  top:0;
+  bottom:0;
+  left:260px;
+  width:min(460px,calc(100vw - 260px));
+  display:flex;
+  flex-direction:column;
+  padding:25px 22px 22px;
+  background:#0d1214;
+  border-right:1px solid rgba(231,227,216,.18);
+  box-shadow:18px 0 55px #0008;
+  transform:translateX(-105%);
+  visibility:hidden;
+  transition:transform .28s ease,visibility .28s;
+  overflow:hidden;
+}
+
+.docs-panel.open{
+  transform:translateX(0);
+  visibility:visible;
+}
+
+.docs-panel-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:15px;
+  padding-bottom:20px;
+  border-bottom:1px solid var(--line);
+}
+
+.docs-panel-header .eyebrow{
+  margin:0 0 8px;
+  font-size:9px;
+}
+
+.docs-panel-header h2{
+  margin:0;
+  font-size:23px;
+  font-weight:450;
+  letter-spacing:-.03em;
+}
+
+.docs-close{
+  width:32px;
+  height:32px;
+  flex:0 0 auto;
+  border:1px solid var(--line);
+  border-radius:3px;
+  background:#12191b;
+  color:var(--ivory);
+  cursor:pointer;
+  font-size:20px;
+  line-height:1;
+}
+
+.docs-source{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:15px 0;
+  border-bottom:1px solid var(--line);
+  color:var(--muted);
+  font:9px var(--mono);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+
+.docs-source a{
+  color:var(--green);
+  margin-left:auto;
+}
+
+.docs-index{
+  flex:1;
+  overflow-y:auto;
+  padding:15px 0;
+}
+
+.docs-muted{
+  color:#899392;
+  font-size:12px;
+  line-height:1.7;
+}
+
+.docs-list{
+  display:grid;
+  gap:7px;
+}
+
+.docs-item{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px 12px;
+  border:1px solid var(--line);
+  border-radius:3px;
+  background:#101618;
+  color:var(--ivory);
+  text-align:left;
+  cursor:pointer;
+  transition:background .2s,border-color .2s;
+}
+
+.docs-item:hover{
+  background:#17201d;
+  border-color:#526a59;
+}
+
+.docs-file-icon{
+  color:var(--gold);
+  font:11px var(--mono);
+}
+
+.docs-file-name{
+  min-width:0;
+  flex:1;
+  overflow-wrap:anywhere;
+  font-size:12px;
+}
+
+.docs-file-path{
+  display:block;
+  margin-top:4px;
+  color:#77827f;
+  font:9px var(--mono);
+}
+
+.docs-item-arrow{
+  color:var(--muted);
+}
+
+.docs-reader{
+  flex:1;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+.docs-reader-toolbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.docs-back,
+.docs-tool{
+  border:1px solid var(--line);
+  border-radius:3px;
+  background:#12191b;
+  color:var(--ivory);
+  padding:8px 10px;
+  cursor:pointer;
+  font:9px var(--mono);
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+
+.docs-tool.primary{
+  border-color:#526a59;
+  background:#1a211e;
+}
+
+.docs-back:hover,
+.docs-tool:hover{border-color:var(--gold)}
+
+.docs-actions{
+  display:flex;
+  gap:6px;
+}
+
+.docs-document{
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  padding:20px 4px 30px 0;
+  color:#c6ccc7;
+  font-size:12px;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+}
+
+.docs-document h1,
+.docs-document h2,
+.docs-document h3,
+.docs-document h4{
+  color:var(--ivory);
+  line-height:1.3;
+  letter-spacing:-.025em;
+  margin:1.5em 0 .65em;
+}
+
+.docs-document h1{font-size:24px}
+.docs-document h2{font-size:19px}
+.docs-document h3{font-size:15px}
+.docs-document h4{font-size:13px}
+
+.docs-document p{margin:0 0 1em}
+
+.docs-document a{
+  color:var(--green);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+
+.docs-document ul,
+.docs-document ol{
+  padding-left:22px;
+  margin:0 0 1em;
+}
+
+.docs-document li{margin:4px 0}
+
+.docs-document blockquote{
+  margin:1em 0;
+  padding:4px 14px;
+  border-left:2px solid var(--gold);
+  color:#aeb6b2;
+}
+
+.docs-document pre{
+  padding:13px;
+  overflow-x:auto;
+  border:1px solid var(--line);
+  border-radius:3px;
+  background:#080c0e;
+  color:#d6d9d1;
+  font:11px/1.65 var(--mono);
+}
+
+.docs-document code{
+  font-family:var(--mono);
+  color:#d5c59d;
+}
+
+.docs-document :not(pre)>code{
+  padding:2px 4px;
+  background:#1a211e;
+  border-radius:2px;
+}
+
+.docs-document table{
+  width:100%;
+  border-collapse:collapse;
+  margin:1em 0;
+  font-size:11px;
+}
+
+.docs-document th,
+.docs-document td{
+  border:1px solid var(--line);
+  padding:7px;
+  text-align:left;
+}
+
+.docs-document th{
+  color:var(--gold);
+  font-weight:500;
+}
+
+.docs-document hr{
+  border:0;
+  border-top:1px solid var(--line);
+  margin:22px 0;
+}
+
+.docs-source-link{
+  display:block;
+  padding:12px 0 0;
+  border-top:1px solid var(--line);
+  color:var(--green);
+  font:9px var(--mono);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+.docs-error{color:#d18a80}
+
+/* Mobile drawer */
+
+@media(max-width:640px){
+  .docs-trigger{
+    width:auto;
+    max-width:210px;
+    margin:12px 0 0 5px;
+    padding:8px 11px;
+  }
+
+  .docs-panel{
+    top:48px;
+    left:0;
+    bottom:0;
+    width:100%;
+    padding:20px 18px;
+    border-right:0;
+    border-top:1px solid var(--line);
+  }
+}
+
+/* Motion */
+
+@keyframes terminalPulse{
+  0%,100%{opacity:.35}
+  50%{opacity:1}
+}
+
+@keyframes eyeletTravel{
+  0%{transform:translateY(-138px)}
+  100%{transform:translateY(138px)}
+}
+
+@keyframes forkBreathe{
+  0%,100%{opacity:.65}
+  50%{opacity:1}
+}
+
+#eyeletGroup{
+  animation:eyeletTravel 5.2s ease-in-out infinite alternate;
+}
+
 .fork{animation:forkBreathe 4s ease-in-out infinite}
+
 .term{animation:terminalPulse 3.6s ease-in-out infinite}
-.term:nth-of-type(2){animation-delay:.6s}.term:nth-of-type(3){animation-delay:1.2s}.term:nth-of-type(4){animation-delay:1.8s}
-@media(max-width:900px){.shell{grid-template-columns:210px minmax(0,1fr)}.hero{grid-template-columns:1fr;gap:20px}.visual{min-height:390px}.grid{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.shell{display:block}.sidebar{position:relative;height:auto;padding:14px 18px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0}.sidebar nav,.nav-label,.status{display:none}.topbar{height:48px}.hero{padding-top:38px;min-height:0}.visual{min-height:330px}.grid,.operations{grid-template-columns:1fr}.section{padding:44px 0}.section-head{align-items:start;flex-direction:column}footer{flex-direction:column}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+.term:nth-of-type(2){animation-delay:.6s}
+.term:nth-of-type(3){animation-delay:1.2s}
+.term:nth-of-type(4){animation-delay:1.8s}
+
+@media(max-width:900px){
+  .shell{grid-template-columns:210px minmax(0,1fr)}
+  .hero{grid-template-columns:1fr;gap:20px}
+  .visual{min-height:390px}
+  .grid{grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:640px){
+  .shell{display:block}
+  .sidebar{
+    position:relative;
+    height:auto;
+    padding:14px 18px;
+    border-right:0;
+    border-bottom:1px solid var(--line);
+  }
+
+  .brand{padding:0}
+  .sidebar nav,.nav-label,.status{display:none}
+  .topbar{height:48px}
+  .hero{padding-top:38px;min-height:0}
+  .visual{min-height:330px}
+  .grid,.operations{grid-template-columns:1fr}
+  .section{padding:44px 0}
+  .section-head{align-items:start;flex-direction:column}
+  footer{flex-direction:column}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition:none!important;
+  }
+}
+
+/* Print only the selected document */
+
+@media print{
+  body{background:white;color:black}
+  body *{visibility:hidden!important}
+  #docsContent,
+  #docsContent *{visibility:visible!important}
+  #docsContent{
+    position:absolute;
+    inset:0;
+    width:100%;
+    padding:20px;
+    color:black;
+    background:white;
+    overflow:visible;
+  }
+}
 </style>
 </head>
+
 <body>
 <div class="shell">
+
   <aside class="sidebar">
-    <div class="brand"><div class="brand-mark">∅</div><div><strong>+1HP / CMG</strong><small>Community Modernization Grid</small></div></div>
+
+    <div class="brand">
+      <div class="brand-mark">∅</div>
+      <div>
+        <strong>+1HP / CMG</strong>
+        <small>Community Modernization Grid</small>
+      </div>
+    </div>
+
     <div class="nav-label">Directory</div>
+
     <nav aria-label="Main navigation">
       <a class="active" href="#mission">I. Mission</a>
       <a href="#initiatives">II. Initiatives</a>
@@ -110,146 +991,978 @@ footer{padding:30px 0 0;display:flex;justify-content:space-between;gap:20px;colo
       <a href="#operational">IV. Operational</a>
       <a href="#involved">Get involved</a>
     </nav>
-    <div class="status"><div class="status-line"><i class="dot"></i> SUBSTRATE ACTIVE</div><p>Architectural substrate · Information integrity · Connectional system</p></div>
+
+    <!-- Documentation control -->
+    <button
+      id="docsToggle"
+      class="docs-trigger"
+      type="button"
+      aria-expanded="false"
+      aria-controls="docsDrawer"
+    >
+      <span class="docs-trigger-mark">:D</span>
+      <span class="docs-trigger-label">Documentation</span>
+      <span class="docs-indicator">↗</span>
+    </button>
+
+    <div class="status">
+      <div class="status-line">
+        <i class="dot"></i>
+        SUBSTRATE ACTIVE
+      </div>
+      <p>
+        Architectural substrate · Information integrity ·
+        Connectional system
+      </p>
+    </div>
+
   </aside>
-  <main>
-    <div class="topbar"><span>Humanitarian Project / Ground Zero</span><span>Obsidian Shield Construct&nbsp; / &nbsp;IV</span></div>
-    <div class="content">
-      <section class="hero" id="mission">
-        <div class="hero-copy">
-          <div class="eyebrow">Architectural Substrate · Information Integrity · Connectional System</div>
-          <h1>Community<span>Modernization</span>Grid</h1>
-          <p class="lede">A modular public-facing framework for connecting initiatives, operational resources, and information systems through a coherent architectural substrate.</p>
-          <div class="motto">Evidence Builds Trust.<br>Law Is To Be Made Clear.</div>
-          <div class="actions"><a class="action primary" href="#initiatives">Explore the grid</a><a class="action" href="#involved">Get involved</a></div>
+
+  <!-- Documentation drawer -->
+  <aside
+    class="docs-panel"
+    id="docsDrawer"
+    aria-hidden="true"
+    aria-label="Project documentation"
+  >
+
+    <div class="docs-panel-header">
+      <div>
+        <div class="eyebrow">+1HP / REPOSITORY</div>
+        <h2>Documentation</h2>
+      </div>
+
+      <button
+        id="docsClose"
+        class="docs-close"
+        type="button"
+        aria-label="Close documentation"
+      >×</button>
+    </div>
+
+    <div class="docs-source">
+      <span class="dot"></span>
+      <span>PROJECT-1HP / DOCUMENTATION</span>
+      <a
+        href="https://github.com/Project-1HP/Documentation"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Open documentation repository on GitHub"
+      >GitHub ↗</a>
+    </div>
+
+    <div id="docsIndex" class="docs-index">
+      <p class="docs-muted">Documentation is ready to load.</p>
+    </div>
+
+    <div id="docsReader" class="docs-reader" hidden>
+
+      <div class="docs-reader-toolbar">
+        <button id="docsBack" class="docs-back" type="button">
+          ← Documents
+        </button>
+
+        <div class="docs-actions">
+          <button id="docsPdf" class="docs-tool primary" type="button">
+            ↓ PDF
+          </button>
+          <button id="docsPrint" class="docs-tool" type="button">
+            Print
+          </button>
         </div>
-        <div class="visual" role="img" aria-label="Animated CMG substrate showing paired red fork geometry, a central illuminated axis, gold circuitry terminals and a green moving eyelet">
-          <svg viewBox="0 0 620 430" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      </div>
+
+      <article id="docsContent" class="docs-document"></article>
+
+      <a
+        id="docsSourceLink"
+        class="docs-source-link"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View original on GitHub ↗
+      </a>
+
+    </div>
+
+  </aside>
+
+  <main>
+
+    <div class="topbar">
+      <span>Humanitarian Project / Ground Zero</span>
+      <span>Obsidian Shield Construct&nbsp; / &nbsp;IV</span>
+    </div>
+
+    <div class="content">
+
+      <section class="hero" id="mission">
+
+        <div class="hero-copy">
+          <div class="eyebrow">
+            Architectural Substrate · Information Integrity ·
+            Connectional System
+          </div>
+
+          <h1>
+            Community
+            <span>Modernization</span>
+            Grid
+          </h1>
+
+          <p class="lede">
+            A modular public-facing framework for connecting
+            initiatives, operational resources, and information
+            systems through a coherent architectural substrate.
+          </p>
+
+          <div class="motto">
+            Evidence Builds Trust.<br>
+            Law Is To Be Made Clear.
+          </div>
+
+          <div class="actions">
+            <a class="action primary" href="#initiatives">
+              Explore the grid
+            </a>
+            <a class="action" href="#involved">
+              Get involved
+            </a>
+          </div>
+        </div>
+
+        <div
+          class="visual"
+          role="img"
+          aria-label="Animated CMG substrate showing paired red fork geometry, a central illuminated axis, gold circuitry terminals and a green moving eyelet"
+        >
+
+          <svg
+            viewBox="0 0 620 430"
+            preserveAspectRatio="xMidYMid meet"
+            aria-hidden="true"
+          >
+
             <defs>
-              <filter id="softGlow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-              <filter id="redGlow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-              <filter id="goldGlow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-              <filter id="greenGlow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-              <pattern id="hex" width="52" height="45" patternUnits="userSpaceOnUse">
-                <path class="honey" d="M13 1 L26 8.5 L26 23.5 L13 31 L0 23.5 L0 8.5 Z M39 23.5 L52 31 L52 46 L39 53.5 L26 46 L26 31 Z"/>
+              <filter id="softGlow">
+                <feGaussianBlur stdDeviation="4" result="b"/>
+                <feMerge>
+                  <feMergeNode in="b"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+
+              <filter id="redGlow">
+                <feGaussianBlur stdDeviation="3" result="b"/>
+                <feMerge>
+                  <feMergeNode in="b"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+
+              <filter id="goldGlow">
+                <feGaussianBlur stdDeviation="5" result="b"/>
+                <feMerge>
+                  <feMergeNode in="b"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+
+              <filter id="greenGlow">
+                <feGaussianBlur stdDeviation="6" result="b"/>
+                <feMerge>
+                  <feMergeNode in="b"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+
+              <pattern
+                id="hex"
+                width="52"
+                height="45"
+                patternUnits="userSpaceOnUse"
+              >
+                <path
+                  class="honey"
+                  d="
+                    M13 1 L26 8.5 L26 23.5 L13 31
+                    L0 23.5 L0 8.5 Z
+                    M39 23.5 L52 31 L52 46
+                    L39 53.5 L26 46 L26 31 Z
+                  "
+                />
               </pattern>
             </defs>
+
             <rect width="620" height="430" fill="url(#hex)"/>
-            <g opacity=".35" stroke="#7fa58a" stroke-width=".7" fill="none"><path d="M310 22V408M75 215H545"/><circle cx="310" cy="215" r="150" stroke-dasharray="2 9"/></g>
+
+            <g
+              opacity=".35"
+              stroke="#7fa58a"
+              stroke-width=".7"
+              fill="none"
+            >
+              <path d="M310 22V408M75 215H545"/>
+              <circle cx="310" cy="215" r="150" stroke-dasharray="2 9"/>
+            </g>
+
             <!-- Paired fork members converge through the shared central structure. -->
-            <path class="fork" d="M78 95 C150 104 186 150 228 191 L290 215 L228 239 C186 280 150 326 78 335"/>
-            <path class="fork" d="M542 95 C470 104 434 150 392 191 L330 215 L392 239 C434 280 470 326 542 335"/>
-            <path class="fork-thin" d="M90 110 C160 124 193 163 238 197 L300 215 L238 233 C193 267 160 306 90 320 M530 110 C460 124 427 163 382 197 L320 215 L382 233 C427 267 460 306 530 320"/>
-            <path class="axis-halo" d="M310 38V392"/><path class="axis" d="M310 38V392"/>
-            <!-- Gold Sight circuitry: terminal paths deliberately step off-grid toward the fork. -->
+
+            <path
+              class="fork"
+              d="M78 95 C150 104 186 150 228 191
+                 L290 215 L228 239
+                 C186 280 150 326 78 335"
+            />
+
+            <path
+              class="fork"
+              d="M542 95 C470 104 434 150 392 191
+                 L330 215 L392 239
+                 C434 280 470 326 542 335"
+            />
+
+            <path
+              class="fork-thin"
+              d="
+                M90 110 C160 124 193 163 238 197
+                L300 215 L238 233
+                C193 267 160 306 90 320
+
+                M530 110 C460 124 427 163 382 197
+                L320 215 L382 233
+                C427 267 460 306 530 320
+              "
+            />
+
+            <path class="axis-halo" d="M310 38V392"/>
+            <path class="axis" d="M310 38V392"/>
+
+            <!-- Gold Sight circuitry -->
             <g class="circuit">
+
               <path d="M310 78H250V108H198V132H154V151H118"/>
               <path d="M310 130H266V151H230V169H184V184H145"/>
               <path d="M310 182H276V193H248V205H218"/>
+
               <path d="M310 352H250V322H198V298H154V279H118"/>
               <path d="M310 300H266V279H230V261H184V246H145"/>
               <path d="M310 248H276V237H248V225H218"/>
+
               <path d="M310 78H370V108H422V132H466V151H502"/>
               <path d="M310 130H354V151H390V169H436V184H475"/>
               <path d="M310 182H344V193H372V205H402"/>
+
               <path d="M310 352H370V322H422V298H466V279H502"/>
               <path d="M310 300H354V279H390V261H436V246H475"/>
               <path d="M310 248H344V237H372V225H402"/>
+
             </g>
+
             <g>
-              <circle class="terminal term" cx="118" cy="151" r="5"/><circle class="terminal term" cx="145" cy="184" r="5"/>
-              <circle class="terminal term" cx="118" cy="279" r="5"/><circle class="terminal term" cx="145" cy="246" r="5"/>
-              <circle class="terminal term" cx="502" cy="151" r="5"/><circle class="terminal term" cx="475" cy="184" r="5"/>
-              <circle class="terminal term" cx="502" cy="279" r="5"/><circle class="terminal term" cx="475" cy="246" r="5"/>
-              <circle class="terminal" cx="198" cy="132" r="3"/><circle class="terminal" cx="422" cy="132" r="3"/>
-              <circle class="terminal" cx="198" cy="298" r="3"/><circle class="terminal" cx="422" cy="298" r="3"/>
+              <circle class="terminal term" cx="118" cy="151" r="5"/>
+              <circle class="terminal term" cx="145" cy="184" r="5"/>
+              <circle class="terminal term" cx="118" cy="279" r="5"/>
+              <circle class="terminal term" cx="145" cy="246" r="5"/>
+
+              <circle class="terminal term" cx="502" cy="151" r="5"/>
+              <circle class="terminal term" cx="475" cy="184" r="5"/>
+              <circle class="terminal term" cx="502" cy="279" r="5"/>
+              <circle class="terminal term" cx="475" cy="246" r="5"/>
+
+              <circle class="terminal" cx="198" cy="132" r="3"/>
+              <circle class="terminal" cx="422" cy="132" r="3"/>
+              <circle class="terminal" cx="198" cy="298" r="3"/>
+              <circle class="terminal" cx="422" cy="298" r="3"/>
             </g>
-            <g id="eyeletGroup"><circle class="eyelet" cx="310" cy="0" r="10"/><circle class="eyelet-core" cx="310" cy="0" r="2.5"/></g>
-            <circle cx="310" cy="215" r="4" fill="#e7e3d8" filter="url(#softGlow)"/>
-            <g fill="#929b9b" font-family="monospace" font-size="8" letter-spacing="1.2"><text x="28" y="30">RED FORK / KINEMATIC FIELD</text><text x="420" y="30">GOLD SIGHT / TERMINAL LOGIC</text><text x="322" y="412">AXIS / EYELET PATH</text></g>
+
+            <g id="eyeletGroup">
+              <circle class="eyelet" cx="310" cy="0" r="10"/>
+              <circle class="eyelet-core" cx="310" cy="0" r="2.5"/>
+            </g>
+
+            <circle
+              cx="310"
+              cy="215"
+              r="4"
+              fill="#e7e3d8"
+              filter="url(#softGlow)"
+            />
+
+            <g
+              fill="#929b9b"
+              font-family="monospace"
+              font-size="8"
+              letter-spacing="1.2"
+            >
+              <text x="28" y="30">RED FORK / KINEMATIC FIELD</text>
+              <text x="420" y="30">GOLD SIGHT / TERMINAL LOGIC</text>
+              <text x="322" y="412">AXIS / EYELET PATH</text>
+            </g>
+
           </svg>
-          <div class="visual-caption"><span>Obsidian honeycomb / substrate IV</span><span>Sequence: 01—08</span></div>
+
+          <div class="visual-caption">
+            <span>Obsidian honeycomb / substrate IV</span>
+            <span>Sequence: 01—08</span>
+          </div>
+
         </div>
       </section>
 
       <section class="section" id="initiatives">
-        <div class="section-head"><div><div class="section-index">II / INITIATIVES</div><h2>Structured areas of development</h2></div><span class="eyebrow">Modular by design</span></div>
-        <p class="section-intro">The grid is a front-facing index. Each area can connect to a separately maintained implementation, repository, or operational resource without making the landing page responsible for every subsystem.</p>
+
+        <div class="section-head">
+          <div>
+            <div class="section-index">II / INITIATIVES</div>
+            <h2>Structured areas of development</h2>
+          </div>
+          <span class="eyebrow">Modular by design</span>
+        </div>
+
+        <p class="section-intro">
+          The grid is a front-facing index. Each area can connect
+          to a separately maintained implementation, repository,
+          or operational resource without making the landing page
+          responsible for every subsystem.
+        </p>
+
         <div class="grid">
-          <article class="card red"><div class="tag">01 / Architecture</div><h3>Obsidian Shield Construct</h3><p>A layered visual and structural foundation for the CMG interface, with distinct substrate components and explicit boundaries.</p></article>
-          <article class="card gold"><div class="tag">02 / Information</div><h3>Epistemic Articulacy</h3><p>Clear separation of source records, observations, analysis, hypotheses, and conclusions to support traceable communication.</p></article>
-          <article class="card green"><div class="tag">03 / Integrity</div><h3>Modernization Integrity</h3><p>Modular modernization with attention to provenance, continuity, versioning, and verifiable change.</p></article>
+
+          <article class="card red">
+            <div class="tag">01 / Architecture</div>
+            <h3>Obsidian Shield Construct</h3>
+            <p>
+              A layered visual and structural foundation for the
+              CMG interface, with distinct substrate components
+              and explicit boundaries.
+            </p>
+          </article>
+
+          <article class="card gold">
+            <div class="tag">02 / Information</div>
+            <h3>Epistemic Articulacy</h3>
+            <p>
+              Clear separation of source records, observations,
+              analysis, hypotheses, and conclusions to support
+              traceable communication.
+            </p>
+          </article>
+
+          <article class="card green">
+            <div class="tag">03 / Integrity</div>
+            <h3>Modernization Integrity</h3>
+            <p>
+              Modular modernization with attention to provenance,
+              continuity, versioning, and verifiable change.
+            </p>
+          </article>
+
         </div>
       </section>
 
       <section class="section" id="efforts">
-        <div class="section-head"><div><div class="section-index">III / EFFORTS</div><h2>Substrate components</h2></div></div>
+
+        <div class="section-head">
+          <div>
+            <div class="section-index">III / EFFORTS</div>
+            <h2>Substrate components</h2>
+          </div>
+        </div>
+
         <div class="grid">
-          <article class="card"><div class="tag">I / Red</div><h3>Red Fork Sequence</h3><p>Paired members articulate a shared geometry. Their directional movement is represented as a controlled off-grid transition.</p></article>
-          <article class="card"><div class="tag">II / Gold</div><h3>Gold Sight Circuitry</h3><p>Terminal paths define the activation sequence. Gold traces route through the honeycomb and terminate at deliberate nodes.</p></article>
-          <article class="card"><div class="tag">III / Obsidian</div><h3>Glass Shield</h3><p>A restrained protective surface that frames the system without obscuring the underlying structural relationships.</p></article>
-          <article class="card"><div class="tag">IV / Ivory</div><h3>Oversight Surface</h3><p>The readable interface layer: navigation, labels, indicators, and operational information.</p></article>
-          <article class="card"><div class="tag">V / Green</div><h3>Central Eyelet</h3><p>A moving indicator traverses the illuminated axis to make the terminal sequence legible as an ongoing process.</p></article>
-          <article class="card"><div class="tag">VI / Grid</div><h3>Honeycomb Nexus</h3><p>An aligned geometric substrate that organizes connections while preserving negative space and visual hierarchy.</p></article>
+
+          <article class="card">
+            <div class="tag">I / Red</div>
+            <h3>Red Fork Sequence</h3>
+            <p>
+              Paired members articulate a shared geometry.
+              Their directional movement is represented as
+              a controlled off-grid transition.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="tag">II / Gold</div>
+            <h3>Gold Sight Circuitry</h3>
+            <p>
+              Terminal paths define the activation sequence.
+              Gold traces route through the honeycomb and
+              terminate at deliberate nodes.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="tag">III / Obsidian</div>
+            <h3>Glass Shield</h3>
+            <p>
+              A restrained protective surface that frames
+              the system without obscuring the underlying
+              structural relationships.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="tag">IV / Ivory</div>
+            <h3>Oversight Surface</h3>
+            <p>
+              The readable interface layer: navigation,
+              labels, indicators, and operational information.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="tag">V / Green</div>
+            <h3>Central Eyelet</h3>
+            <p>
+              A moving indicator traverses the illuminated
+              axis to make the terminal sequence legible
+              as an ongoing process.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="tag">VI / Grid</div>
+            <h3>Honeycomb Nexus</h3>
+            <p>
+              An aligned geometric substrate that organizes
+              connections while preserving negative space
+              and visual hierarchy.
+            </p>
+          </article>
+
         </div>
       </section>
 
       <section class="section" id="operational">
-        <div class="section-head"><div><div class="section-index">IV / OPERATIONAL</div><h2>Connection layer</h2></div></div>
-        <div class="operations">
-          <article class="operation"><h3>Public communication</h3><p>A public-facing entry point can route messages to a separate service such as Telegram. The interface shown here is a layout demonstration, not a live messaging connection.</p></article>
-          <article class="operation"><h3>Repository structure</h3><p>Keep the landing page lightweight and separate styles, substrate graphics, interaction logic, and service integrations into maintainable modules.</p></article>
+
+        <div class="section-head">
+          <div>
+            <div class="section-index">IV / OPERATIONAL</div>
+            <h2>Connection layer</h2>
+          </div>
         </div>
+
+        <div class="operations">
+
+          <article class="operation">
+            <h3>Public communication</h3>
+            <p>
+              A public-facing entry point can route messages
+              to a separate service such as Telegram. The
+              interface shown here is a layout demonstration,
+              not a live messaging connection.
+            </p>
+          </article>
+
+          <article class="operation">
+            <h3>Repository structure</h3>
+            <p>
+              Keep the landing page lightweight and separate
+              styles, substrate graphics, interaction logic,
+              and service integrations into maintainable modules.
+            </p>
+          </article>
+
+        </div>
+
         <div class="chat-demo">
-          <div class="chat-head"><span>CMG / Public channel preview</span><span>Interface demonstration</span></div>
-          <div class="message"><small>CMG SYSTEM · SAMPLE</small>Welcome to the Community Modernization Grid. This preview illustrates the public conversation surface; messages are not transmitted or stored.</div>
-          <form class="chat-input" id="demoForm"><input id="demoMessage" maxlength="64" placeholder="Write a short public message…" aria-label="Demo message"><button type="submit">Preview</button></form>
-          <p class="chat-note">64-character display limit · Local preview only · No backend connected</p>
+
+          <div class="chat-head">
+            <span>CMG / Public channel preview</span>
+            <span>Interface demonstration</span>
+          </div>
+
+          <div class="message">
+            <small>CMG SYSTEM · SAMPLE</small>
+            Welcome to the Community Modernization Grid.
+            This preview illustrates the public conversation
+            surface; messages are not transmitted or stored.
+          </div>
+
+          <form class="chat-input" id="demoForm">
+            <input
+              id="demoMessage"
+              maxlength="64"
+              placeholder="Write a short public message…"
+              aria-label="Demo message"
+            >
+            <button type="submit">Preview</button>
+          </form>
+
+          <p class="chat-note">
+            64-character display limit · Local preview only ·
+            No backend connected
+          </p>
+
           <div id="previewOutput" aria-live="polite"></div>
+
         </div>
       </section>
 
       <section class="section" id="involved">
-        <div class="section-head"><div><div class="section-index">GET INVOLVED</div><h2>Connect to the project</h2></div></div>
-        <p class="section-intro">Use the project’s published channels for participation and correspondence. Contact forms and inbox feeds should be connected only after a backend service, access controls, and retention behavior are configured.</p>
-        <div class="actions"><a class="action primary" href="https://github.com/1-to-1/IV" target="_blank" rel="noopener noreferrer">CMG repository</a><a class="action" href="https://linktr.ee/1HP_Project" target="_blank" rel="noopener noreferrer">Project links</a></div>
+
+        <div class="section-head">
+          <div>
+            <div class="section-index">GET INVOLVED</div>
+            <h2>Connect to the project</h2>
+          </div>
+        </div>
+
+        <p class="section-intro">
+          Use the project’s published channels for participation
+          and correspondence. Contact forms and inbox feeds should
+          be connected only after a backend service, access
+          controls, and retention behavior are configured.
+        </p>
+
+        <div class="actions">
+          <a
+            class="action primary"
+            href="https://github.com/1-to-1/IV"
+            target="_blank"
+            rel="noopener noreferrer"
+          >CMG repository</a>
+
+          <a
+            class="action"
+            href="https://linktr.ee/1HP_Project"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Project links</a>
+        </div>
+
       </section>
-      <footer><span>Humanitarian Project (+1HP)</span><span>Evidence · Ethics · Epistemics</span><span>CMG / Structural preview</span></footer>
+
+      <footer>
+        <span>Humanitarian Project (+1HP)</span>
+        <span>Evidence · Ethics · Epistemics</span>
+        <span>CMG / Structural preview</span>
+      </footer>
+
     </div>
   </main>
 </div>
+
+<!-- External libraries used only by the documentation reader -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2pdf.js/dist/html2pdf.bundle.min.js"></script>
+
 <script>
+/* -------------------------------------------
+   CMG LOCAL INTERACTIONS
+-------------------------------------------- */
+
 (() => {
   const form = document.getElementById('demoForm');
   const input = document.getElementById('demoMessage');
   const output = document.getElementById('previewOutput');
+
   form.addEventListener('submit', event => {
     event.preventDefault();
+
     const value = input.value.trim();
     if (!value) return;
+
     const row = document.createElement('div');
     row.className = 'message';
+
     const label = document.createElement('small');
     label.textContent = 'LOCAL PREVIEW';
+
     const body = document.createElement('span');
     body.textContent = value;
+
     row.append(label, body);
     output.replaceChildren(row);
     input.value = '';
   });
+
   const links = [...document.querySelectorAll('nav a')];
-  const sections = links.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+
+  const sections = links
+    .map(link => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
+          links.forEach(link => {
+            link.classList.toggle(
+              'active',
+              link.getAttribute('href') === '#' + entry.target.id
+            );
+          });
         }
       });
     }, {rootMargin:'-25% 0px -60% 0px'});
+
     sections.forEach(section => observer.observe(section));
   }
 })();
+
+
+/* -------------------------------------------
+   DOCUMENTATION DRAWER
+   Source: Project-1HP/Documentation
+-------------------------------------------- */
+
+(() => {
+  const OWNER = 'Project-1HP';
+  const REPO = 'Documentation';
+  const BRANCH = 'main';
+
+  const API_ROOT =
+    `https://api.github.com/repos/${OWNER}/${REPO}/contents`;
+
+  const RAW_ROOT =
+    `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`;
+
+  const toggle = document.getElementById('docsToggle');
+  const drawer = document.getElementById('docsDrawer');
+  const closeButton = document.getElementById('docsClose');
+
+  const index = document.getElementById('docsIndex');
+  const reader = document.getElementById('docsReader');
+  const content = document.getElementById('docsContent');
+
+  const backButton = document.getElementById('docsBack');
+  const pdfButton = document.getElementById('docsPdf');
+  const printButton = document.getElementById('docsPrint');
+  const sourceLink = document.getElementById('docsSourceLink');
+
+  let documents = [];
+  let selectedDocument = null;
+  let documentsLoaded = false;
+  let loadingDocuments = false;
+
+  function setDrawer(open) {
+    drawer.classList.toggle('open', open);
+    drawer.setAttribute('aria-hidden', String(!open));
+    toggle.setAttribute('aria-expanded', String(open));
+
+    if (open) {
+      toggle.querySelector('.docs-indicator').textContent = '×';
+
+      if (!documentsLoaded && !loadingDocuments) {
+        loadDocuments();
+      }
+    } else {
+      toggle.querySelector('.docs-indicator').textContent = '↗';
+    }
+  }
+
+  toggle.addEventListener('click', () => {
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    setDrawer(!isOpen);
+  });
+
+  closeButton.addEventListener('click', () => {
+    setDrawer(false);
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      setDrawer(false);
+    }
+  });
+
+
+  /* Retrieve a directory from GitHub */
+
+  async function fetchDirectory(path = '') {
+    const url = path
+      ? `${API_ROOT}/${path.split('/').map(encodeURIComponent).join('/')}`
+      : API_ROOT;
+
+    const response = await fetch(url, {
+      headers: {
+        'Accept': 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28'
+      }
+    });
+
+    if (response.status === 404) {
+      return null;
+    }
+
+    if (!response.ok) {
+      throw new Error(
+        `GitHub returned ${response.status} while retrieving ${path || 'the repository root'}.`
+      );
+    }
+
+    return response.json();
+  }
+
+
+  /* Recursively collect Markdown files */
+
+  async function collectMarkdown(path = '') {
+    const entries = await fetchDirectory(path);
+
+    if (!entries) return [];
+
+    if (!Array.isArray(entries)) {
+      throw new Error('Unexpected GitHub directory response.');
+    }
+
+    const found = [];
+
+    for (const entry of entries) {
+      if (entry.type === 'dir') {
+        const nested = await collectMarkdown(entry.path);
+        found.push(...nested);
+      } else if (
+        entry.type === 'file' &&
+        /\.md$/i.test(entry.name)
+      ) {
+        found.push(entry);
+      }
+    }
+
+    return found;
+  }
+
+
+  /* Build the document list */
+
+  function renderDocumentList() {
+    index.replaceChildren();
+
+    if (!documents.length) {
+      const empty = document.createElement('p');
+      empty.className = 'docs-muted';
+      empty.textContent =
+        'No Markdown documents are currently available in this repository. Add .md files to the Documentation repository and they will appear here.';
+      index.append(empty);
+      return;
+    }
+
+    const list = document.createElement('div');
+    list.className = 'docs-list';
+
+    documents.forEach(file => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'docs-item';
+
+      const icon = document.createElement('span');
+      icon.className = 'docs-file-icon';
+      icon.textContent = 'MD';
+
+      const label = document.createElement('span');
+      label.className = 'docs-file-name';
+
+      const filename = document.createElement('span');
+      filename.textContent = file.name;
+
+      const path = document.createElement('span');
+      path.className = 'docs-file-path';
+      path.textContent = file.path;
+
+      label.append(filename, path);
+
+      const arrow = document.createElement('span');
+      arrow.className = 'docs-item-arrow';
+      arrow.textContent = '↗';
+
+      button.append(icon, label, arrow);
+
+      button.addEventListener('click', () => {
+        openDocument(file);
+      });
+
+      list.append(button);
+    });
+
+    index.append(list);
+  }
+
+
+  /* Load repository documents */
+
+  async function loadDocuments() {
+    loadingDocuments = true;
+
+    index.innerHTML =
+      '<p class="docs-muted">Retrieving repository documents…</p>';
+
+    try {
+      documents = await collectMarkdown();
+
+      documents.sort((a, b) =>
+        a.path.localeCompare(b.path, undefined, {
+          sensitivity:'base'
+        })
+      );
+
+      documentsLoaded = true;
+      renderDocumentList();
+
+    } catch (error) {
+      index.replaceChildren();
+
+      const message = document.createElement('p');
+      message.className = 'docs-muted docs-error';
+      message.textContent =
+        error.message ||
+        'Unable to retrieve documentation. Check repository visibility and network access.';
+
+      index.append(message);
+
+    } finally {
+      loadingDocuments = false;
+    }
+  }
+
+
+  /* Open and render a Markdown document */
+
+  async function openDocument(file) {
+    selectedDocument = file;
+
+    index.hidden = true;
+    reader.hidden = false;
+
+    content.replaceChildren();
+
+    const loading = document.createElement('p');
+    loading.className = 'docs-muted';
+    loading.textContent = 'Loading document…';
+    content.append(loading);
+
+    const rawUrl = file.download_url ||
+      `${RAW_ROOT}${file.path.split('/').map(encodeURIComponent).join('/')}`;
+
+    sourceLink.href = file.html_url ||
+      `https://github.com/${OWNER}/${REPO}/blob/${BRANCH}/${file.path}`;
+
+    try {
+      const response = await fetch(rawUrl);
+
+      if (!response.ok) {
+        throw new Error(`Unable to load document (${response.status}).`);
+      }
+
+      const markdown = await response.text();
+
+      if (!window.marked || !window.DOMPurify) {
+        throw new Error('The Markdown rendering libraries did not load.');
+      }
+
+      const rendered = window.marked.parse(markdown);
+
+      const safeHTML = window.DOMPurify.sanitize(rendered, {
+        USE_PROFILES: {html:true}
+      });
+
+      content.innerHTML = safeHTML;
+
+      content.querySelectorAll('a').forEach(link => {
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      });
+
+      content.querySelectorAll('img').forEach(image => {
+        image.loading = 'lazy';
+        image.style.maxWidth = '100%';
+        image.style.height = 'auto';
+      });
+
+      content.scrollTop = 0;
+
+    } catch (error) {
+      content.replaceChildren();
+
+      const message = document.createElement('p');
+      message.className = 'docs-muted docs-error';
+      message.textContent =
+        error.message || 'Unable to display this document.';
+
+      content.append(message);
+    }
+  }
+
+
+  /* Return to the document index */
+
+  backButton.addEventListener('click', () => {
+    reader.hidden = true;
+    index.hidden = false;
+    selectedDocument = null;
+  });
+
+
+  /* Export the selected document as PDF */
+
+  pdfButton.addEventListener('click', async () => {
+    if (!selectedDocument) return;
+
+    if (!window.html2pdf) {
+      alert('The PDF library did not load. Please check your connection.');
+      return;
+    }
+
+    const originalText = pdfButton.textContent;
+    pdfButton.disabled = true;
+    pdfButton.textContent = 'Preparing…';
+
+    const safeFilename = selectedDocument.name
+      .replace(/\.md$/i, '')
+      .replace(/[^a-z0-9-_]+/gi, '-')
+      .replace(/^-+|-+$/g, '');
+
+    const options = {
+      margin: [12, 12, 12, 12],
+      filename: `${safeFilename || 'CMG-document'}.pdf`,
+      image: {
+        type:'jpeg',
+        quality:0.96
+      },
+      html2canvas: {
+        scale:2,
+        useCORS:true,
+        backgroundColor:'#ffffff'
+      },
+      jsPDF: {
+        unit:'mm',
+        format:'a4',
+        orientation:'portrait'
+      },
+      pagebreak: {
+        mode:['css','legacy']
+      }
+    };
+
+    try {
+      await window.html2pdf()
+        .set(options)
+        .from(content)
+        .save();
+
+    } catch (error) {
+      alert('PDF generation failed. You can use the Print option instead.');
+    } finally {
+      pdfButton.disabled = false;
+      pdfButton.textContent = originalText;
+    }
+  });
+
+
+  /* Print the selected document */
+
+  printButton.addEventListener('click', () => {
+    if (!selectedDocument) return;
+
+    window.print();
+  });
+
+})();
 </script>
+
 </body>
 </html>
