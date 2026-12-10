@@ -687,4 +687,5 @@ export function validateGeometry() {
       shieldVertexCount: GEOMETRY_CONFIG.shieldVertices
     }
   };
-}
+     }
+     
