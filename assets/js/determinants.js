@@ -140,6 +140,10 @@ export const AEIOU = Object.freeze({
   }
 });
 
+export const TERMINAL_ORDER = Object.freeze(
+  Object.keys(AEIOU)
+);
+
 export const CRIO_QUALIFICATION_DIMENSIONS = Object.freeze([
   "continuity",
   "temporal",

@@ -18,6 +18,7 @@ import {
   selectTerminal,
   startSequence,
   completeSequence,
+  cancelSequence,
   recordDisturbance,
   setEvaluation,
   evaluateState,
@@ -87,7 +88,7 @@ function getEvaluationInput(dimension) {
 
   return {
     status: statusElement.value,
-    evidence: evidenceElement.value.trim()
+    evidenceReference: evidenceElement.value.trim()
   };
 }
 
@@ -185,7 +186,7 @@ async function activateTerminal() {
       index++
     ) {
       if (token !== activationToken) {
-        throw new Error("Sequence execution was interrupted.");
+        return;
       }
 
       const partial = {
@@ -203,7 +204,7 @@ async function activateTerminal() {
     }
 
     if (token !== activationToken) {
-      throw new Error("Sequence execution was interrupted.");
+      return;
     }
 
     /* -----------------------------------------------
@@ -224,6 +225,10 @@ async function activateTerminal() {
     refresh();
 
   } catch (error) {
+    if (token !== activationToken) {
+      return;
+    }
+
     if (state.running) {
       state.running = false;
       state.lifecycle = "FAILED";
@@ -296,18 +301,8 @@ function readEvaluation() {
       state,
       dimension,
       input.status,
-      input.evidence
+      input.evidenceReference
     );
-
-    /*
-     * UI compatibility:
-     * state.js stores evidenceReference.
-     * ui.js currently reads reference.
-     * Both fields are synchronized until the UI
-     * contract is unified.
-     */
-    state.evaluation[dimension].reference =
-      input.evidence;
   });
 }
 
@@ -405,7 +400,6 @@ function clearEvaluation() {
         ""
       );
 
-      state.evaluation[dimension].reference = "";
     });
 
     state.eligible = false;
@@ -427,12 +421,13 @@ function clearEvaluation() {
    ========================================================= */
 
 function reset() {
-  if (state.running) {
-    return;
-  }
-
   try {
-    activationToken++;
+    const interrupted = state.running;
+
+    if (interrupted) {
+      activationToken++;
+      cancelSequence(state, "reset requested during sequence");
+    }
 
     resetSequence(state);
 

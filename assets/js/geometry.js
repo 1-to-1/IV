@@ -1,5 +1,5 @@
 
-import { terminalOrder } from "./determinants.js";
+import { TERMINAL_ORDER } from "./determinants.js";
 
 /* =========================================================
    CMG / CRIO GEOMETRY ENGINE
@@ -213,7 +213,7 @@ export function validateTopology() {
     }
   });
 
-  terminalOrder.forEach(letter => {
+  TERMINAL_ORDER.forEach(letter => {
     const mapping = TERMINAL_MAP[letter];
 
     if (!Array.isArray(mapping) || mapping.length === 0) {
@@ -241,7 +241,7 @@ export function validateTopology() {
   });
 
   Object.keys(TERMINAL_MAP).forEach(letter => {
-    if (!terminalOrder.includes(letter)) {
+    if (!TERMINAL_ORDER.includes(letter)) {
       errors.push(
         `Unregistered terminal mapping: ${letter}.`
       );
@@ -254,7 +254,7 @@ export function validateTopology() {
     graph,
     nodeCount: NODE_COUNT,
     edgeCount: EDGES.length,
-    terminalCount: terminalOrder.length
+    terminalCount: TERMINAL_ORDER.length
   };
 }
 
@@ -616,7 +616,7 @@ export function traverse(start, permittedNodes) {
    ========================================================= */
 
 export function createTerminalSequence(letter) {
-  if (!terminalOrder.includes(letter)) {
+  if (!TERMINAL_ORDER.includes(letter)) {
     throw new Error(
       `Unknown terminal: ${letter}.`
     );
@@ -683,7 +683,7 @@ export function validateGeometry() {
     geometry: {
       nodeCount: NODE_COUNT,
       edgeCount: EDGES.length,
-      terminalCount: terminalOrder.length,
+      terminalCount: TERMINAL_ORDER.length,
       shieldVertexCount: GEOMETRY_CONFIG.shieldVertices
     }
   };

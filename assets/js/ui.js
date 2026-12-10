@@ -7,8 +7,8 @@ import {
 } from "./geometry.js";
 
 import {
-  determinantDefinitions,
-  evaluationRequirements
+  AEIOU,
+  CRIO_QUALIFICATION_DIMENSIONS
 } from "./determinants.js";
 
 import {
@@ -240,7 +240,7 @@ export function renderBaseGeometry(view) {
   };
 
   Object.entries(positions).forEach(([letter, point]) => {
-    const definition = determinantDefinitions[letter];
+    const definition = AEIOU[letter];
 
     const group = svgElement("g", {
       "data-terminal": letter,
@@ -287,7 +287,7 @@ export function renderBaseGeometry(view) {
    ========================================================= */
 
 export function renderTerminal(view, letter) {
-  const definition = determinantDefinitions[letter];
+  const definition = AEIOU[letter];
 
   if (!definition) {
     throw new Error(`Unknown terminal: ${letter}.`);
@@ -320,7 +320,7 @@ export function renderTerminal(view, letter) {
   view.selectedTerminal.textContent = letter;
 
   view.terminalDescription.textContent =
-    `${letter} · ${definition.name} — ${definition.detail}`;
+    `${letter} · ${definition.name} — ${definition.operations[0]}`;
 }
 
 /* =========================================================
@@ -633,8 +633,7 @@ export function renderEvents(view, state) {
    ========================================================= */
 
 function getEvaluationSummary(state) {
-  const dimensions =
-    evaluationRequirements.requiredDimensions;
+  const dimensions = CRIO_QUALIFICATION_DIMENSIONS;
 
   const evaluation = state.evaluation || {};
 
@@ -644,7 +643,7 @@ function getEvaluationSummary(state) {
     return {
       dimension,
       status: result.status || "NOT_EVALUATED",
-      reference: result.reference || ""
+      evidenceReference: result.evidenceReference || ""
     };
   });
 
@@ -670,7 +669,7 @@ function getEvaluationSummary(state) {
     complete: results.every(
       result =>
         result.status === "PASS" &&
-        result.reference.trim().length > 0
+        result.evidenceReference.trim().length > 0
     )
   };
 }
