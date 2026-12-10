@@ -1,354 +1,141 @@
-/* =====================================================
-   CMG — REUSABLE INTERFACE COMPONENTS
-   Humanitarian Project (+1HP)
-   ===================================================== */
-
-:root {
-  --component-bg: #101417;
-  --component-bg-hover: #171d20;
-  --component-border: rgba(231, 227, 216, 0.12);
-
-  --component-ivory: #e7e3d8;
-  --component-muted: #929b9b;
-  --component-gold: #a88a4c;
-  --component-red: #b94a43;
-  --component-orange: #d47b42;
-  --component-green: #7fa58a;
-}
-
-/* UNIVERSAL COMPONENT */
 
 .cmg-component {
   position: relative;
   min-width: 0;
-
-  background: var(--component-bg);
-  border: 1px solid var(--component-border);
-
-  transition:
-    background 180ms ease,
-    border-color 180ms ease;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  transition: background .2s ease, border-color .2s ease;
 }
-
-.cmg-component:hover {
-  background: var(--component-bg-hover);
-}
-
-/* MODULAR CONTAINERS */
-
-.cmg-container {
-  width: 100%;
-  padding: 22px;
-}
-
-.cmg-container-compact {
-  padding: 14px;
-}
-
-.cmg-container-spacious {
-  padding: 32px;
-}
-
-/* TECHNICAL LABELS */
+.cmg-component:hover { background: var(--panel-hover); }
 
 .cmg-label {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-
-  color: var(--component-muted);
-
-  font-family: "Courier New", monospace;
-  font-size: 10px;
+  gap: 7px;
+  color: var(--muted);
+  font: 10px ui-monospace, monospace;
   letter-spacing: 1.5px;
   text-transform: uppercase;
 }
-
-.cmg-label-gold {
-  color: var(--component-gold);
-}
-
-.cmg-label-red {
-  color: var(--component-red);
-}
-
-.cmg-label-orange {
-  color: var(--component-orange);
-}
-
-/* STATUS INDICATORS */
+.cmg-label-gold { color: var(--gold); }
+.cmg-label-red { color: var(--red); }
+.cmg-label-green { color: var(--green); }
 
 .cmg-status {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-
-  color: var(--component-muted);
-  font-family: "Courier New", monospace;
-  font-size: 10px;
+  gap: 7px;
+  color: var(--muted);
+  font: 10px ui-monospace, monospace;
 }
-
 .cmg-status::before {
   content: "";
-
   width: 7px;
   height: 7px;
-  flex-shrink: 0;
-
+  background: var(--muted);
   border-radius: 50%;
-  background: var(--component-muted);
+}
+.cmg-status-active::before { background: var(--green); }
+.cmg-status-warning::before { background: var(--gold); }
+.cmg-status-error::before { background: var(--red); }
+
+.geometry-core {
+  fill: #11191c;
+  stroke: var(--gold);
+  stroke-width: 2;
+}
+.core-label {
+  fill: var(--ivory);
+  font: 12px ui-monospace, monospace;
+  text-anchor: middle;
+  letter-spacing: 2px;
+}
+.core-sub {
+  fill: var(--muted);
+  font: 7px ui-monospace, monospace;
+  text-anchor: middle;
+  letter-spacing: 2px;
 }
 
-.cmg-status-active::before {
-  background: var(--component-green);
-  box-shadow: 0 0 7px rgba(127, 165, 138, 0.35);
+.geometry-cell {
+  fill: #11191c;
+  stroke: #657174;
+  stroke-width: 1.2;
+  transition: fill .35s, stroke .35s, opacity .35s;
 }
-
-.cmg-status-pending::before {
-  background: var(--component-gold);
+.geometry-cell.active {
+  fill: #514225;
+  stroke: var(--gold);
+  filter: url(#goldGlow);
 }
-
-.cmg-status-alert::before {
-  background: var(--component-red);
+.geometry-cell.visited { fill: #203b34; stroke: var(--green); }
+.geometry-cell.disturbed {
+  fill: #4a2422;
+  stroke: var(--red);
+  stroke-width: 2;
 }
-
-/* MODULAR CARDS */
-
-.cmg-module-card {
-  position: relative;
-
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-
-  min-height: 150px;
-  padding: 24px;
-
-  background: var(--component-bg);
-  border: 1px solid var(--component-border);
-
-  transition:
-    transform 180ms ease,
-    border-color 180ms ease,
-    background 180ms ease;
+.geometry-cell.echo {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-opacity: .18;
+  stroke-width: 1;
 }
-
-.cmg-module-card:hover {
-  transform: translateY(-2px);
-  background: var(--component-bg-hover);
-  border-color: rgba(168, 138, 76, 0.4);
+.geometry-edge {
+  stroke: #596467;
+  stroke-width: 1.3;
+  opacity: .6;
 }
-
-.cmg-module-card h3 {
-  margin: 0;
-
-  color: var(--component-ivory);
-  font-size: 16px;
-  font-weight: 400;
+.geometry-edge.active {
+  stroke: var(--gold);
+  stroke-width: 2.4;
+  opacity: 1;
 }
+.geometry-edge.disturbed { stroke: var(--red); stroke-width: 2.6; opacity: 1; }
 
-.cmg-module-card p {
-  margin: 0;
-
-  color: var(--component-muted);
-  font-size: 13px;
-}
-
-/* TECHNICAL IDENTIFIERS */
-
-.cmg-code {
-  color: var(--component-gold);
-
-  font-family: "Courier New", monospace;
-  font-size: 10px;
-  letter-spacing: 1px;
-}
-
-/* DIVIDERS */
-
-.cmg-divider {
-  width: 100%;
-  height: 1px;
-
-  background: var(--component-border);
-}
-
-.cmg-divider-gold {
-  background: rgba(168, 138, 76, 0.35);
-}
-
-/* PYRAMID MENU FOUNDATION */
-
-.cmg-pyramid-menu {
-  position: relative;
-  width: 100%;
-  max-width: 280px;
-}
-
-.cmg-pyramid-trigger {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  width: 100%;
-  padding: 13px 16px;
-
-  color: var(--component-ivory);
-  font-family: "Courier New", monospace;
-  font-size: 11px;
-
-  background: var(--component-bg);
-  border: 1px solid var(--component-border);
-
+.geometry-terminal {
+  fill: #12191b;
+  stroke: var(--gold);
+  stroke-width: 1.6;
   cursor: pointer;
 }
-
-.cmg-pyramid-trigger::after {
-  content: "▼";
-  color: var(--component-gold);
-  font-size: 9px;
+.geometry-terminal.selected { fill: #5b4824; filter: url(#goldGlow); }
+.geometry-terminal-label {
+  fill: var(--ivory);
+  font: 12px ui-monospace, monospace;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
 }
 
-.cmg-pyramid-content {
-  display: none;
-  position: absolute;
-  top: calc(100% + 5px);
-  left: 0;
-  z-index: 30;
+.sequence-path {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 7;
+  opacity: .85;
+}
+.nexus-ripple {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 1.4;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.nexus-ripple.animate { animation: nexusRipple 1.4s ease-out; }
 
-  width: 100%;
-  padding: 8px;
-
-  background: #101417;
-  border: 1px solid var(--component-border);
+@keyframes nexusRipple {
+  from { opacity: .7; transform: scale(.35); }
+  to { opacity: 0; transform: scale(1.7); }
 }
 
-.cmg-pyramid-menu.is-open .cmg-pyramid-content {
-  display: block;
+.dock-unit {
+  fill: #17221f;
+  stroke: var(--green);
+  stroke-width: 1;
 }
-
-.cmg-pyramid-content a {
-  display: block;
-  padding: 10px;
-
-  color: var(--component-muted);
-  font-family: "Courier New", monospace;
-  font-size: 11px;
-}
-
-.cmg-pyramid-content a:hover {
-  color: var(--component-ivory);
-  background: rgba(168, 138, 76, 0.08);
-}
-
-/* BUTTON FOUNDATION */
-
-.cmg-button {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-
-  min-height: 40px;
-  padding: 10px 17px;
-
-  color: var(--component-ivory);
-  font-family: "Courier New", monospace;
-  font-size: 11px;
-  letter-spacing: 0.7px;
-
-  background: var(--component-bg);
-  border: 1px solid var(--component-border);
-
-  cursor: pointer;
-  transition:
-    background 180ms ease,
-    border-color 180ms ease;
-}
-
-.cmg-button:hover {
-  background: var(--component-bg-hover);
-  border-color: var(--component-gold);
-}
-
-.cmg-button-gold {
-  border-color: rgba(168, 138, 76, 0.5);
-}
-
-.cmg-button-gold:hover {
-  border-color: var(--component-gold);
-}
-
-/* CONTENT PANELS */
-
-.cmg-panel {
-  padding: 24px;
-
-  background: var(--component-bg);
-  border: 1px solid var(--component-border);
-}
-
-.cmg-panel-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-
-  margin-bottom: 20px;
-}
-
-/* PROFILE COMPONENT */
-
-.cmg-profile {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.cmg-profile-name {
-  color: var(--component-ivory);
-  font-size: 14px;
-}
-
-.cmg-profile-role {
-  color: var(--component-muted);
-  font-family: "Courier New", monospace;
-  font-size: 10px;
-}
-
-/* RESPONSIVE COMPONENT SAFETY */
-
-@media (max-width: 600px) {
-  .cmg-container-spacious {
-    padding: 20px;
-  }
-
-  .cmg-module-card {
-    padding: 18px;
-  }
-
-  .cmg-panel {
-    padding: 18px;
-  }
-}
-
-/* ACCESSIBILITY */
-
-.cmg-button:focus-visible,
-.cmg-pyramid-trigger:focus-visible,
-.cmg-pyramid-content a:focus-visible {
-  outline: 2px solid var(--component-gold);
-  outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cmg-component,
-  .cmg-module-card,
-  .cmg-button {
-    transition: none;
-  }
-
-  .cmg-module-card:hover {
-    transform: none;
-  }
+.dock-label {
+  fill: var(--ivory);
+  font: 8px ui-monospace, monospace;
+  text-anchor: middle;
 }
