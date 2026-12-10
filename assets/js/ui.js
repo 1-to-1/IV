@@ -1,225 +1,766 @@
 
 import {
-  NODE_LAYOUT, EDGES, createShieldPolygon, hexagonPoints
+  NODE_LAYOUT,
+  EDGES,
+  createShieldPolygon,
+  hexagonPoints
 } from "./geometry.js";
-import { determinantDefinitions } from "./determinants.js";
-import { getOpenDisturbances } from "./state.js";
 
-const NS="http://www.w3.org/2000/svg";
+import {
+  determinantDefinitions,
+  evaluationRequirements
+} from "./determinants.js";
 
-function svgElement(name,attributes={}) {
-  const element=document.createElementNS(NS,name);
-  Object.entries(attributes).forEach(([key,value])=>{
-    element.setAttribute(key,String(value));
-  });
-  return element;
-}
+import {
+  getOpenDisturbances
+} from "./state.js";
 
-export function createCRIOView() {
-  return {
-    boundary:document.getElementById("shieldBoundary"),
-    edges:document.getElementById("geometryEdges"),
-    cells:document.getElementById("geometryCells"),
-    terminals:document.getElementById("geometryTerminals"),
-    echoes:document.getElementById("geometryEchoes"),
-    ripples:document.getElementById("geometryRipples"),
-    dock:document.getElementById("geometryDock"),
-    phase:document.getElementById("phaseTag"),
-    topology:document.getElementById("topologyValue"),
-    sequence:document.getElementById("sequenceValue"),
-    provenance:document.getElementById("provenanceValue"),
-    terminalDescription:document.getElementById("terminalDescription"),
-    selectedTerminal:document.getElementById("selectedTerminal"),
-    lifecycle:document.getElementById("lifecycleValue"),
-    evaluation:document.getElementById("evaluationValue"),
-    propagation:document.getElementById("propagationValue"),
-    disturbanceCount:document.getElementById("disturbanceValue"),
-    eventCount:document.getElementById("eventCount"),
-    disturbanceList:document.getElementById("disturbanceList"),
-    eventList:document.getElementById("eventList"),
-    eligibilityMessage:document.getElementById("eligibilityMessage")
-  };
-}
+const NS = "http://www.w3.org/2000/svg";
 
-export function renderBaseGeometry(view) {
-  const polygon=createShieldPolygon();
-  view.boundary.setAttribute("d",
-    polygon.map((p,i)=>`${i===0?"M":"L"}${p.x},${p.y}`).join(" ")+" Z"
-  );
+const PALETTE = Object.freeze({
+  obsidian: "#090b0d",
+  panel: "#101417",
+  ivory: "#e7e3d8",
+  gold: "#a88a4c",
+  red: "#b94a43",
+  green: "#7fa58a",
+  muted: "#929b9b",
+  cyan: "#76b9b5"
+});
 
-  EDGES.forEach(([a,b],index)=>{
-    const line=svgElement("line",{
-      x1:NODE_LAYOUT[a].x,y1:NODE_LAYOUT[a].y,
-      x2:NODE_LAYOUT[b].x,y2:NODE_LAYOUT[b].y,
-      class:"geometry-edge","data-edge":index
-    });
-    view.edges.append(line);
-  });
+/* =========================================================
+   SVG UTILITIES
+   ========================================================= */
 
-  NODE_LAYOUT.forEach(node=>{
-    const group=svgElement("g",{"data-cell":node.id});
-    const polygon=svgElement("polygon",{
-      points:hexagonPoints(node.x,node.y),
-      class:"geometry-cell"
-    });
-    const label=svgElement("text",{
-      x:node.x,y:node.y+4,
-      "text-anchor":"middle",
-      fill:"#e7e3d8",
-      "font-size":"11",
-      "font-family":"monospace"
-    });
-    label.textContent=String(node.id+1).padStart(2,"0");
-    group.append(polygon,label);
-    view.cells.append(group);
-  });
+function svgElement(name, attributes = {}) {
+  const element = document.createElementNS(NS, name);
 
-  const positions={
-    A:{x:400,y:65}, E:{x:700,y:190},
-    I:{x:700,y:310}, O:{x:400,y:445},
-    U:{x:100,y:190}
-  };
-
-  Object.entries(positions).forEach(([letter,p])=>{
-    const group=svgElement("g",{"data-terminal":letter,tabindex:"0",role:"button","aria-label":`Select terminal ${letter}`});
-    const circle=svgElement("circle",{cx:p.x,cy:p.y,r:17,class:"geometry-terminal"});
-    const label=svgElement("text",{x:p.x,y:p.y,class:"geometry-terminal-label"});
-    label.textContent=letter;
-    group.append(circle,label);
-    view.terminals.append(group);
-  });
-
-  view.topology.textContent=`${NODE_LAYOUT.length} cells · ${EDGES.length} edges`;
-}
-
-export function renderTerminal(view,letter) {
-  view.terminals.querySelectorAll("[data-terminal]").forEach(group=>{
-    const selected=group.dataset.terminal===letter;
-    group.querySelector("circle").classList.toggle("selected",selected);
-    group.setAttribute("aria-pressed",String(selected));
-  });
-  document.querySelectorAll(".terminal-btn").forEach(button=>{
-    button.classList.toggle("selected",button.dataset.terminal===letter);
-  });
-  view.selectedTerminal.textContent=letter;
-  const definition=determinantDefinitions[letter];
-  view.terminalDescription.textContent=`${letter} · ${definition.name} — ${definition.detail}`;
-}
-
-export function renderSequence(view,sequence) {
-  view.cells.querySelectorAll(".geometry-cell").forEach(cell=>{
-    cell.classList.remove("active","visited");
-  });
-  view.edges.querySelectorAll(".geometry-edge").forEach(edge=>{
-    edge.classList.remove("active");
-  });
-
-  sequence.order.forEach((node,index)=>{
-    const cell=view.cells.querySelector(`[data-cell="${node}"] .geometry-cell`);
-    if(cell) {
-      cell.classList.add("visited");
-      if(index===0)cell.classList.add("active");
+  Object.entries(attributes).forEach(([key, value]) => {
+    if (value !== undefined && value !== null) {
+      element.setAttribute(key, String(value));
     }
   });
 
-  sequence.edges.forEach(([a,b])=>{
-    const index=EDGES.findIndex(([x,y])=>
-      (x===a&&y===b)||(x===b&&y===a)
+  return element;
+}
+
+function clearElement(element) {
+  if (element) {
+    element.replaceChildren();
+  }
+}
+
+function getElement(id) {
+  return document.getElementById(id);
+}
+
+function formatNode(node) {
+  return String(node + 1).padStart(2, "0");
+}
+
+function formatSequence(sequence) {
+  if (!sequence?.order?.length) {
+    return "No sequence";
+  }
+
+  return sequence.order
+    .map(formatNode)
+    .join(" → ");
+}
+
+function safeText(value, fallback = "Unavailable") {
+  if (value === undefined || value === null || value === "") {
+    return fallback;
+  }
+
+  return String(value);
+}
+
+/* =========================================================
+   VIEW INITIALIZATION
+   ========================================================= */
+
+export function createCRIOView() {
+  const view = {
+    boundary: getElement("shieldBoundary"),
+    edges: getElement("geometryEdges"),
+    cells: getElement("geometryCells"),
+    terminals: getElement("geometryTerminals"),
+    echoes: getElement("geometryEchoes"),
+    ripples: getElement("geometryRipples"),
+    dock: getElement("geometryDock"),
+
+    phase: getElement("phaseTag"),
+    topology: getElement("topologyValue"),
+    sequence: getElement("sequenceValue"),
+    provenance: getElement("provenanceValue"),
+
+    terminalDescription: getElement("terminalDescription"),
+    selectedTerminal: getElement("selectedTerminal"),
+
+    lifecycle: getElement("lifecycleValue"),
+    evaluation: getElement("evaluationValue"),
+    propagation: getElement("propagationValue"),
+
+    disturbanceCount: getElement("disturbanceValue"),
+    eventCount: getElement("eventCount"),
+
+    disturbanceList: getElement("disturbanceList"),
+    eventList: getElement("eventList"),
+    eligibilityMessage: getElement("eligibilityMessage")
+  };
+
+  const requiredElements = [
+    "boundary",
+    "edges",
+    "cells",
+    "terminals",
+    "dock",
+    "phase",
+    "topology",
+    "sequence",
+    "provenance",
+    "terminalDescription",
+    "selectedTerminal",
+    "lifecycle",
+    "evaluation",
+    "propagation",
+    "disturbanceCount",
+    "eventCount",
+    "disturbanceList",
+    "eventList",
+    "eligibilityMessage"
+  ];
+
+  const missing = requiredElements.filter(
+    key => !view[key]
+  );
+
+  if (missing.length > 0) {
+    throw new Error(
+      `CRIO view initialization failed. Missing elements: ${missing.join(", ")}`
     );
-    const edge=view.edges.querySelector(`[data-edge="${index}"]`);
-    if(edge)edge.classList.add("active");
-  });
+  }
 
-  view.sequence.textContent=sequence.order.map(n=>String(n+1).padStart(2,"0")).join(" → ");
+  return view;
 }
 
-export function renderDock(view,sequence) {
-  view.dock.replaceChildren();
-  sequence.order.forEach((node,index)=>{
-    const position=NODE_LAYOUT[node];
-    const x=position.x+(index%3-1)*19;
-    const y=position.y+55+Math.floor(index/3)*15;
-    const rect=svgElement("rect",{
-      x:x-8,y:y-6,width:16,height:12,rx:2,class:"dock-unit"
+/* =========================================================
+   BASE SHIELD GEOMETRY
+   ========================================================= */
+
+export function renderBaseGeometry(view) {
+  clearElement(view.edges);
+  clearElement(view.cells);
+  clearElement(view.terminals);
+  clearElement(view.echoes);
+  clearElement(view.ripples);
+  clearElement(view.dock);
+
+  const polygon = createShieldPolygon();
+
+  const path = polygon
+    .map((point, index) => {
+      const command = index === 0 ? "M" : "L";
+      return `${command}${point.x},${point.y}`;
+    })
+    .join(" ") + " Z";
+
+  view.boundary.setAttribute("d", path);
+
+  view.boundary.setAttribute(
+    "aria-label",
+    "Obsidian glass shield boundary"
+  );
+
+  /* -----------------------------------------------
+     Structural edges
+     ----------------------------------------------- */
+
+  EDGES.forEach(([a, b], index) => {
+    const start = NODE_LAYOUT[a];
+    const end = NODE_LAYOUT[b];
+
+    const line = svgElement("line", {
+      x1: start.x,
+      y1: start.y,
+      x2: end.x,
+      y2: end.y,
+      class: "geometry-edge",
+      "data-edge": index,
+      "data-source": a,
+      "data-target": b
     });
-    const text=svgElement("text",{x,y:y+3,class:"dock-label"});
-    text.textContent=String(node+1);
-    view.dock.append(rect,text);
+
+    view.edges.append(line);
+  });
+
+  /* -----------------------------------------------
+     Honeycomb substrate cells
+     ----------------------------------------------- */
+
+  NODE_LAYOUT.forEach(node => {
+    const group = svgElement("g", {
+      "data-cell": node.id,
+      class: "substrate-node"
+    });
+
+    const cell = svgElement("polygon", {
+      points: hexagonPoints(node.x, node.y),
+      class: "geometry-cell",
+      "data-node": node.id
+    });
+
+    const label = svgElement("text", {
+      x: node.x,
+      y: node.y + 4,
+      "text-anchor": "middle",
+      fill: PALETTE.ivory,
+      "font-size": "11",
+      "font-family": "monospace",
+      class: "geometry-cell-label"
+    });
+
+    label.textContent = formatNode(node.id);
+
+    group.append(cell, label);
+    view.cells.append(group);
+  });
+
+  /* -----------------------------------------------
+     Terminal positions
+     ----------------------------------------------- */
+
+  const positions = {
+    A: { x: 400, y: 65 },
+    E: { x: 700, y: 190 },
+    I: { x: 700, y: 310 },
+    O: { x: 400, y: 445 },
+    U: { x: 100, y: 190 }
+  };
+
+  Object.entries(positions).forEach(([letter, point]) => {
+    const definition = determinantDefinitions[letter];
+
+    const group = svgElement("g", {
+      "data-terminal": letter,
+      tabindex: "0",
+      role: "button",
+      "aria-pressed": "false",
+      "aria-label": `Select terminal ${letter}: ${definition.name}`
+    });
+
+    const connector = svgElement("line", {
+      x1: point.x,
+      y1: point.y,
+      x2: point.x,
+      y2: point.y,
+      class: "terminal-connector"
+    });
+
+    const circle = svgElement("circle", {
+      cx: point.x,
+      cy: point.y,
+      r: 17,
+      class: "geometry-terminal"
+    });
+
+    const label = svgElement("text", {
+      x: point.x,
+      y: point.y + 4,
+      "text-anchor": "middle",
+      class: "geometry-terminal-label"
+    });
+
+    label.textContent = letter;
+
+    group.append(connector, circle, label);
+    view.terminals.append(group);
+  });
+
+  view.topology.textContent =
+    `${NODE_LAYOUT.length} cells · ${EDGES.length} edges`;
+}
+
+/* =========================================================
+   TERMINAL SELECTION
+   ========================================================= */
+
+export function renderTerminal(view, letter) {
+  const definition = determinantDefinitions[letter];
+
+  if (!definition) {
+    throw new Error(`Unknown terminal: ${letter}.`);
+  }
+
+  view.terminals
+    .querySelectorAll("[data-terminal]")
+    .forEach(group => {
+      const selected =
+        group.dataset.terminal === letter;
+
+      group.querySelector("circle")
+        ?.classList.toggle("selected", selected);
+
+      group.setAttribute(
+        "aria-pressed",
+        String(selected)
+      );
+    });
+
+  document
+    .querySelectorAll(".terminal-btn")
+    .forEach(button => {
+      button.classList.toggle(
+        "selected",
+        button.dataset.terminal === letter
+      );
+    });
+
+  view.selectedTerminal.textContent = letter;
+
+  view.terminalDescription.textContent =
+    `${letter} · ${definition.name} — ${definition.detail}`;
+}
+
+/* =========================================================
+   HONEYCOMB ECHO PROPAGATION
+   ========================================================= */
+
+function renderEchoes(view, sequence) {
+  if (!view.echoes) {
+    return;
+  }
+
+  clearElement(view.echoes);
+
+  if (!sequence?.order?.length) {
+    return;
+  }
+
+  sequence.order.forEach((nodeId, index) => {
+    const node = NODE_LAYOUT[nodeId];
+
+    if (!node) {
+      return;
+    }
+
+    const echo = svgElement("polygon", {
+      points: hexagonPoints(
+        node.x,
+        node.y,
+        49 + index * 1.5
+      ),
+      class: "geometry-echo",
+      "data-echo-node": nodeId,
+      "data-sequence-index": index,
+      opacity: Math.max(0.12, 0.34 - index * 0.045)
+    });
+
+    view.echoes.append(echo);
   });
 }
 
-export function renderDisturbances(view,state) {
-  const open=getOpenDisturbances(state);
-  view.disturbanceCount.textContent=`${open.length} unresolved`;
-  view.disturbanceList.replaceChildren();
+/* =========================================================
+   SEQUENCE RENDERING
+   ========================================================= */
 
-  if(!state.disturbances.length) {
-    const empty=document.createElement("p");
-    empty.className="muted-copy";
-    empty.textContent="No records in this session.";
+export function renderSequence(view, sequence) {
+  if (
+    !sequence ||
+    !Array.isArray(sequence.order) ||
+    !Array.isArray(sequence.edges)
+  ) {
+    throw new Error("Invalid CRIO sequence.");
+  }
+
+  view.cells
+    .querySelectorAll(".geometry-cell")
+    .forEach(cell => {
+      cell.classList.remove(
+        "active",
+        "visited",
+        "sequence-pending"
+      );
+    });
+
+  view.edges
+    .querySelectorAll(".geometry-edge")
+    .forEach(edge => {
+      edge.classList.remove(
+        "active",
+        "sequence-pending"
+      );
+    });
+
+  sequence.order.forEach((node, index) => {
+    const cell = view.cells.querySelector(
+      `[data-cell="${node}"] .geometry-cell`
+    );
+
+    if (!cell) {
+      return;
+    }
+
+    cell.classList.add("visited");
+
+    if (index === 0) {
+      cell.classList.add("active");
+    }
+  });
+
+  sequence.edges.forEach(([a, b]) => {
+    const index = EDGES.findIndex(([x, y]) => (
+      (x === a && y === b) ||
+      (x === b && y === a)
+    ));
+
+    if (index < 0) {
+      return;
+    }
+
+    const edge = view.edges.querySelector(
+      `[data-edge="${index}"]`
+    );
+
+    edge?.classList.add("active");
+  });
+
+  view.sequence.textContent = formatSequence(sequence);
+
+  renderEchoes(view, sequence);
+}
+
+/* =========================================================
+   RECONFIGURABLE CONTROL DOCK
+   ========================================================= */
+
+export function renderDock(view, sequence) {
+  clearElement(view.dock);
+
+  if (!sequence?.order?.length) {
+    return;
+  }
+
+  const count = sequence.order.length;
+
+  const spacingX = 22;
+  const spacingY = 18;
+
+  const columns = Math.min(3, count);
+
+  const startX = 400 - ((columns - 1) * spacingX) / 2;
+  const startY = 250 + 65;
+
+  sequence.order.forEach((node, index) => {
+    const column = index % columns;
+    const row = Math.floor(index / columns);
+
+    const x = startX + column * spacingX;
+    const y = startY + row * spacingY;
+
+    const group = svgElement("g", {
+      class: "dock-unit-group",
+      "data-dock-node": node,
+      "data-dock-index": index
+    });
+
+    const rect = svgElement("rect", {
+      x: x - 8,
+      y: y - 6,
+      width: 16,
+      height: 12,
+      rx: 2,
+      class: "dock-unit"
+    });
+
+    const label = svgElement("text", {
+      x,
+      y: y + 3,
+      class: "dock-label",
+      "text-anchor": "middle"
+    });
+
+    label.textContent = formatNode(node);
+
+    group.append(rect, label);
+    view.dock.append(group);
+  });
+}
+
+/* =========================================================
+   DISTURBANCE DISPLAY
+   ========================================================= */
+
+export function renderDisturbances(view, state) {
+  const disturbances = Array.isArray(state.disturbances)
+    ? state.disturbances
+    : [];
+
+  const open = getOpenDisturbances(state);
+
+  view.disturbanceCount.textContent =
+    `${open.length} unresolved`;
+
+  clearElement(view.disturbanceList);
+
+  if (disturbances.length === 0) {
+    const empty = document.createElement("p");
+
+    empty.className = "muted-copy";
+    empty.textContent = "No records in this session.";
+
     view.disturbanceList.append(empty);
   }
 
-  state.disturbances.forEach(record=>{
-    const item=document.createElement("div");
-    item.className="record";
-    const title=document.createElement("strong");
-    title.textContent=`${record.status} · ${record.reference}`;
-    const detail=document.createElement("div");
-    detail.textContent=`Source: ${record.source} · Magnitude: ${record.magnitudeStatus}`;
-    const time=document.createElement("small");
-    time.textContent=record.timestamp;
-    item.append(title,detail,time);
+  disturbances.forEach(record => {
+    const item = document.createElement("div");
+
+    item.className = "record";
+    item.dataset.status = safeText(record.status, "UNKNOWN");
+
+    const title = document.createElement("strong");
+
+    title.textContent =
+      `${safeText(record.status)} · ${safeText(record.reference)}`;
+
+    const detail = document.createElement("div");
+
+    detail.textContent =
+      `Source: ${safeText(record.source)} · ` +
+      `Magnitude: ${safeText(record.magnitudeStatus)}`;
+
+    const attribution = document.createElement("div");
+
+    attribution.textContent =
+      `Attribution: ${safeText(record.attribution, "UNASSIGNED")}`;
+
+    const affected = document.createElement("div");
+
+    const affectedNodes = Array.isArray(record.affectedNodes)
+      ? record.affectedNodes
+      : [];
+
+    affected.textContent =
+      `Affected nodes: ${
+        affectedNodes.length
+          ? affectedNodes.map(formatNode).join(", ")
+          : "Not recorded"
+      }`;
+
+    const time = document.createElement("small");
+
+    time.textContent = safeText(record.timestamp);
+
+    item.append(
+      title,
+      detail,
+      attribution,
+      affected,
+      time
+    );
+
     view.disturbanceList.append(item);
   });
 
-  view.cells.querySelectorAll("[data-cell]").forEach(group=>{
-    const node=Number(group.dataset.cell);
-    const affected=state.disturbances.some(record=>
-      record.status!=="RESOLVED" && record.affectedNodes.includes(node)
-    );
-    group.querySelector("polygon").classList.toggle("disturbed",affected);
-  });
+  /* -----------------------------------------------
+     Persistent visual discrepancy markers
+     ----------------------------------------------- */
+
+  view.cells
+    .querySelectorAll("[data-cell]")
+    .forEach(group => {
+      const node = Number(group.dataset.cell);
+
+      const affected = disturbances.some(record => {
+        const nodes = Array.isArray(record.affectedNodes)
+          ? record.affectedNodes
+          : [];
+
+        return (
+          record.status !== "RESOLVED" &&
+          nodes.includes(node)
+        );
+      });
+
+      group
+        .querySelector("polygon")
+        ?.classList.toggle("disturbed", affected);
+    });
 }
 
-export function renderEvents(view,state) {
-  view.eventList.replaceChildren();
-  state.events.slice(0,40).forEach(event=>{
-    const item=document.createElement("div");
-    item.className="event";
-    const title=document.createElement("strong");
-    title.textContent=event.eventType;
-    const detail=document.createElement("div");
-    detail.textContent=JSON.stringify(event.details);
-    const time=document.createElement("small");
-    time.textContent=`${event.timestamp} · ${event.eventId}`;
-    item.append(title,detail,time);
+/* =========================================================
+   EVENT HISTORY
+   ========================================================= */
+
+export function renderEvents(view, state) {
+  clearElement(view.eventList);
+
+  const events = Array.isArray(state.events)
+    ? state.events
+    : [];
+
+  events.slice(0, 40).forEach(event => {
+    const item = document.createElement("div");
+
+    item.className = "event";
+
+    const title = document.createElement("strong");
+
+    title.textContent = safeText(event.eventType);
+
+    const detail = document.createElement("div");
+
+    detail.textContent = JSON.stringify(
+      event.details ?? {}
+    );
+
+    const time = document.createElement("small");
+
+    time.textContent =
+      `${safeText(event.timestamp)} · ${safeText(event.eventId)}`;
+
+    item.append(title, detail, time);
+
     view.eventList.append(item);
   });
-  view.eventCount.textContent=state.events.length;
+
+  view.eventCount.textContent = String(events.length);
 }
 
-export function renderOversight(view,state) {
-  view.phase.textContent=state.phase;
-  view.lifecycle.textContent=state.lifecycle;
-  view.evaluation.textContent=state.eligible?"CONDITIONS SATISFIED":"NOT QUALIFIED";
-  view.propagation.textContent=state.eligible?"ELIGIBLE":"BLOCKED";
-  view.provenance.textContent=state.reconstruction?.stateId || state.stateId;
-  view.sequence.textContent=state.sequence?.order?.join(" → ") || "No sequence";
-  view.eligibilityMessage.className=state.eligible
-    ?"notice success":"notice warning";
-  view.eligibilityMessage.textContent=state.eligible
-    ?"All four dimensions pass with evidence references. This is a prototype evaluation input, not independent authentication."
-    :"Propagation is blocked until all four dimensions PASS and include evidence references.";
-  renderDisturbances(view,state);
-  renderEvents(view,state);
+/* =========================================================
+   EVALUATION STATUS
+   ========================================================= */
+
+function getEvaluationSummary(state) {
+  const dimensions =
+    evaluationRequirements.requiredDimensions;
+
+  const evaluation = state.evaluation || {};
+
+  const results = dimensions.map(dimension => {
+    const result = evaluation[dimension] || {};
+
+    return {
+      dimension,
+      status: result.status || "NOT_EVALUATED",
+      reference: result.reference || ""
+    };
+  });
+
+  const passed = results.filter(
+    result => result.status === "PASS"
+  ).length;
+
+  const failed = results.filter(
+    result => result.status === "FAIL"
+  ).length;
+
+  const pending = results.filter(
+    result =>
+      result.status === "NOT_EVALUATED" ||
+      result.status === "INDETERMINATE"
+  ).length;
+
+  return {
+    results,
+    passed,
+    failed,
+    pending,
+    complete: results.every(
+      result =>
+        result.status === "PASS" &&
+        result.reference.trim().length > 0
+    )
+  };
 }
+
+/* =========================================================
+   OVERSIGHT SURFACE
+   ========================================================= */
+
+export function renderOversight(view, state) {
+  view.phase.textContent =
+    safeText(state.phase, "INITIALIZATION");
+
+  view.lifecycle.textContent =
+    safeText(state.lifecycle, "IDENTIFIED");
+
+  const evaluation = getEvaluationSummary(state);
+
+  const eligible =
+    state.eligible === true &&
+    evaluation.complete;
+
+  view.evaluation.textContent =
+    `${evaluation.passed}/4 PASS · ` +
+    `${evaluation.failed} FAIL · ` +
+    `${evaluation.pending} PENDING`;
+
+  view.propagation.textContent =
+    eligible ? "ELIGIBLE" : "BLOCKED";
+
+  view.provenance.textContent =
+    safeText(
+      state.reconstruction?.stateId || state.stateId
+    );
+
+  view.sequence.textContent =
+    formatSequence(state.sequence);
+
+  view.eligibilityMessage.className = eligible
+    ? "notice success"
+    : "notice warning";
+
+  if (eligible) {
+    view.eligibilityMessage.textContent =
+      "All four evaluation dimensions pass with evidence references. " +
+      "This prototype does not independently authenticate source evidence.";
+  } else {
+    const reasons = [];
+
+    if (evaluation.failed > 0) {
+      reasons.push(`${evaluation.failed} failed dimension(s)`);
+    }
+
+    if (evaluation.pending > 0) {
+      reasons.push(`${evaluation.pending} pending dimension(s)`);
+    }
+
+    if (!evaluation.complete) {
+      reasons.push("complete evidence references are required");
+    }
+
+    view.eligibilityMessage.textContent =
+      `Propagation blocked: ${reasons.join("; ")}.`;
+  }
+
+  renderDisturbances(view, state);
+  renderEvents(view, state);
+}
+
+/* =========================================================
+   NEXUS RIPPLE
+   ========================================================= */
 
 export function renderRipple(view) {
-  const circle=svgElement("circle",{
-    cx:400,cy:250,r:85,class:"nexus-ripple animate"
+  if (!view.ripples) {
+    return;
+  }
+
+  const circle = svgElement("circle", {
+    cx: 400,
+    cy: 250,
+    r: 85,
+    class: "nexus-ripple animate",
+    "aria-hidden": "true"
   });
+
   view.ripples.append(circle);
-  circle.addEventListener("animationend",()=>circle.remove(),{once:true});
-                             }
-      
+
+  circle.addEventListener(
+    "animationend",
+    () => circle.remove(),
+    { once: true }
+  );
+}
