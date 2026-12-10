@@ -1,5 +1,5 @@
 
-import { evaluationStatuses } from "./determinants.js";
+import { EVALUATION_STATES } from "./determinants.js";
 
 const DIMENSIONS = [
   "continuity",
@@ -15,6 +15,7 @@ const LIFECYCLE = Object.freeze({
   CALIBRATED: "CALIBRATED",
   PROPAGATING: "PROPAGATING",
   SEQUENCE_COMPLETED: "SEQUENCE_COMPLETED",
+  INTERRUPTED: "SEQUENCE_INTERRUPTED",
   EVALUATED: "EVALUATED",
   PROPAGATION_ELIGIBLE: "PROPAGATION_ELIGIBLE",
   RECONSTITUTED: "RECONSTITUTED"
@@ -141,6 +142,26 @@ export function startSequence(state, sequence) {
   });
 
   return state.sequence;
+}
+
+export function cancelSequence(state, reason = "cancelled") {
+  requireState(state);
+
+  if (!state.running) {
+    return false;
+  }
+
+  const sequenceId = state.sequence?.sequenceId ?? null;
+  state.running = false;
+  state.phase = "INTERRUPTED";
+  state.lifecycle = LIFECYCLE.INTERRUPTED;
+
+  appendEvent(state, "SEQUENCE_INTERRUPTED", {
+    sequenceId,
+    reason: String(reason)
+  });
+
+  return true;
 }
 
 export function completeSequence(state) {
@@ -271,7 +292,7 @@ export function setEvaluation(
     throw new Error(`Unknown evaluation dimension: ${dimension}`);
   }
 
-  if (!evaluationStatuses.includes(status)) {
+  if (!EVALUATION_STATES.includes(status)) {
     throw new Error(`Invalid evaluation status: ${status}`);
   }
 
