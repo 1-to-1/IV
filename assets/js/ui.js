@@ -763,4 +763,5 @@ export function renderRipple(view) {
     () => circle.remove(),
     { once: true }
   );
-}
+  }
+    
