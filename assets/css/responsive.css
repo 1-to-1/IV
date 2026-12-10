@@ -1,228 +1,39 @@
-/* =====================================================
-   CMG — RESPONSIVE ARCHITECTURE
-   Desktop / Tablet / Mobile
-   ===================================================== */
-
-/* LARGE TABLETS */
 
 @media (max-width: 1100px) {
-
-  :root {
-    --sidebar-width: 215px;
+  .layout { grid-template-columns: 180px minmax(300px,1fr); }
+  .right-column {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3,minmax(0,1fr));
   }
-
-  .cmg-main {
-    padding: 0 35px;
-  }
-
-  .cmg-title-section {
-    padding-top: 60px;
-  }
-
 }
 
-/* TABLETS */
-
-@media (max-width: 850px) {
-
-  :root {
-    --sidebar-width: 190px;
-  }
-
-  .cmg-sidebar {
-    padding: 25px 16px;
-  }
-
-  .cmg-main {
-    padding: 0 25px;
-  }
-
-  .cmg-title-section h1 {
-    font-size: 38px;
-  }
-
-  .substrate-visual {
-    min-height: 240px;
-  }
-
-  .content-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
+@media (max-width: 760px) {
+  .cmg-shell { padding: 10px; }
+  .layout { display: flex; flex-direction: column; }
+  .left-rail { width: 100%; }
+  .nav-list { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .nav-item { padding: 8px 5px; font-size: 10px; }
+  .rail-bottom { display: none; }
+  .main-column, .right-column { width: 100%; }
+  .right-column { display: grid; grid-template-columns: 1fr; }
+  .evaluation-grid { grid-template-columns: 1fr; }
+  .topline { align-items: flex-start; flex-direction: column; }
+  .brand h1 { font-size: 14px; }
+  #crioGeometry { min-height: 220px; }
 }
 
-/* MOBILE NAVIGATION */
-
-@media (max-width: 650px) {
-
-  .cmg-shell {
-    display: block;
-  }
-
-  .cmg-sidebar {
-    position: relative;
-    inset: auto;
-
-    width: 100%;
-    height: auto;
-
-    padding: 16px 20px;
-
-    border-right: 0;
-    border-bottom: 1px solid var(--cmg-border);
-  }
-
-  .cmg-brand {
-    padding-bottom: 12px;
-  }
-
-  .cmg-navigation {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 4px;
-  }
-
-  .cmg-navigation a {
-    padding: 8px 9px;
-    font-size: 10px;
-  }
-
-  .sidebar-bottom {
-    flex-direction: row;
-    flex-wrap: wrap;
-
-    margin-top: 12px;
-    padding-top: 10px;
-  }
-
-  .sidebar-bottom a {
-    padding: 7px 9px;
-    font-size: 10px;
-  }
-
-  .cmg-main {
-    width: 100%;
-    margin-left: 0;
-    padding: 0 20px;
-  }
-
-  .cmg-header {
-    min-height: 62px;
-  }
-
-  .cmg-title-section {
-    padding: 45px 0 35px;
-  }
-
-  .cmg-title-section h1 {
-    font-size: clamp(29px, 8vw, 40px);
-    letter-spacing: -1px;
-  }
-
-  .cmg-title-section h1 span {
-    letter-spacing: 6px;
-  }
-
-  .cmg-subtitle {
-    font-size: 10px;
-    line-height: 1.8;
-  }
-
-  .cmg-substrate {
-    margin-bottom: 45px;
-    padding: 17px;
-  }
-
-  .substrate-visual {
-    min-height: 190px;
-  }
-
-  .substrate-legend {
-    gap: 12px;
-    font-size: 8px;
-  }
-
-  .cmg-content-section {
-    padding: 35px 0;
-  }
-
-  .cmg-content-section h2 {
-    font-size: 23px;
-  }
-
-  .content-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .cmg-footer {
-    margin-top: 30px;
-  }
-
+@media (max-width: 420px) {
+  .terminal-grid { gap: 4px; padding: 10px; }
+  .terminal-btn { padding: 8px 2px; }
+  .terminal-btn small { font-size: 8px; }
+  .stage-readout { display: grid; }
+  .button-row .btn { flex: 1 1 100%; }
 }
-
-/* SMALL MOBILE DEVICES */
-
-@media (max-width: 380px) {
-
-  .cmg-main {
-    padding: 0 15px;
-  }
-
-  .cmg-sidebar {
-    padding: 14px;
-  }
-
-  .cmg-navigation a {
-    padding: 7px;
-    font-size: 9px;
-  }
-
-  .header-identity {
-    font-size: 8px;
-    letter-spacing: 1px;
-  }
-
-  .cmg-title-section h1 {
-    font-size: 28px;
-  }
-
-  .substrate-legend {
-    flex-direction: column;
-    gap: 9px;
-  }
-
-}
-
-/* LANDSCAPE MOBILE */
-
-@media (max-height: 500px) and (max-width: 850px) {
-
-  .cmg-sidebar {
-    padding-top: 10px;
-    padding-bottom: 10px;
-  }
-
-  .cmg-title-section {
-    padding-top: 25px;
-    padding-bottom: 25px;
-  }
-
-}
-
-/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
-
-  html {
-    scroll-behavior: auto;
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
   }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-
 }
