@@ -393,5 +393,4 @@ export function resetSequence(state) {
   appendEvent(state, "SEQUENCE_RESET", {
     note: "Runtime reset. Historical records retained in memory."
   });
-}
- 
+    }
