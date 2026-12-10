@@ -1,6 +1,11 @@
 
 import { terminalOrder } from "./determinants.js";
 
+/* =========================================================
+   CMG / CRIO GEOMETRY ENGINE
+   Deterministic topology, spatial validation and traversal.
+   ========================================================= */
+
 export const NODE_COUNT = 8;
 
 export const NODE_LAYOUT = [
@@ -14,128 +19,593 @@ export const NODE_LAYOUT = [
   { id: 7, x: 620, y: 250 }
 ];
 
-// Explicit topology: only these edges permit traversal.
+/*
+ * Explicit undirected topology.
+ * An edge exists only when declared here.
+ */
 export const EDGES = [
-  [0,1], [1,2], [2,3], [3,4], [4,5], [5,0],
-  [0,6], [1,6], [2,6], [3,6], [4,6], [5,6],
-  [1,7], [2,7]
+  [0, 1],
+  [1, 2],
+  [2, 3],
+  [3, 4],
+  [4, 5],
+  [5, 0],
+
+  [0, 6],
+  [1, 6],
+  [2, 6],
+  [3, 6],
+  [4, 6],
+  [5, 6],
+
+  [1, 7],
+  [2, 7]
 ];
 
+/*
+ * Terminal-to-substrate correspondence.
+ * Node indices reference NODE_LAYOUT.
+ */
 export const TERMINAL_MAP = {
-  A: [0,1,6],
-  E: [1,2,7],
-  I: [2,3,6],
-  O: [3,4,5],
-  U: [5,0,6]
+  A: [0, 1, 6],
+  E: [1, 2, 7],
+  I: [2, 3, 6],
+  O: [3, 4, 5],
+  U: [5, 0, 6]
 };
 
+/* =========================================================
+   GEOMETRY CONSTANTS
+   ========================================================= */
+
+export const GEOMETRY_CONFIG = Object.freeze({
+  centerX: 400,
+  centerY: 250,
+  shieldRadiusX: 350,
+  shieldRadiusY: 215,
+  shieldVertices: 8,
+  cellRadius: 45,
+  cellRotation: -Math.PI / 6,
+  coordinateTolerance: 0.000001
+});
+
+/* =========================================================
+   INTERNAL VALIDATION
+   ========================================================= */
+
+function isValidNodeIndex(index) {
+  return (
+    Number.isInteger(index) &&
+    index >= 0 &&
+    index < NODE_COUNT
+  );
+}
+
+function normalizeEdge(a, b) {
+  return a < b ? `${a}:${b}` : `${b}:${a}`;
+}
+
+function hasFiniteCoordinates(node) {
+  return (
+    Number.isFinite(node?.x) &&
+    Number.isFinite(node?.y)
+  );
+}
+
+/* =========================================================
+   ADJACENCY CONSTRUCTION
+   ========================================================= */
+
 export function buildAdjacency() {
-  const graph = Array.from({length:NODE_COUNT}, () => []);
-  EDGES.forEach(([a,b]) => {
+  const graph = Array.from(
+    { length: NODE_COUNT },
+    () => []
+  );
+
+  for (const edge of EDGES) {
+    if (!Array.isArray(edge) || edge.length !== 2) {
+      continue;
+    }
+
+    const [a, b] = edge;
+
+    if (
+      !isValidNodeIndex(a) ||
+      !isValidNodeIndex(b) ||
+      a === b
+    ) {
+      continue;
+    }
+
     graph[a].push(b);
     graph[b].push(a);
+  }
+
+  graph.forEach(neighbors => {
+    neighbors.sort((a, b) => a - b);
   });
-  graph.forEach(neighbors => neighbors.sort((a,b)=>a-b));
+
   return graph;
 }
 
-export function validateTopology() {
-  const graph = buildAdjacency();
-  const errors = [];
+/* =========================================================
+   TOPOLOGY VALIDATION
+   ========================================================= */
 
-  EDGES.forEach(([a,b]) => {
-    if (!graph[a] || !graph[b]) errors.push(`Invalid edge ${a}-${b}`);
-    if (!graph[a]?.includes(b) || !graph[b]?.includes(a)) {
-      errors.push(`Non-reciprocal edge ${a}-${b}`);
+export function validateTopology() {
+  const errors = [];
+  const graph = buildAdjacency();
+  const declaredEdges = new Set();
+
+  if (NODE_LAYOUT.length !== NODE_COUNT) {
+    errors.push(
+      `Expected ${NODE_COUNT} nodes; found ${NODE_LAYOUT.length}.`
+    );
+  }
+
+  NODE_LAYOUT.forEach((node, index) => {
+    if (node.id !== index) {
+      errors.push(
+        `Node index mismatch at position ${index}.`
+      );
+    }
+
+    if (!hasFiniteCoordinates(node)) {
+      errors.push(
+        `Node ${index} has invalid coordinates.`
+      );
+    }
+  });
+
+  EDGES.forEach((edge, index) => {
+    if (!Array.isArray(edge) || edge.length !== 2) {
+      errors.push(`Malformed edge at position ${index}.`);
+      return;
+    }
+
+    const [a, b] = edge;
+
+    if (!isValidNodeIndex(a) || !isValidNodeIndex(b)) {
+      errors.push(`Invalid edge ${a}-${b}.`);
+      return;
+    }
+
+    if (a === b) {
+      errors.push(`Self-loop detected at node ${a}.`);
+      return;
+    }
+
+    const key = normalizeEdge(a, b);
+
+    if (declaredEdges.has(key)) {
+      errors.push(`Duplicate edge detected: ${a}-${b}.`);
+    }
+
+    declaredEdges.add(key);
+
+    if (
+      !graph[a].includes(b) ||
+      !graph[b].includes(a)
+    ) {
+      errors.push(
+        `Non-reciprocal edge detected: ${a}-${b}.`
+      );
     }
   });
 
   terminalOrder.forEach(letter => {
-    if (!TERMINAL_MAP[letter]) errors.push(`Missing terminal ${letter}`);
-    TERMINAL_MAP[letter]?.forEach(node => {
-      if (!Number.isInteger(node) || node < 0 || node >= NODE_COUNT) {
-        errors.push(`Invalid mapping ${letter}:${node}`);
+    const mapping = TERMINAL_MAP[letter];
+
+    if (!Array.isArray(mapping) || mapping.length === 0) {
+      errors.push(`Missing or empty terminal mapping: ${letter}.`);
+      return;
+    }
+
+    const uniqueNodes = new Set(mapping);
+
+    if (uniqueNodes.size !== mapping.length) {
+      errors.push(`Duplicate node in terminal mapping: ${letter}.`);
+    }
+
+    mapping.forEach(node => {
+      if (!isValidNodeIndex(node)) {
+        errors.push(
+          `Invalid node mapping for terminal ${letter}: ${node}.`
+        );
       }
     });
   });
 
-  return { valid:errors.length===0, errors, graph };
+  Object.keys(TERMINAL_MAP).forEach(letter => {
+    if (!terminalOrder.includes(letter)) {
+      errors.push(`Unregistered terminal mapping: ${letter}.`);
+    }
+  });
+
+  return {
+    valid: errors.length === 0,
+    errors,
+    graph,
+    nodeCount: NODE_COUNT,
+    edgeCount: EDGES.length,
+    terminalCount: terminalOrder.length
+  };
 }
 
+/* =========================================================
+   SHIELD POLYGON
+   ========================================================= */
+
 export function createShieldPolygon() {
-  const cx=400, cy=250, rx=350, ry=215, count=8;
-  return Array.from({length:count},(_,i)=>{
-    const angle=(Math.PI*2*i/count)-Math.PI/2;
+  const {
+    centerX,
+    centerY,
+    shieldRadiusX,
+    shieldRadiusY,
+    shieldVertices
+  } = GEOMETRY_CONFIG;
+
+  return Array.from(
+    { length: shieldVertices },
+    (_, index) => {
+      const angle =
+        (Math.PI * 2 * index / shieldVertices) -
+        Math.PI / 2;
+
+      return {
+        x: centerX + shieldRadiusX * Math.cos(angle),
+        y: centerY + shieldRadiusY * Math.sin(angle)
+      };
+    }
+  );
+}
+
+/* =========================================================
+   HONEYCOMB CELL GEOMETRY
+   ========================================================= */
+
+export function hexagonPoints(
+  x,
+  y,
+  radius = GEOMETRY_CONFIG.cellRadius,
+  rotation = GEOMETRY_CONFIG.cellRotation
+) {
+  if (
+    !Number.isFinite(x) ||
+    !Number.isFinite(y) ||
+    !Number.isFinite(radius) ||
+    radius <= 0
+  ) {
+    throw new Error("Invalid hexagon geometry parameters.");
+  }
+
+  return Array.from({ length: 6 }, (_, index) => {
+    const angle = (Math.PI / 3 * index) + rotation;
+
+    const pointX = x + radius * Math.cos(angle);
+    const pointY = y + radius * Math.sin(angle);
+
+    return `${pointX},${pointY}`;
+  }).join(" ");
+}
+
+export function getHexagonVertices(
+  x,
+  y,
+  radius = GEOMETRY_CONFIG.cellRadius,
+  rotation = GEOMETRY_CONFIG.cellRotation
+) {
+  if (
+    !Number.isFinite(x) ||
+    !Number.isFinite(y) ||
+    !Number.isFinite(radius) ||
+    radius <= 0
+  ) {
+    throw new Error("Invalid hexagon geometry parameters.");
+  }
+
+  return Array.from({ length: 6 }, (_, index) => {
+    const angle = (Math.PI / 3 * index) + rotation;
+
     return {
-      x:cx+rx*Math.cos(angle),
-      y:cy+ry*Math.sin(angle)
+      x: x + radius * Math.cos(angle),
+      y: y + radius * Math.sin(angle)
     };
   });
 }
 
-export function hexagonPoints(x,y,r=45,rotation=-Math.PI/6) {
-  return Array.from({length:6},(_,i)=>{
-    const angle=(Math.PI/3*i)+rotation;
-    return `${x+r*Math.cos(angle)},${y+r*Math.sin(angle)}`;
-  }).join(" ");
+/* =========================================================
+   POINT-IN-POLYGON TEST
+   ========================================================= */
+
+export function pointInPolygon(point, polygon) {
+  if (
+    !point ||
+    !Number.isFinite(point.x) ||
+    !Number.isFinite(point.y) ||
+    !Array.isArray(polygon) ||
+    polygon.length < 3
+  ) {
+    return false;
+  }
+
+  let inside = false;
+
+  for (
+    let i = 0, j = polygon.length - 1;
+    i < polygon.length;
+    j = i++
+  ) {
+    const a = polygon[i];
+    const b = polygon[j];
+
+    const intersects =
+      (a.y > point.y) !== (b.y > point.y) &&
+      point.x <
+        ((b.x - a.x) * (point.y - a.y)) /
+        (b.y - a.y) + a.x;
+
+    if (intersects) {
+      inside = !inside;
+    }
+  }
+
+  return inside;
 }
 
+/* =========================================================
+   CELL CONTAINMENT VALIDATION
+   Validates cell centers and all six cell vertices.
+   ========================================================= */
+
+export function validateCellContainment() {
+  const polygon = createShieldPolygon();
+  const outside = [];
+  const outsideVertices = [];
+
+  NODE_LAYOUT.forEach(node => {
+    const vertices = getHexagonVertices(
+      node.x,
+      node.y
+    );
+
+    const centerInside = pointInPolygon(node, polygon);
+
+    const invalidVertices = vertices
+      .map((point, index) => ({
+        ...point,
+        vertex: index
+      }))
+      .filter(point => !pointInPolygon(point, polygon));
+
+    if (!centerInside || invalidVertices.length > 0) {
+      outside.push(node.id);
+    }
+
+    invalidVertices.forEach(point => {
+      outsideVertices.push({
+        node: node.id,
+        vertex: point.vertex,
+        x: point.x,
+        y: point.y
+      });
+    });
+  });
+
+  return {
+    valid: outside.length === 0,
+    outside,
+    outsideVertices,
+    checkedNodes: NODE_LAYOUT.length,
+    checkedVertices: NODE_LAYOUT.length * 6
+  };
+}
+
+/* =========================================================
+   CONNECTIVITY VALIDATION
+   ========================================================= */
+
+export function validateConnectivity() {
+  const topology = validateTopology();
+
+  if (!topology.valid) {
+    return {
+      valid: false,
+      connected: false,
+      errors: topology.errors,
+      components: []
+    };
+  }
+
+  const graph = topology.graph;
+  const visited = new Set();
+  const components = [];
+
+  for (let start = 0; start < NODE_COUNT; start++) {
+    if (visited.has(start)) {
+      continue;
+    }
+
+    const queue = [start];
+    const component = [];
+
+    visited.add(start);
+
+    while (queue.length > 0) {
+      const current = queue.shift();
+
+      component.push(current);
+
+      for (const neighbor of graph[current]) {
+        if (!visited.has(neighbor)) {
+          visited.add(neighbor);
+          queue.push(neighbor);
+        }
+      }
+    }
+
+    component.sort((a, b) => a - b);
+    components.push(component);
+  }
+
+  return {
+    valid: components.length === 1,
+    connected: components.length === 1,
+    componentCount: components.length,
+    components,
+    errors: components.length === 1
+      ? []
+      : ["The substrate graph contains disconnected components."]
+  };
+}
+
+/* =========================================================
+   DETERMINISTIC GRAPH TRAVERSAL
+   Breadth-first traversal with ascending neighbor order.
+   ========================================================= */
+
 export function traverse(start, permittedNodes) {
-  const {valid,graph,errors}=validateTopology();
-  if(!valid) throw new Error(errors.join("; "));
-  if(!Number.isInteger(start) || !graph[start]) {
+  const topology = validateTopology();
+
+  if (!topology.valid) {
+    throw new Error(
+      `Invalid topology: ${topology.errors.join("; ")}`
+    );
+  }
+
+  if (!isValidNodeIndex(start)) {
     throw new Error("Invalid traversal start node.");
   }
 
-  const permitted=new Set(permittedNodes);
-  if(!permitted.has(start)) throw new Error("Start node is not permitted.");
+  if (
+    !Array.isArray(permittedNodes) ||
+    permittedNodes.length === 0
+  ) {
+    throw new Error("Traversal requires permitted nodes.");
+  }
 
-  const queue=[start];
-  const visited=new Set([start]);
-  const order=[];
-  const traversalEdges=[];
+  const permitted = new Set(permittedNodes);
 
-  while(queue.length) {
-    const current=queue.shift();
+  if (permitted.size !== permittedNodes.length) {
+    throw new Error("Traversal contains duplicate permitted nodes.");
+  }
+
+  for (const node of permitted) {
+    if (!isValidNodeIndex(node)) {
+      throw new Error(`Invalid permitted node: ${node}.`);
+    }
+  }
+
+  if (!permitted.has(start)) {
+    throw new Error("Start node is not permitted.");
+  }
+
+  const graph = topology.graph;
+  const queue = [start];
+  const visited = new Set([start]);
+
+  const order = [];
+  const traversalEdges = [];
+
+  while (queue.length > 0) {
+    const current = queue.shift();
+
     order.push(current);
 
-    for(const neighbor of graph[current]) {
-      if(permitted.has(neighbor) && !visited.has(neighbor)) {
+    for (const neighbor of graph[current]) {
+      if (
+        permitted.has(neighbor) &&
+        !visited.has(neighbor)
+      ) {
         visited.add(neighbor);
         queue.push(neighbor);
-        traversalEdges.push([current,neighbor]);
+
+        traversalEdges.push([
+          current,
+          neighbor
+        ]);
       }
     }
   }
 
+  const complete = order.length === permitted.size;
+
   return {
     order,
-    edges:traversalEdges,
-    complete:order.length===permitted.size,
-    permittedCount:permitted.size,
-    visitedCount:order.length
+    edges: traversalEdges,
+    complete,
+    permittedCount: permitted.size,
+    visitedCount: order.length,
+    start,
+    disconnectedNodes: [...permitted]
+      .filter(node => !visited.has(node))
+      .sort((a, b) => a - b)
   };
 }
 
+/* =========================================================
+   TERMINAL SEQUENCE GENERATION
+   ========================================================= */
+
 export function createTerminalSequence(letter) {
-  if(!TERMINAL_MAP[letter]) throw new Error(`Unknown terminal ${letter}`);
-  const permitted=TERMINAL_MAP[letter];
-  return traverse(permitted[0],permitted);
-}
-
-export function pointInPolygon(point,polygon) {
-  let inside=false;
-  for(let i=0,j=polygon.length-1;i<polygon.length;j=i++) {
-    const a=polygon[i],b=polygon[j];
-    const intersect=((a.y>point.y)!==(b.y>point.y)) &&
-      (point.x<(b.x-a.x)*(point.y-a.y)/(b.y-a.y)+a.x);
-    if(intersect) inside=!inside;
+  if (!terminalOrder.includes(letter)) {
+    throw new Error(`Unknown terminal: ${letter}.`);
   }
-  return inside;
+
+  const permitted = TERMINAL_MAP[letter];
+
+  if (!Array.isArray(permitted) || permitted.length === 0) {
+    throw new Error(`Terminal ${letter} has no valid mapping.`);
+  }
+
+  const result = traverse(
+    permitted[0],
+    permitted
+  );
+
+  return {
+    ...result,
+    terminal: letter,
+    terminalNodes: [...permitted],
+    sequenceId: `${letter}-${result.order.join("-")}`,
+    topologyValidated: true
+  };
 }
 
-export function validateCellContainment() {
-  const polygon=createShieldPolygon();
-  const outside=NODE_LAYOUT.filter(node=>!pointInPolygon(node,polygon));
-  return { valid:outside.length===0, outside:outside.map(node=>node.id) };
-}
+/* =========================================================
+   GEOMETRY INTEGRITY SUMMARY
+   ========================================================= */
+
+export function validateGeometry() {
+  const topology = validateTopology();
+  const containment = validateCellContainment();
+  const connectivity = validateConnectivity();
+
+  const errors = [
+    ...topology.errors,
+    ...containment.outside.map(
+      node => `Node ${node} exceeds shield containment.`
+    ),
+    ...connectivity.errors
+  ];
+
+  return {
+    valid:
+      topology.valid &&
+      containment.valid &&
+      connectivity.valid,
+
+    topology,
+    containment,
+    connectivity,
+    errors,
+
+    geometry: {
+      nodeCount: NODE_COUNT,
+      edgeCount: EDGES.length,
+      terminalCount: terminalOrder.length,
+      shieldVertexCount: GEOMETRY_CONFIG.shieldVertices
+    }
+  };
+    }
+  
