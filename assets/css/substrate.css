@@ -1,3 +1,4 @@
+
 /* =====================================================
    CMG — OBSIDIAN HONEYCOMB SUBSTRATE
    Structural Layer / IV Foundation
@@ -235,4 +236,5 @@
   .substrate-direction::after {
     transition: none;
   }
-}
+       }
+   
