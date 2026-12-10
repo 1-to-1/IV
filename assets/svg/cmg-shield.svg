@@ -1,9 +1,152 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220" role="img" aria-labelledby="title desc">
-  <title id="title">Obsidian Glass Shield</title>
-  <desc id="desc">A layered shield enclosing a honeycomb node and branching paths.</desc>
-  <path d="M120 8 220 50l-16 108-84 54-84-54L20 50Z" fill="#101719" stroke="#a88a4c" stroke-width="3"/>
-  <path d="m120 25 82 34-14 88-68 43-68-43-14-88Z" fill="none" stroke="#e7e3d8" stroke-opacity=".35"/>
-  <path d="m120 65 36 21v42l-36 21-36-21V86Z" fill="none" stroke="#68a9a4" stroke-width="2"/>
-  <path d="M120 65V42m36 44 24-14m-24 56 24 14m-60-7v38m-36-45-24 14m24-56L60 72" fill="none" stroke="#a88a4c" stroke-width="2"/>
-  <path d="M120 107V82m0 25-15 15m15-15 15 15" fill="none" stroke="#b94a43" stroke-width="4" stroke-linecap="round"/>
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 800 900"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">CMG Obsidian Shield</title>
+  <desc id="desc">Community Modernization Grid shield construct with an obsidian glass surface, restrained ivory borders, and a central geometric nexus.</desc>
+
+  <defs>
+    <linearGradient id="shieldGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#20282b"/>
+      <stop offset=".48" stop-color="#090b0d"/>
+      <stop offset="1" stop-color="#151b1e"/>
+    </linearGradient>
+
+    <linearGradient id="innerGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e7e3d8" stop-opacity=".12"/>
+      <stop offset=".5" stop-color="#101417" stop-opacity=".02"/>
+      <stop offset="1" stop-color="#090b0d" stop-opacity=".35"/>
+    </linearGradient>
+
+    <pattern id="hexGrid" width="52" height="90"
+             patternUnits="userSpaceOnUse">
+      <path d="M13 1 H39 L52 23 L39 45 H13 L0 23 Z
+               M13 46 H39 L52 68 L39 90 H13 L0 68 Z"
+            fill="none"
+            stroke="#a88a4c"
+            stroke-opacity=".45"
+            stroke-width="1"/>
+    </pattern>
+
+    <clipPath id="shieldMask">
+      <path d="M400 55
+               L690 155
+               L660 500
+               Q620 720 400 830
+               Q180 720 140 500
+               L110 155 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Primary shield -->
+  <path d="M400 55
+           L690 155
+           L660 500
+           Q620 720 400 830
+           Q180 720 140 500
+           L110 155 Z"
+        fill="url(#shieldGlass)"
+        stroke="#e7e3d8"
+        stroke-width="4"/>
+
+  <!-- Interior glass surface -->
+  <g clip-path="url(#shieldMask)">
+    <rect x="110" y="55" width="580" height="775"
+          fill="url(#innerGlass)"/>
+
+    <!-- Localized honeycomb nexus -->
+    <path d="M400 225
+             L565 285
+             L545 475
+             Q510 575 400 625
+             Q290 575 255 475
+             L235 285 Z"
+          fill="url(#hexGrid)"/>
+
+    <!-- Central structural geometry -->
+    <path d="M400 310
+             L485 360
+             L485 460
+             L400 510
+             L315 460
+             L315 360 Z"
+          fill="#101417"
+          stroke="#a88a4c"
+          stroke-width="2.5"/>
+
+    <path d="M400 335
+             L460 370
+             L460 450
+             L400 485
+             L340 450
+             L340 370 Z"
+          fill="none"
+          stroke="#e7e3d8"
+          stroke-opacity=".65"
+          stroke-width="1.5"/>
+
+    <text x="400" y="414"
+          text-anchor="middle"
+          fill="#e7e3d8"
+          font-family="monospace"
+          font-size="36"
+          letter-spacing="6">IV</text>
+
+    <text x="400" y="445"
+          text-anchor="middle"
+          fill="#a88a4c"
+          font-family="monospace"
+          font-size="11"
+          letter-spacing="4">CMG</text>
+  </g>
+
+  <!-- Outer structural boundary -->
+  <path d="M400 82
+           L665 173
+           L637 492
+           Q600 695 400 797
+           Q200 695 163 492
+           L135 173 Z"
+        fill="none"
+        stroke="#7fa58a"
+        stroke-opacity=".65"
+        stroke-width="1.5"/>
+
+  <!-- Header -->
+  <g font-family="monospace" text-anchor="middle">
+    <text x="400" y="130"
+          fill="#e7e3d8"
+          font-size="15"
+          letter-spacing="4">
+      COMMUNITY MODERNIZATION
+    </text>
+
+    <text x="400" y="155"
+          fill="#929b9b"
+          font-size="11"
+          letter-spacing="6">
+      GRID
+    </text>
+
+    <text x="400" y="680"
+          fill="#e7e3d8"
+          font-size="13"
+          letter-spacing="4">
+      OBSIDIAN SHIELD
+    </text>
+
+    <text x="400" y="706"
+          fill="#a88a4c"
+          font-size="10"
+          letter-spacing="3">
+      ARCHITECTURAL CONSTRUCT
+    </text>
+  </g>
+
+  <!-- Activity indicator -->
+  <circle cx="400" cy="750" r="5" fill="#7fa58a"/>
+
 </svg>
+         

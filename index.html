@@ -1,298 +1,343 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090b0d">
-  <meta name="description" content="Community Modernization Grid — Humanitarian Project (+1HP).">
-  <link rel="icon" href="assets/svg/cmg-shield.svg" type="image/svg+xml">
-  <title>Community Modernization Grid | +1HP</title>
+  <meta name="description" content="Community Modernization Grid — CRIO geometric oversight architecture">
+  <title>CMG · CRIO v0.4</title>
+
   <link rel="stylesheet" href="assets/css/cmg.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/substrate.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
-  <script src="assets/js/cmg.js" defer></script>
+
+  <script type="module" src="assets/js/main.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="masthead" id="top">
-    <a class="identity" href="#top" aria-label="Community Modernization Grid home">
-      <span class="connectivity" aria-hidden="true"></span>
-      <span><strong>+1HP</strong><small>HUMANITARIAN PROJECT</small></span>
-    </a>
-    <div class="masthead-title"><span>COMMUNITY MODERNIZATION</span><strong>GRID</strong></div>
-    <button class="directory-toggle" type="button" aria-expanded="false" aria-controls="directory">
-      <span aria-hidden="true">☰</span> DIRECTORY
-    </button>
+<div class="cmg-shell">
+
+  <header class="topline">
+    <div class="brand">
+      <div class="sigil" aria-hidden="true"></div>
+      <div>
+        <div class="eyebrow">Humanitarian Project · +1HP</div>
+        <h1>Community Modernization Grid</h1>
+        <p class="brand-subtitle">
+          Architectural Substrate · Information Integrity · Connectional System
+        </p>
+      </div>
+    </div>
+    <div class="top-status">
+      <span class="status-dot"></span>
+      LOCAL PROTOTYPE
+      <span class="version-tag">CRIO v0.4</span>
+    </div>
   </header>
 
-  <div class="page-frame">
-    <aside class="directory" id="directory" aria-label="Primary directory">
-      <div class="directory-top">
-        <span class="directory-label">DIRECTORY</span>
-        <span class="directory-route">CMG <span>↔</span> +1HP</span>
-      </div>
-      <nav class="primary-nav">
-        <a href="#mission"><span>I</span> Mission</a>
-        <a href="#initiatives"><span>II</span> Initiatives</a>
-        <a href="#efforts"><span>III</span> Efforts</a>
-        <a href="#operational"><span>IV</span> Operational</a>
-        <a href="#architecture"><span>V</span> Architecture</a>
-        <a href="#integrity"><span>VI</span> Integrity</a>
-        <a href="#documents"><span>VII</span> Documents</a>
-        <a href="#bio"><span>VIII</span> Bio</a>
-        <a href="#communications"><span>IX</span> Communications</a>
+  <main class="layout">
+
+    <aside class="rail left-rail">
+      <h2 class="rail-title">Directory / CMG</h2>
+      <nav class="nav-list" aria-label="CMG directory">
+        <button class="nav-item active" data-view="Mission">I · Mission</button>
+        <button class="nav-item" data-view="Initiatives">II · Initiatives</button>
+        <button class="nav-item" data-view="Efforts">III · Efforts</button>
+        <button class="nav-item" data-view="Operational">IV · Operational</button>
+        <button class="nav-item" data-view="Index / Codex">Index / Codex</button>
+        <button class="nav-item" data-view="Get Involved">Get Involved</button>
       </nav>
-      <div class="directory-divider"></div>
-      <button class="profile-toggle" id="directory-profile-toggle" type="button" aria-expanded="false" aria-controls="profile-drawer-panel">
-        Jonathan Edward Bower <span aria-hidden="true">⌄</span>
-      </button>
-      <a class="connect-link" href="#communications">Get Involved <small>Connect with the Project ↗</small></a>
-      <a class="repo-link" href="https://github.com/1-to-1/IV" target="_blank" rel="noopener">GitHub / IV ↗</a>
-      <div class="directory-foot">ARCHITECTURAL SUBSTRATE<br>INFORMATION INTEGRITY<br>CONNECTIONAL SYSTEM</div>
-    </aside>
 
-    <aside class="profile-drawer" id="profile-drawer" aria-label="Retractable project profile">
-      <div class="profile-drawer-panel" id="profile-drawer-panel" aria-hidden="true">
-        <p class="eyebrow">PROJECT PROFILE</p>
-        <button class="profile-person-toggle" id="profile-person-toggle" type="button" aria-expanded="false" aria-controls="profile-person-details">
-          Jonathan Edward Bower <span aria-hidden="true">+</span>
-        </button>
-        <div class="profile-person-details" id="profile-person-details" hidden>
-          <section aria-labelledby="drawer-identification-title">
-            <h2 id="drawer-identification-title">Identification</h2>
-            <p>Profile ID: <strong>Pending registry assignment</strong></p>
-          </section>
-          <section aria-labelledby="drawer-bio-title">
-            <h2 id="drawer-bio-title">Bio</h2>
-            <p>Biography text has not been published in this repository. No personal details are inferred.</p>
-            <a href="#bio">View Bio section ↗</a>
-          </section>
-          <section aria-labelledby="drawer-documents-title">
-            <h2 id="drawer-documents-title">Documentations</h2>
-            <a href="#documents">Browse document index ↗</a>
-          </section>
-        </div>
+      <div class="rail-bottom">
+        <span class="eyebrow">Construct</span>
+        <p>
+          Obsidian Glass Shield<br>
+          Golden Sight · Red Fork<br>
+          Honeycomb Nexus
+        </p>
+        <span class="eyebrow">Integrity statement</span>
+        <p>
+          Evidence Builds Trust.<br>
+          Law Is To Be Made Clear.
+        </p>
       </div>
-      <button class="profile-drawer-toggle" id="profile-drawer-toggle" type="button" aria-expanded="false" aria-controls="profile-drawer-panel" aria-label="Open profile drawer">:D</button>
     </aside>
 
-    <main id="main">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow">+1HP · HUMANITARIAN PROJECT</p>
-          <h1 id="hero-title">Community<br><span>Modernization</span><b>GRID</b></h1>
-          <p class="hero-description">Connected systems. Resilient communities.</p>
-          <p class="hero-detail">Architectural Substrate · Information Integrity · Connectional System</p>
-          <a class="text-link" href="#mission">ENTER THE GRID <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="hero-construct" aria-label="Obsidian Shield Construct containing the localized Honeycomb Nexus">
-          <img src="assets/svg/obsidian-shield-construct.svg" alt="Technical diagram of the Obsidian Shield Construct with a localized honeycomb nexus, red fork paths, and gold reference circuitry">
-          <div class="construct-caption"><span>IV / STRUCTURAL FOUNDATION</span><strong>OBSIDIAN SHIELD CONSTRUCT</strong></div>
-        </div>
-      </section>
+    <section class="main-column">
 
-      <section class="substrate-register" aria-label="Four-layer CMG substrate">
-        <div><span>I</span><strong>RED FORK SEQUENCE</strong><small>Directional topology</small></div>
-        <div><span>II</span><strong>GOLD SIGHT CIRCUITRY</strong><small>Reference pathways</small></div>
-        <div><span>III</span><strong>OBSIDIAN GLASS SHIELD</strong><small>Containment surface</small></div>
-        <div><span>IV</span><strong>OVERSIGHT SURFACE</strong><small>Information presentation</small></div>
-      </section>
-
-      <section class="content-section documentation-section" id="documents">
-        <header class="section-heading"><span>+1HP</span><div><p class="eyebrow">REPOSITORY INDEX</p><h2>Documentations</h2></div></header>
-        <div class="documentation-layout">
-          <div class="document-list">
-            <h3>Project documents</h3>
-            <div class="document-row document-row-heading"><span>DOCUMENTATION</span><span>IDENTIFICATION · REPOSITORY PATH</span></div>
-            <div class="document-row">
-              <a href="https://github.com/1-to-1/IV/blob/main/README.md" target="_blank" rel="noopener">Project README <span aria-hidden="true">↗</span></a>
-              <code>README.md</code>
-            </div>
-            <div class="document-row">
-              <a href="https://github.com/1-to-1/IV/blob/main/docs/IMPLEMENTATION-STATUS.md" target="_blank" rel="noopener">Implementation status <span aria-hidden="true">↗</span></a>
-              <code>docs/IMPLEMENTATION-STATUS.md</code>
-            </div>
-          </div>
-          <aside class="identification-column" id="identification">
-            <p class="eyebrow">IDENTIFICATION</p>
-            <h3>Profile record</h3>
-            <p class="profile-id">PENDING REGISTRY ASSIGNMENT</p>
-            <p class="module-note">No profile identifier has been assigned. Document identifiers above are their exact repository-relative paths.</p>
-          </aside>
-        </div>
-      </section>
-
-      <section class="content-section bio-section" id="bio">
-        <header class="section-heading"><span>BIO</span><div><p class="eyebrow">PROFILE BIOGRAPHY</p><h2>Jonathan Edward Bower</h2></div></header>
-        <div class="bio-placeholder">
-          <p>Biography text has not been published in this repository.</p>
-          <p>Verified biography content can be added when an approved source record is available. No biographical details are inferred here.</p>
-        </div>
-      </section>
-
-      <section class="contact-section" id="communications">
-        <header class="section-heading"><span>+1HP</span><div><p class="eyebrow">CONNECTION TERMINAL</p><h2>Communications</h2><p>Connect with the Project</p></div></header>
-        <div class="correspondence-grid">
-          <article class="contact-module correspondence-compose">
-            <div class="module-heading"><span>01 · CORRESPONDENCE TERMINAL</span><small>COMPOSE / SEND</small></div>
-            <div class="public-address"><span>PUBLIC COMPOSE ADDRESS</span><strong>1hp.xenograph@proton.me</strong></div>
-            <form id="public-compose-form">
-              <label for="public-handle">Temporary hot-seat handle <span id="handle-count">0 / 24</span></label>
-              <input id="public-handle" name="handle" maxlength="24" autocomplete="nickname" placeholder="Choose a temporary handle" required>
-              <label for="public-subject">Subject <span id="subject-count">0 / 80</span></label>
-              <input id="public-subject" name="subject" maxlength="80" autocomplete="off" placeholder="Subject" required>
-              <label for="public-message">Public message <span id="public-count">0 / 555</span></label>
-              <textarea id="public-message" name="message" maxlength="555" aria-describedby="public-service-note" placeholder="Write a public-facing message…" required></textarea>
-              <label class="public-consent"><input id="public-consent" type="checkbox" required> I understand this message will be publicly viewable after successful destination receipt.</label>
-              <button type="submit" id="public-submit">OPEN SECURE EMAIL COMPOSER</button>
-            </form>
-            <p class="module-note" id="public-service-note">This page prepares an email to the public compose address. It does not claim delivery or publish the message until the secure destination feed confirms receipt.</p>
-            <p class="delivery-status" id="public-compose-status" role="status" aria-live="polite">COMPOSER READY · NOT SENT</p>
-          </article>
-          <article class="contact-module correspondence-nexus">
-            <div class="module-heading"><span>02 · CORRESPONDENCE NEXUS</span><small>DESTINATION / INBOX</small></div>
-            <div class="nexus-display">
-              <p class="eyebrow">PUBLIC CORRESPONDENCE DESTINATION</p>
-              <strong>Xenograph.1hp@proton.me</strong>
-              <span class="nexus-indicator" aria-hidden="true"></span>
-            </div>
-            <div class="telegram-status"><span>PUBLIC INBOX FEED</span><strong>BACKEND NOT CONNECTED</strong></div>
-            <p class="module-note">Message bodies are public after successful receipt, displayed with temporary handles and subjects. Email addresses and sensitive personal fields are not intended for public display.</p>
-            <div class="feed-placeholder">LATEST 5 CORRESPONDENCES · NO LIVE FEED</div>
-          </article>
-          <article class="contact-module">
-            <div class="module-heading"><span>VOICE OVERHEAD</span><small class="status-pending">UNCONFIGURED</small></div>
-            <div class="voice-state"><span class="voice-indicator"></span><strong>[Voice_Overhead]</strong></div>
-            <p class="module-note">Administrator-controlled broadcast surface. No active broadcast service is connected.</p>
-          </article>
-          <article class="contact-module private-module">
-            <div class="module-heading"><span>PRIVATE CORRESPONDENCE</span><small>FRONT-END PREVIEW</small></div>
-            <label for="private-message">Private message <span id="private-count">0 / 555</span></label>
-            <textarea id="private-message" maxlength="555" placeholder="Private correspondence…" disabled></textarea>
-            <label for="reply-email">Optional reply email</label>
-            <input id="reply-email" type="email" placeholder="name@example.com" disabled>
-            <button type="button" disabled>PRIVATE CHANNEL NOT CONNECTED</button>
-            <p class="module-note">Email delivery, receiving, dashboard synchronization, retention, and access controls require backend implementation.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="content-section" id="mission">
-        <header class="section-heading"><span>I</span><div><p class="eyebrow">PURPOSE & DIRECTION</p><h2>Mission</h2></div></header>
-        <div class="section-body">
-          <h3>Connected systems. Resilient communities.</h3>
-          <p>The Community Modernization Grid supports resilient, articulacy-connected, and future-ready communities through strategic modernization programs, systemic humanitarian application, and collaborative epistemic innovation.</p>
-          <p>CMG establishes a continuum between people and technology through accountable coordination, a structured nexus framework, and continuity-oriented advancement.</p>
-        </div>
-      </section>
-
-      <section class="content-section" id="initiatives">
-        <header class="section-heading"><span>II</span><div><p class="eyebrow">RESEARCH & DEVELOPMENT</p><h2>Initiatives</h2></div></header>
-        <div class="card-grid">
-          <article class="info-card"><span class="card-index">01 / STRUCTURAL IDENTITY</span><h3>Structural Identity</h3><p>Structural identity, analytical persuasion, and omni-scale interpretation.</p></article>
-          <article class="info-card"><span class="card-index">02 / GROUND ZERO</span><h3>Ground Zero Continuity</h3><p>Ground Zero continuity, reduction of obsolete ambiguity, and humanitarian oscillation.</p></article>
-          <article class="info-card"><span class="card-index">03 / ARTICULACY</span><h3>Epistemic Articulacy</h3><p>Epistemic articulacy, archival continuity, and archaeological cognition.</p></article>
-          <article class="info-card"><span class="card-index">04 / RESEARCH ASSURANCE</span><h3>Research & Quality Alignment</h3><p>Health incentive frameworks, science-integrity articulacy, professional cognitive research assurance, and quality-return aggregation.</p></article>
-        </div>
-        <p class="status-note">Initiatives are programmatic objectives; operational status is not implied.</p>
-      </section>
-
-      <section class="content-section" id="efforts">
-        <header class="section-heading"><span>III</span><div><p class="eyebrow">CAPABILITY & CONTINUITY</p><h2>Efforts</h2></div></header>
-        <div class="card-grid">
-          <article class="info-card"><h3>Ecological Effectiveness</h3><p>Ecological, economical, and environmental effectiveness, awareness, and resource-conscious implementation.</p></article>
-          <article class="info-card"><h3>Epistemic Reconnaissance</h3><p>Epistemic reconnaissance, articulated assistance, and decentralized coordination.</p></article>
-          <article class="info-card"><h3>Knowledge & Modernization</h3><p>Knowledge as a source of capability, modernization integrity, and resilience.</p></article>
-          <article class="info-card"><h3>Temporal Accountability</h3><p>Documentation, analytical cognition, and continuity-oriented review.</p></article>
-        </div>
-      </section>
-
-      <section class="content-section" id="operational">
-        <header class="section-heading"><span>IV</span><div><p class="eyebrow">PROGRAM BRANCHES</p><h2>Operational</h2></div></header>
-        <p class="section-intro">Four interconnected program branches constitute the principal CMG modernization structure. Expand a branch to inspect its current program description.</p>
-        <div class="program-list">
-          <details class="program"><summary><span>01</span><strong>Community Infrastructure</strong><i>+</i></summary><div class="program-detail"><p>Support modernization of communication, resource access, accessibility, and systemic coordination through sustainable infrastructure and articulated development.</p><a href="#communications">Explore incentives ↗</a></div></details>
-          <details class="program"><summary><span>02</span><strong>Humanitarian Response</strong><i>+</i></summary><div class="program-detail"><p>Build scalable frameworks for crisis response, preparedness, mutual assistance, quantitative sourcing, and communicative resilience.</p><a href="#communications">Explore participation ↗</a></div></details>
-          <details class="program"><summary><span>03</span><strong>Technology Integration</strong><i>+</i></summary><div class="program-detail"><p>Leverage digital tools, automation, interoperable systems, and AI-assisted workflows to support humanitarian outcomes and evidence-based technical implementation.</p><a href="#communications">Explore architecture ↗</a></div></details>
-          <details class="program"><summary><span>04</span><strong>Governance & Incentives</strong><i>+</i></summary><div class="program-detail"><p>Develop transparent and adaptable governance structures, modernization-integrity frameworks, and traceable documentation.</p><a href="#communications">Explore integrity ↗</a></div></details>
-        </div>
-      </section>
-
-      <section class="content-section architecture-section" id="architecture">
-        <header class="section-heading"><span>V</span><div><p class="eyebrow">STRUCTURAL FOUNDATION</p><h2>CMG Architecture</h2></div></header>
-        <p class="section-intro">A visual register of the proposed geometric substrate. These diagrams describe a design model; they do not represent live monitoring, verified connectivity, or diagnostic output.</p>
-        <div class="architecture-grid">
-          <article class="architecture-card"><img src="assets/svg/cmg-substrate.svg" alt=""><h3>CMG Substrate</h3><p>Four complementary layers: directional topology, reference pathways, containment, and information presentation.</p></article>
-          <article class="architecture-card"><img src="assets/svg/honeycomb-nexus.svg" alt=""><h3>Honeycomb Nexus</h3><p>Interlocking cells with persistent negative space and a centric I reference.</p></article>
-          <article class="architecture-card"><img src="assets/svg/red-fork-sequence.svg" alt=""><h3>Red Fork Sequence</h3><p>A proposed path for representing and tracing a disturbance; no discrepancy is measured here.</p></article>
-          <article class="architecture-card"><img src="assets/svg/gold-sight-circuitry.svg" alt=""><h3>Golden Sight</h3><p>Reference pathways for expressing qualified geometric correspondence.</p></article>
-          <article class="architecture-card"><img src="assets/svg/oversight-surface.svg" alt=""><h3>Oversight Surface</h3><p>A presentation surface that keeps visual state distinct from evidence and measurement.</p></article>
-          <article class="architecture-card"><img src="assets/svg/cmg-shield.svg" alt=""><h3>Obsidian Glass Shield</h3><p>An enclosing frame for inner structure and its corresponding outer representation.</p></article>
-        </div>
-
-        <article class="axial-panel">
+      <section class="panel stage-panel">
+        <div class="panel-heading">
           <div>
-            <p class="eyebrow">ALPHANUMERIC MASS · AXIAL SKELETON</p>
-            <h3>AEIOU correspondence</h3>
-            <p>A, E, I, O, and U are shown as proposed geometric positions. Centric I is an accumulation reference, not a physical mass measurement. Zero is distinct from missing or uninitialized data.</p>
+            <span class="eyebrow">
+              Continuous Radiant Integrity Oversight
+            </span>
+            <h2>Obsidian Glass Shield</h2>
           </div>
-          <img src="assets/svg/aeiou-axial-skeleton.svg" alt="Five-node AEIOU diagram with A and U above, E and O below, and I centered">
-        </article>
+          <span class="phase-tag" id="phaseTag">BASELINE</span>
+        </div>
 
-        <article class="crio-panel">
-          <div class="crio-heading">
-            <div><p class="eyebrow">LOCAL VISUAL DEMONSTRATION</p><h3>CRIO geometric sequence</h3></div>
-            <span class="demo-badge">NO DIAGNOSTIC CLAIM</span>
-          </div>
-          <p class="crio-intro">Run a bounded visual sequence through six illustrative phases. It uses no external data, tests no connectivity, and makes no integrity assessment.</p>
-          <button class="terminal-button" id="terminal-demo" type="button" aria-controls="terminal-stage">RUN TERMINAL SEQUENCE</button>
-          <div class="terminal-stage" id="terminal-stage" data-phase="0">
-            <div class="terminal-shield" aria-hidden="true">
-              <div class="terminal-honeycomb">
-                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-              </div>
-              <span class="terminal-axis">I</span>
-            </div>
-            <p id="terminal-status" role="status" aria-live="polite">STANDBY · NO SEQUENCE RUN</p>
-          </div>
-          <p class="module-note">Parallax and illumination are visual effects only. A displayed phase is not evidence that a system is aligned, connected, or operating correctly.</p>
-        </article>
-      </section>
+        <div class="substrate-visual">
+          <svg id="crioGeometry"
+               viewBox="0 0 800 500"
+               role="img"
+               aria-label="Interactive CRIO honeycomb geometry">
 
-      <section class="content-section notation-section" id="notation">
-        <header class="section-heading"><span>Σ</span><div><p class="eyebrow">SYMBOLIC REGISTER</p><h2>Architectural Notation</h2></div></header>
-        <p class="section-intro">The following expressions are preserved as project-supplied notation. Their presence does not imply that executable behavior has been assigned or validated.</p>
-        <div class="notation-grid">
-          <code>[°∆] · [Π*] · [°⁰]</code>
-          <code>[&amp;] · [&amp;,] · [&amp;π] · [&amp;∅] · [&amp;μ]</code>
-          <code>[#–] · [_#] · RIGHT / LEFT</code>
-          <code>[X×X]↑[+]↑[:]↓[-]↓[/V\]</code>
-          <code>[09] &lt;&gt; [01] · [OI] → [||]</code>
-          <code>[IX]↓[IV]→[XX] · [H1]↑[3E]←[L0]</code>
-          <code>[:∞8] ≈ [8∞:] · [()]=["']✓[:.]</code>
+            <defs>
+              <linearGradient id="shieldGlass"
+                              x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0"
+                      stop-color="#a88a4c"
+                      stop-opacity=".12"/>
+                <stop offset=".5"
+                      stop-color="#101719"
+                      stop-opacity=".12"/>
+                <stop offset="1"
+                      stop-color="#75aeb0"
+                      stop-opacity=".04"/>
+              </linearGradient>
+
+              <filter id="goldGlow"
+                      x="-100%" y="-100%"
+                      width="300%" height="300%">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <path id="shieldBoundary"
+                  fill="url(#shieldGlass)"
+                  stroke="#929b9b"
+                  stroke-opacity=".55"
+                  stroke-width="1.5"/>
+
+            <g id="geometryEdges"></g>
+            <g id="geometryEchoes"></g>
+            <g id="geometryCells"></g>
+            <g id="geometryTerminals"></g>
+            <g id="geometryRipples"></g>
+            <g id="geometryDock"></g>
+
+            <circle cx="400" cy="250"
+                    r="38"
+                    class="geometry-core"/>
+
+            <text x="400" y="247" class="core-label">CRIO</text>
+            <text x="400" y="265" class="core-sub">NEXUS</text>
+          </svg>
+        </div>
+
+        <div class="stage-readout">
+          <span>Topology <strong id="topologyValue">—</strong></span>
+          <span>Sequence <strong id="sequenceValue">—</strong></span>
+          <span>Provenance <strong id="provenanceValue">—</strong></span>
+        </div>
+
+        <div class="button-row">
+          <button class="btn btn-primary" id="activateBtn">
+            Run terminal sequence
+          </button>
+          <button class="btn" id="resetBtn">
+            Reset geometry
+          </button>
+          <button class="btn btn-danger" id="disturbBtn">
+            Record disturbance
+          </button>
         </div>
       </section>
 
-      <section class="content-section integrity-section" id="integrity">
-        <header class="section-heading"><span>VI</span><div><p class="eyebrow">EPISTEMIC IMPLEMENTATION</p><h2>Information Integrity</h2></div></header>
-        <div class="integrity-list">
-          <p><b>Observation</b><span>Directly observable interface state or recorded event.</span></p>
-          <p><b>Source record</b><span>Artifact retrieved from an identified repository or authorized source.</span></p>
-          <p><b>Verified fact</b><span>Claim supported by an identifiable and inspectable source.</span></p>
-          <p><b>Interpretation</b><span>Analytical explanation derived from available evidence.</span></p>
-          <p><b>Hypothesis</b><span>Provisional proposition requiring further verification.</span></p>
-          <p><b>Proposed implementation</b><span>Design or engineering requirement not yet deployed.</span></p>
-          <p><b>Operational status</b><span>Capability confirmed to be functioning in the deployed environment.</span></p>
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Terminal utilization</h2>
+          <span class="eyebrow">AEIOU</span>
+        </div>
+
+        <div class="terminal-grid" id="terminalGrid">
+          <button class="terminal-btn selected" data-terminal="A">
+            <strong>A</strong><small>Atomicity</small>
+          </button>
+          <button class="terminal-btn" data-terminal="E">
+            <strong>E</strong><small>Efficiency</small>
+          </button>
+          <button class="terminal-btn" data-terminal="I">
+            <strong>I</strong><small>Integration</small>
+          </button>
+          <button class="terminal-btn" data-terminal="O">
+            <strong>O</strong><small>Orbital</small>
+          </button>
+          <button class="terminal-btn" data-terminal="U">
+            <strong>U</strong><small>Understanding</small>
+          </button>
+        </div>
+
+        <p id="terminalDescription" class="muted-copy">
+          Terminal A selected.
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Independent evaluation</h2>
+          <span class="eyebrow">Four mandatory dimensions</span>
+        </div>
+
+        <p class="notice">
+          Propagation requires all four dimensions to PASS and each to contain
+          an evidence reference. User-entered references are not independently
+          authenticated.
+        </p>
+
+        <div class="evaluation-grid">
+
+          <div class="dimension">
+            <label for="continuityStatus">Continuity</label>
+            <select id="continuityStatus" data-dimension="continuity">
+              <option>NOT_EVALUATED</option>
+              <option>INDETERMINATE</option>
+              <option>PASS</option>
+              <option>FAIL</option>
+            </select>
+            <input id="continuityEvidence"
+                   data-evidence="continuity"
+                   placeholder="Evidence reference">
+          </div>
+
+          <div class="dimension">
+            <label for="temporalStatus">Temporal</label>
+            <select id="temporalStatus" data-dimension="temporal">
+              <option>NOT_EVALUATED</option>
+              <option>INDETERMINATE</option>
+              <option>PASS</option>
+              <option>FAIL</option>
+            </select>
+            <input id="temporalEvidence"
+                   data-evidence="temporal"
+                   placeholder="Evidence reference">
+          </div>
+
+          <div class="dimension">
+            <label for="structuralStatus">Structural</label>
+            <select id="structuralStatus" data-dimension="structural">
+              <option>NOT_EVALUATED</option>
+              <option>INDETERMINATE</option>
+              <option>PASS</option>
+              <option>FAIL</option>
+            </select>
+            <input id="structuralEvidence"
+                   data-evidence="structural"
+                   placeholder="Evidence reference">
+          </div>
+
+          <div class="dimension">
+            <label for="epistemicStatus">Epistemic</label>
+            <select id="epistemicStatus" data-dimension="epistemic">
+              <option>NOT_EVALUATED</option>
+              <option>INDETERMINATE</option>
+              <option>PASS</option>
+              <option>FAIL</option>
+            </select>
+            <input id="epistemicEvidence"
+                   data-evidence="epistemic"
+                   placeholder="Evidence reference">
+          </div>
+
+        </div>
+
+        <div class="button-row">
+          <button class="btn btn-primary" id="evaluateBtn">
+            Evaluate eligibility
+          </button>
+          <button class="btn" id="reconstructBtn">
+            Create reconstruction
+          </button>
+          <button class="btn" id="clearEvaluationBtn">
+            Clear evaluation
+          </button>
+        </div>
+
+        <div id="eligibilityMessage" class="notice warning">
+          Propagation is currently ineligible.
+        </div>
+      </section>
+    </section>
+
+    <aside class="right-column">
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Oversight surface</h2>
+        </div>
+
+        <div class="metric">
+          <span>Terminal</span>
+          <strong id="selectedTerminal">A</strong>
+        </div>
+
+        <div class="metric">
+          <span>Lifecycle</span>
+          <strong id="lifecycleValue">IDENTIFIED</strong>
+        </div>
+
+        <div class="metric">
+          <span>Evaluation</span>
+          <strong id="evaluationValue">NOT EVALUATED</strong>
+        </div>
+
+        <div class="metric">
+          <span>Propagation</span>
+          <strong id="propagationValue">BLOCKED</strong>
+        </div>
+
+        <div class="metric">
+          <span>Disturbances</span>
+          <strong id="disturbanceValue">0</strong>
+        </div>
+
+        <div class="metric">
+          <span>Events</span>
+          <strong id="eventCount">0</strong>
         </div>
       </section>
 
-      <footer class="site-footer">
-        <div><strong>HUMANITARIAN PROJECT (+1HP)</strong><span>COMMUNITY MODERNIZATION GRID</span></div>
-        <p>Evidence Builds Trust. Law Is To Be Made Clear.</p>
-        <a href="https://github.com/1-to-1/IV" target="_blank" rel="noopener">REPOSITORY / IV ↗</a>
-      </footer>
-    </main>
-  </div>
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Red Fork sequence</h2>
+        </div>
+
+        <p class="notice danger">
+          Unresolved discrepancies remain visible after terminal execution.
+          Animation cannot resolve a disturbance.
+        </p>
+
+        <div id="disturbanceList" class="record-list">
+          <p class="muted-copy">No records in this session.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Event provenance</h2>
+        </div>
+
+        <div id="eventList" class="event-list">
+          <p class="muted-copy">Session initialized.</p>
+        </div>
+      </section>
+
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>CMG · CRIO v0.4 · +1HP</span>
+    <span>
+      Geometry makes the mechanism observable.
+      Evaluation determines whether its conditions are satisfied.
+    </span>
+  </footer>
+
+</div>
 </body>
-</html>
+          </html>
+          

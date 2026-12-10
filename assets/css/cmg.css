@@ -1,9 +1,11 @@
+
 :root {
   color-scheme: dark;
-  --bg: #090b0d;
-  --panel: #101417;
-  --panel-2: #141a1d;
-  --glass: rgba(13, 17, 19, .88);
+  --void: #090b0d;
+  --obsidian: #101417;
+  --panel: #11181c;
+  --panel-hover: #182125;
+  --line: rgba(231,227,216,.14);
   --ivory: #e7e3d8;
   --muted: #929b9b;
   --gold: #a88a4c;

@@ -1,9 +1,195 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" role="img" aria-labelledby="title desc">
-  <title id="title">Oversight Surface</title>
-  <desc id="desc">A layered display frame separates a visible state from its evidence and measurement rows.</desc>
-  <rect x="45" y="22" width="270" height="106" rx="2" fill="#101719" stroke="#a88a4c"/>
-  <rect x="57" y="34" width="246" height="44" fill="#0b0e10" stroke="#68a9a4" stroke-opacity=".55"/>
-  <path d="M72 65 112 52l34 8 42-17 42 13 47-8" fill="none" stroke="#a88a4c" stroke-width="2"/>
-  <path d="M70 94h72m-72 12h114m15-12h70m-70 12h48" stroke="#929b9b" stroke-opacity=".55"/>
-  <circle cx="286" cy="94" r="4" fill="#b94a43"/>
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 850"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">CMG Oversight Surface</title>
+  <desc id="desc">Integrated oversight architecture showing the four CMG structural layers, alphanumeric references, directional relationships, and integrity indicators.</desc>
+
+  <defs>
+    <linearGradient id="obsidian" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#151b1e"/>
+      <stop offset=".5" stop-color="#090b0d"/>
+      <stop offset="1" stop-color="#101417"/>
+    </linearGradient>
+
+    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e7e3d8" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#090b0d" stop-opacity=".02"/>
+    </linearGradient>
+
+    <pattern id="microGrid" width="40" height="40"
+             patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40"
+            fill="none"
+            stroke="#929b9b"
+            stroke-opacity=".07"
+            stroke-width="1"/>
+    </pattern>
+
+    <filter id="greenGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="850" fill="url(#obsidian)"/>
+  <rect width="1200" height="850" fill="url(#microGrid)"/>
+
+  <!-- Main surface boundary -->
+  <rect x="55" y="55" width="1090" height="740"
+        rx="8"
+        fill="url(#surface)"
+        stroke="#e7e3d8"
+        stroke-opacity=".45"
+        stroke-width="1.5"/>
+
+  <!-- Header -->
+  <g font-family="monospace">
+    <text x="90" y="105"
+          fill="#e7e3d8"
+          font-size="24"
+          letter-spacing="5">COMMUNITY MODERNIZATION GRID</text>
+
+    <text x="92" y="135"
+          fill="#929b9b"
+          font-size="12"
+          letter-spacing="4">IV — OVERSIGHT SURFACE</text>
+
+    <text x="1110" y="105"
+          text-anchor="end"
+          fill="#7fa58a"
+          font-size="11"
+          letter-spacing="2">CMG / 1HP</text>
+
+    <circle cx="1090" cy="130" r="4"
+            fill="#7fa58a" filter="url(#greenGlow)"/>
+    <text x="1110" y="134"
+          fill="#929b9b"
+          font-size="9"
+          text-anchor="end">INTERFACE INDICATOR</text>
+  </g>
+
+  <!-- Four layer reference panels -->
+  <g font-family="monospace">
+
+    <g>
+      <rect x="90" y="180" width="235" height="105"
+            fill="#101417" stroke="#b94a43" stroke-opacity=".75"/>
+      <text x="110" y="212" fill="#b94a43" font-size="13">I</text>
+      <text x="110" y="240" fill="#e7e3d8" font-size="14">RED FORK</text>
+      <text x="110" y="260" fill="#929b9b" font-size="10">DIRECTIONAL SEQUENCE</text>
+    </g>
+
+    <g>
+      <rect x="345" y="180" width="235" height="105"
+            fill="#101417" stroke="#a88a4c" stroke-opacity=".85"/>
+      <text x="365" y="212" fill="#a88a4c" font-size="13">II</text>
+      <text x="365" y="240" fill="#e7e3d8" font-size="14">GOLD SIGHT</text>
+      <text x="365" y="260" fill="#929b9b" font-size="10">ALIGNMENT CIRCUITRY</text>
+    </g>
+
+    <g>
+      <rect x="600" y="180" width="235" height="105"
+            fill="#101417" stroke="#e7e3d8" stroke-opacity=".65"/>
+      <text x="620" y="212" fill="#e7e3d8" font-size="13">III</text>
+      <text x="620" y="240" fill="#e7e3d8" font-size="14">OBSIDIAN GLASS</text>
+      <text x="620" y="260" fill="#929b9b" font-size="10">SHIELD CONSTRUCT</text>
+    </g>
+
+    <g>
+      <rect x="855" y="180" width="235" height="105"
+            fill="#101417" stroke="#7fa58a" stroke-opacity=".75"/>
+      <text x="875" y="212" fill="#7fa58a" font-size="13">IV</text>
+      <text x="875" y="240" fill="#e7e3d8" font-size="14">OVERSIGHT</text>
+      <text x="875" y="260" fill="#929b9b" font-size="10">INTEGRATED SURFACE</text>
+    </g>
+
+  </g>
+
+  <!-- Structural relationship line -->
+  <path d="M207 285 V330 H972 V285"
+        fill="none" stroke="#929b9b"
+        stroke-opacity=".4" stroke-width="1.5"/>
+
+  <!-- Symbolic architecture -->
+  <rect x="90" y="360" width="1020" height="245"
+        fill="#090b0d"
+        stroke="#929b9b"
+        stroke-opacity=".35"/>
+
+  <g font-family="monospace">
+    <text x="120" y="395"
+          fill="#e7e3d8"
+          font-size="14"
+          letter-spacing="3">STRUCTURAL NOTATION REGISTER</text>
+
+    <path d="M120 412 H1080"
+          stroke="#929b9b" stroke-opacity=".3"/>
+
+    <g fill="#e7e3d8" font-size="17">
+      <text x="125" y="455">[°∆] , [Π*] , zero time &amp; to geostasis nexus</text>
+      <text x="125" y="495">[&amp;] , [&amp;,] , [&amp;π] , [&amp;∅] [&amp;μ]</text>
+      <text x="125" y="535">[#–] , [_#] alphanumeric &amp; connectivity</text>
+      <text x="125" y="575">[X×X] ↑ [+] ↑ [:] ↓ [−] ↓ [/V\]</text>
+    </g>
+  </g>
+
+  <!-- Directional relationships -->
+  <g font-family="monospace" text-anchor="middle">
+    <path d="M160 650 H1040"
+          stroke="#a88a4c" stroke-opacity=".6"
+          stroke-width="1.5"/>
+
+    <path d="M160 650 L175 643 L175 657 Z" fill="#a88a4c"/>
+    <path d="M1040 650 L1025 643 L1025 657 Z" fill="#a88a4c"/>
+
+    <text x="600" y="635"
+          fill="#a88a4c"
+          font-size="11"
+          letter-spacing="3">RIGHT / LEFT · FORWARD / REVERSE</text>
+  </g>
+
+  <!-- Epistemic status register -->
+  <g font-family="monospace">
+    <text x="120" y="700"
+          fill="#e7e3d8"
+          font-size="13"
+          letter-spacing="3">EPISTEMIC STATUS</text>
+
+    <g font-size="11">
+      <circle cx="135" cy="735" r="5" fill="#929b9b"/>
+      <text x="150" y="739" fill="#e7e3d8">OBSERVATION</text>
+
+      <circle cx="355" cy="735" r="5" fill="#7fa58a"/>
+      <text x="370" y="739" fill="#e7e3d8">VERIFIED FACT</text>
+
+      <circle cx="575" cy="735" r="5" fill="#a88a4c"/>
+      <text x="590" y="739" fill="#e7e3d8">INTERPRETATION</text>
+
+      <circle cx="795" cy="735" r="5" fill="#b94a43"/>
+      <text x="810" y="739" fill="#e7e3d8">HYPOTHESIS</text>
+
+      <circle cx="975" cy="735" r="5" fill="#929b9b"/>
+      <text x="990" y="739" fill="#e7e3d8">PROPOSED</text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <path d="M90 765 H1110"
+        stroke="#929b9b" stroke-opacity=".35"/>
+
+  <text x="90" y="780"
+        fill="#929b9b"
+        font-family="monospace"
+        font-size="9"
+        letter-spacing="2">EVIDENCE BUILDS TRUST · LAW IS TO BE MADE CLEAR</text>
+
+  <circle cx="1090" cy="775" r="4" fill="#7fa58a"/>
+
 </svg>
+       
