@@ -1,91 +1,225 @@
+
+import {
+  NODE_LAYOUT, EDGES, createShieldPolygon, hexagonPoints
+} from "./geometry.js";
 import { determinantDefinitions } from "./determinants.js";
 import { getOpenDisturbances } from "./state.js";
 
+const NS="http://www.w3.org/2000/svg";
+
+function svgElement(name,attributes={}) {
+  const element=document.createElementNS(NS,name);
+  Object.entries(attributes).forEach(([key,value])=>{
+    element.setAttribute(key,String(value));
+  });
+  return element;
+}
+
 export function createCRIOView() {
   return {
-    nodes: [...document.querySelectorAll(".node")],
-    cells: [...document.querySelectorAll(".honey")],
-    fork: document.getElementById("redFork"),
-    dock: document.getElementById("controlDock"),
-    stageState: document.getElementById("stageState"),
-    sequenceReadout: document.getElementById("sequenceReadout"),
-    selectedName: document.getElementById("selectedName"),
-    selectedDetail: document.getElementById("selectedDetail"),
-    connectivityValue: document.getElementById("connectivityValue"),
-    connectivityBar: document.getElementById("connectivityBar"),
-    disturbanceValue: document.getElementById("disturbanceValue"),
-    disturbanceDetail: document.getElementById("disturbanceDetail"),
-    verifyBtn: document.getElementById("verifyBtn")
+    boundary:document.getElementById("shieldBoundary"),
+    edges:document.getElementById("geometryEdges"),
+    cells:document.getElementById("geometryCells"),
+    terminals:document.getElementById("geometryTerminals"),
+    echoes:document.getElementById("geometryEchoes"),
+    ripples:document.getElementById("geometryRipples"),
+    dock:document.getElementById("geometryDock"),
+    phase:document.getElementById("phaseTag"),
+    topology:document.getElementById("topologyValue"),
+    sequence:document.getElementById("sequenceValue"),
+    provenance:document.getElementById("provenanceValue"),
+    terminalDescription:document.getElementById("terminalDescription"),
+    selectedTerminal:document.getElementById("selectedTerminal"),
+    lifecycle:document.getElementById("lifecycleValue"),
+    evaluation:document.getElementById("evaluationValue"),
+    propagation:document.getElementById("propagationValue"),
+    disturbanceCount:document.getElementById("disturbanceValue"),
+    eventCount:document.getElementById("eventCount"),
+    disturbanceList:document.getElementById("disturbanceList"),
+    eventList:document.getElementById("eventList"),
+    eligibilityMessage:document.getElementById("eligibilityMessage")
   };
 }
 
-export function renderSelectedTerminal(view, letter) {
-  const definition = determinantDefinitions[letter];
-  view.selectedName.textContent = `${letter} · ${definition.name}`;
-  view.selectedDetail.textContent = definition.detail;
+export function renderBaseGeometry(view) {
+  const polygon=createShieldPolygon();
+  view.boundary.setAttribute("d",
+    polygon.map((p,i)=>`${i===0?"M":"L"}${p.x},${p.y}`).join(" ")+" Z"
+  );
+
+  EDGES.forEach(([a,b],index)=>{
+    const line=svgElement("line",{
+      x1:NODE_LAYOUT[a].x,y1:NODE_LAYOUT[a].y,
+      x2:NODE_LAYOUT[b].x,y2:NODE_LAYOUT[b].y,
+      class:"geometry-edge","data-edge":index
+    });
+    view.edges.append(line);
+  });
+
+  NODE_LAYOUT.forEach(node=>{
+    const group=svgElement("g",{"data-cell":node.id});
+    const polygon=svgElement("polygon",{
+      points:hexagonPoints(node.x,node.y),
+      class:"geometry-cell"
+    });
+    const label=svgElement("text",{
+      x:node.x,y:node.y+4,
+      "text-anchor":"middle",
+      fill:"#e7e3d8",
+      "font-size":"11",
+      "font-family":"monospace"
+    });
+    label.textContent=String(node.id+1).padStart(2,"0");
+    group.append(polygon,label);
+    view.cells.append(group);
+  });
+
+  const positions={
+    A:{x:400,y:65}, E:{x:700,y:190},
+    I:{x:700,y:310}, O:{x:400,y:445},
+    U:{x:100,y:190}
+  };
+
+  Object.entries(positions).forEach(([letter,p])=>{
+    const group=svgElement("g",{"data-terminal":letter,tabindex:"0",role:"button","aria-label":`Select terminal ${letter}`});
+    const circle=svgElement("circle",{cx:p.x,cy:p.y,r:17,class:"geometry-terminal"});
+    const label=svgElement("text",{x:p.x,y:p.y,class:"geometry-terminal-label"});
+    label.textContent=letter;
+    group.append(circle,label);
+    view.terminals.append(group);
+  });
+
+  view.topology.textContent=`${NODE_LAYOUT.length} cells · ${EDGES.length} edges`;
 }
 
-export function renderQualified(view, state) {
-  const open = getOpenDisturbances(state);
-  view.stageState.textContent = open.length
-    ? "● Sequence qualified · disturbance retained"
-    : "● Sequence qualified · preview";
-  view.stageState.style.color = open.length ? "var(--red-bright)" : "var(--green)";
-
-  // Disturbance state is independent of configured topology/connectivity.
-  view.connectivityValue.textContent = `${view.cells.length} cells · configured preview`;
-  view.connectivityBar.style.width = view.cells.length ? "100%" : "0%";
-  renderDisturbance(view, state);
+export function renderTerminal(view,letter) {
+  view.terminals.querySelectorAll("[data-terminal]").forEach(group=>{
+    const selected=group.dataset.terminal===letter;
+    group.querySelector("circle").classList.toggle("selected",selected);
+    group.setAttribute("aria-pressed",String(selected));
+  });
+  document.querySelectorAll(".terminal-btn").forEach(button=>{
+    button.classList.toggle("selected",button.dataset.terminal===letter);
+  });
+  view.selectedTerminal.textContent=letter;
+  const definition=determinantDefinitions[letter];
+  view.terminalDescription.textContent=`${letter} · ${definition.name} — ${definition.detail}`;
 }
 
-export function renderDisturbance(view, state) {
-  const open = getOpenDisturbances(state);
-  const latest = open[open.length - 1];
-  const pendingVerification = open.some(record => record.status === "proposed");
+export function renderSequence(view,sequence) {
+  view.cells.querySelectorAll(".geometry-cell").forEach(cell=>{
+    cell.classList.remove("active","visited");
+  });
+  view.edges.querySelectorAll(".geometry-edge").forEach(edge=>{
+    edge.classList.remove("active");
+  });
 
-  if (!latest) {
-    view.disturbanceValue.textContent = "No open records";
-    view.disturbanceDetail.textContent = state.disturbances.length
-      ? `${state.disturbances.length} record(s) closed after simulated verification.`
-      : "No simulated discrepancy is active.";
-    view.verifyBtn.disabled = !pendingVerification;
-    return;
+  sequence.order.forEach((node,index)=>{
+    const cell=view.cells.querySelector(`[data-cell="${node}"] .geometry-cell`);
+    if(cell) {
+      cell.classList.add("visited");
+      if(index===0)cell.classList.add("active");
+    }
+  });
+
+  sequence.edges.forEach(([a,b])=>{
+    const index=EDGES.findIndex(([x,y])=>
+      (x===a&&y===b)||(x===b&&y===a)
+    );
+    const edge=view.edges.querySelector(`[data-edge="${index}"]`);
+    if(edge)edge.classList.add("active");
+  });
+
+  view.sequence.textContent=sequence.order.map(n=>String(n+1).padStart(2,"0")).join(" → ");
+}
+
+export function renderDock(view,sequence) {
+  view.dock.replaceChildren();
+  sequence.order.forEach((node,index)=>{
+    const position=NODE_LAYOUT[node];
+    const x=position.x+(index%3-1)*19;
+    const y=position.y+55+Math.floor(index/3)*15;
+    const rect=svgElement("rect",{
+      x:x-8,y:y-6,width:16,height:12,rx:2,class:"dock-unit"
+    });
+    const text=svgElement("text",{x,y:y+3,class:"dock-label"});
+    text.textContent=String(node+1);
+    view.dock.append(rect,text);
+  });
+}
+
+export function renderDisturbances(view,state) {
+  const open=getOpenDisturbances(state);
+  view.disturbanceCount.textContent=`${open.length} unresolved`;
+  view.disturbanceList.replaceChildren();
+
+  if(!state.disturbances.length) {
+    const empty=document.createElement("p");
+    empty.className="muted-copy";
+    empty.textContent="No records in this session.";
+    view.disturbanceList.append(empty);
   }
 
-  view.disturbanceValue.textContent =
-    `${latest.id} · ${latest.status === "proposed" ? "Proposal pending verification" : "Open / retained"}`;
-  view.disturbanceDetail.textContent =
-    `Origin: ${latest.origin} · magnitude ${latest.magnitude.toFixed(2)} · ${open.length} unresolved record(s). Terminal activation does not clear this record.`;
-  view.verifyBtn.disabled = !pendingVerification;
-}
-
-export function renderResolutionPending(view, record) {
-  view.stageState.textContent = "● Resolution proposed · verification required";
-  view.stageState.style.color = "var(--gold-bright)";
-  view.disturbanceValue.textContent = `${record.id} · Proposal pending`;
-  view.disturbanceDetail.textContent =
-    "The proposal does not establish closure. The originating disturbance and Red Fork pathway remain visible pending the verification simulation.";
-  view.verifyBtn.disabled = false;
-}
-
-export function renderSequenceReadout(view, state) {
-  const open = getOpenDisturbances(state);
-  const status = open.length
-    ? (open.some(record => record.status === "proposed") ? "VERIFICATION PENDING" : "DISTURBANCE RETAINED")
-    : "NO OPEN DISTURBANCE";
-  view.sequenceReadout.textContent =
-    `SEQUENCE ${String(state.sequence).padStart(3, "0")} · OPEN ${String(open.length).padStart(2, "0")} · ${status}`;
-}
-
-export function renderControlDock(view, path, terminal, sequence) {
-  view.dock.replaceChildren();
-  path.forEach((cellIndex, order) => {
-    const unit = document.createElement("span");
-    unit.textContent = `${terminal}${String(cellIndex + 1).padStart(2, "0")}`;
-    unit.title = `Sequence ${sequence} · Nexus cell ${cellIndex + 1} · order ${order + 1}`;
-    unit.style.setProperty("--dock-order", String(order));
-    view.dock.append(unit);
+  state.disturbances.forEach(record=>{
+    const item=document.createElement("div");
+    item.className="record";
+    const title=document.createElement("strong");
+    title.textContent=`${record.status} · ${record.reference}`;
+    const detail=document.createElement("div");
+    detail.textContent=`Source: ${record.source} · Magnitude: ${record.magnitudeStatus}`;
+    const time=document.createElement("small");
+    time.textContent=record.timestamp;
+    item.append(title,detail,time);
+    view.disturbanceList.append(item);
   });
-  view.dock.dataset.sequence = String(sequence);
-  view.dock.setAttribute("aria-label", `Reconstituted control dock for ${terminal}, sequence ${sequence}, ${path.length} Nexus units`);
+
+  view.cells.querySelectorAll("[data-cell]").forEach(group=>{
+    const node=Number(group.dataset.cell);
+    const affected=state.disturbances.some(record=>
+      record.status!=="RESOLVED" && record.affectedNodes.includes(node)
+    );
+    group.querySelector("polygon").classList.toggle("disturbed",affected);
+  });
 }
+
+export function renderEvents(view,state) {
+  view.eventList.replaceChildren();
+  state.events.slice(0,40).forEach(event=>{
+    const item=document.createElement("div");
+    item.className="event";
+    const title=document.createElement("strong");
+    title.textContent=event.eventType;
+    const detail=document.createElement("div");
+    detail.textContent=JSON.stringify(event.details);
+    const time=document.createElement("small");
+    time.textContent=`${event.timestamp} · ${event.eventId}`;
+    item.append(title,detail,time);
+    view.eventList.append(item);
+  });
+  view.eventCount.textContent=state.events.length;
+}
+
+export function renderOversight(view,state) {
+  view.phase.textContent=state.phase;
+  view.lifecycle.textContent=state.lifecycle;
+  view.evaluation.textContent=state.eligible?"CONDITIONS SATISFIED":"NOT QUALIFIED";
+  view.propagation.textContent=state.eligible?"ELIGIBLE":"BLOCKED";
+  view.provenance.textContent=state.reconstruction?.stateId || state.stateId;
+  view.sequence.textContent=state.sequence?.order?.join(" → ") || "No sequence";
+  view.eligibilityMessage.className=state.eligible
+    ?"notice success":"notice warning";
+  view.eligibilityMessage.textContent=state.eligible
+    ?"All four dimensions pass with evidence references. This is a prototype evaluation input, not independent authentication."
+    :"Propagation is blocked until all four dimensions PASS and include evidence references.";
+  renderDisturbances(view,state);
+  renderEvents(view,state);
+}
+
+export function renderRipple(view) {
+  const circle=svgElement("circle",{
+    cx:400,cy:250,r:85,class:"nexus-ripple animate"
+  });
+  view.ripples.append(circle);
+  circle.addEventListener("animationend",()=>circle.remove(),{once:true});
+                             }
+      
