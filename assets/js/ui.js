@@ -1,12 +1,12 @@
 import { determinantDefinitions } from "./determinants.js";
+import { getOpenDisturbances } from "./state.js";
 
 export function createCRIOView() {
-  const nodes = [...document.querySelectorAll(".node")];
-  const cells = [...document.querySelectorAll(".honey")];
   return {
-    nodes,
-    cells,
+    nodes: [...document.querySelectorAll(".node")],
+    cells: [...document.querySelectorAll(".honey")],
     fork: document.getElementById("redFork"),
+    dock: document.getElementById("controlDock"),
     stageState: document.getElementById("stageState"),
     sequenceReadout: document.getElementById("sequenceReadout"),
     selectedName: document.getElementById("selectedName"),
@@ -14,7 +14,8 @@ export function createCRIOView() {
     connectivityValue: document.getElementById("connectivityValue"),
     connectivityBar: document.getElementById("connectivityBar"),
     disturbanceValue: document.getElementById("disturbanceValue"),
-    disturbanceDetail: document.getElementById("disturbanceDetail")
+    disturbanceDetail: document.getElementById("disturbanceDetail"),
+    verifyBtn: document.getElementById("verifyBtn")
   };
 }
 
@@ -24,39 +25,72 @@ export function renderSelectedTerminal(view, letter) {
   view.selectedDetail.textContent = definition.detail;
 }
 
-export function renderQualified(view) {
-  view.stageState.textContent = "● Qualified correspondence";
-  view.stageState.style.color = "var(--green)";
-  view.connectivityValue.textContent = "Verified · 5/5";
-  view.connectivityBar.style.width = "100%";
-  view.disturbanceValue.textContent = "None recorded";
-  view.disturbanceDetail.textContent = "No simulated discrepancy is active.";
+export function renderQualified(view, state) {
+  const open = getOpenDisturbances(state);
+  view.stageState.textContent = open.length
+    ? "● Qualification · discrepancy retained"
+    : "● Qualified correspondence";
+  view.stageState.style.color = open.length ? "var(--red-bright)" : "var(--green)";
+  view.connectivityValue.textContent = open.length ? "Review required · simulated" : "Qualified · preview";
+  view.connectivityBar.style.width = open.length ? "60%" : "100%";
+  renderDisturbance(view, state);
 }
 
 export function renderDisturbance(view, state) {
-  view.stageState.textContent = "● Disturbance retained";
-  view.stageState.style.color = "var(--red-bright)";
-  view.connectivityValue.textContent = "Partial · 3/5";
-  view.connectivityBar.style.width = "60%";
-  view.disturbanceValue.textContent = "D-001 · Attributed";
+  const open = getOpenDisturbances(state);
+  const latest = open[open.length - 1];
+
+  if (!latest) {
+    view.disturbanceValue.textContent = "No open records";
+    view.disturbanceDetail.textContent = state.disturbances.length
+      ? `${state.disturbances.length} record(s) closed after simulated verification.`
+      : "No simulated discrepancy is active.";
+    view.verifyBtn.disabled = true;
+    return;
+  }
+
+  view.disturbanceValue.textContent =
+    `${latest.id} · ${latest.status === "proposed" ? "Proposal pending verification" : "Open / retained"}`;
   view.disturbanceDetail.textContent =
-    `Origin: ${state.selected} · simulated discrepancy magnitude ${state.magnitude.toFixed(2)} · affected Nexus relationships retained for review.`;
+    `Origin: ${latest.origin} · magnitude ${latest.magnitude.toFixed(2)} · ${open.length} unresolved record(s). Terminal activation does not clear this record.`;
+  view.verifyBtn.disabled = latest.status !== "proposed";
 }
 
-export function renderResolutionPending(view) {
-  view.stageState.textContent = "● Requalification pending";
+export function renderResolutionPending(view, record) {
+  view.stageState.textContent = "● Resolution proposed · verification required";
   view.stageState.style.color = "var(--gold-bright)";
-  view.connectivityValue.textContent = "Pending · 3/5";
+  view.connectivityValue.textContent = "Unverified · simulated";
   view.connectivityBar.style.width = "60%";
-  view.disturbanceValue.textContent = "D-001 · Requalification pending";
+  view.disturbanceValue.textContent = `${record.id} · Proposal pending`;
   view.disturbanceDetail.textContent =
-    "A resolution proposal is recorded. The originating disturbance and Red Fork pathway remain visible until an independent verification step confirms closure.";
+    "The proposal does not establish closure. The originating disturbance and Red Fork pathway remain visible pending an independent verification simulation.";
+  view.verifyBtn.disabled = false;
 }
 
 export function renderSequenceReadout(view, state) {
-  const status = state.disturbed
-    ? (state.resolutionProposed ? "REQUALIFICATION PENDING" : "DISCREPANCY RETAINED")
-    : "CONNECTIVITY VERIFIED";
+  const open = getOpenDisturbances(state);
+  const status = open.length
+    ? (open.some(record => record.status === "proposed") ? "VERIFICATION PENDING" : "DISCREPANCY RETAINED")
+    : "NO OPEN DISCREPANCY";
+
   view.sequenceReadout.textContent =
-    `SEQUENCE ${String(state.sequence).padStart(3, "0")} · Δ ${state.magnitude.toFixed(2)} · ${status}`;
+    `SEQUENCE ${String(state.sequence).padStart(3, "0")} · OPEN ${String(open.length).padStart(2, "0")} · ${status}`;
+}
+
+export function renderControlDock(view, path, terminal, sequence) {
+  view.dock.replaceChildren();
+
+  path.forEach((cellIndex, order) => {
+    const unit = document.createElement("span");
+    unit.textContent = `${terminal}${String(cellIndex + 1).padStart(2, "0")}`;
+    unit.title = `Sequence ${sequence} · Nexus cell ${cellIndex + 1} · order ${order + 1}`;
+    unit.style.setProperty("--dock-order", String(order));
+    view.dock.append(unit);
+  });
+
+  view.dock.dataset.sequence = String(sequence);
+  view.dock.setAttribute(
+    "aria-label",
+    `Reconstituted control dock for ${terminal}, sequence ${sequence}, ${path.length} Nexus units`
+  );
 }
