@@ -30,8 +30,16 @@ export function qualifyNextSequence(state) {
   return state;
 }
 
-export function registerDisturbance(state, magnitude = 0.68) {
-  const safeMagnitude = Math.max(0, Math.min(1, Number(magnitude) || 0));
+
+export function registerDisturbance(
+  state,
+  magnitude = 0.68
+) {
+  const safeMagnitude = Math.max(
+    0,
+    Math.min(1, Number(magnitude) || 0)
+  );
+
   const record = {
     id: `D-${String(state.nextDisturbance++).padStart(3, "0")}`,
     origin: state.selected,
@@ -41,9 +49,17 @@ export function registerDisturbance(state, magnitude = 0.68) {
     proposal: null,
     verification: null
   };
+
   state.disturbances.push(record);
-  state.events.push({ type: "disturbance-registered", disturbanceId: record.id, sequence: state.sequence });
+
+  appendEvent(state, "disturbance-registered", {
+    disturbanceId: record.id,
+    origin: record.origin,
+    magnitude: record.magnitude
+  });
+
   return record;
+
 }
 
 export function proposeResolution(state, disturbanceId = getOpenDisturbances(state)[0]?.id) {
