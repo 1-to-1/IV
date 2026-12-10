@@ -1,357 +1,266 @@
 
-/* =========================================================
-   CMG / CRIO DETERMINANT DEFINITIONS
-   Epistemic evaluation and terminal correspondence.
-   ========================================================= */
+/*
+ * CRIO AEIOU Determinant Registry
+ * Specification: v0.4
+ *
+ * 00 = Initialization
+ * 01-09 = Shared determinant factors
+ * A = Atomicity
+ * E = Efficiency
+ * I = Integration
+ * O = Orbital
+ * U = Understanding
+ *
+ * This registry defines classifications and operations.
+ * It does not independently certify evidence or measurements.
+ */
 
-/* TERMINAL ORDER */
+export const CRIO_SCHEMA_VERSION = "0.4";
 
-export const terminalOrder = Object.freeze([
-  "A", "E", "I", "O", "U"
+export const INITIALIZATION_REQUIREMENTS = Object.freeze([
+  "rootIdentifier",
+  "schemaVersion",
+  "invariantRegistry",
+  "metricDefinitions"
 ]);
 
-/* TERMINAL DEFINITIONS */
-
-export const determinantDefinitions = Object.freeze({
-  A: {
-    name: "Atomicity",
-    detail: "Object identity, schema validation, invariant evaluation, and recursive preservation.",
-    domain: "Identity and invariants",
-    sequenceRole: "Establishes identifiable substrate units."
+export const DETERMINANTS = Object.freeze({
+  "01": {
+    name: "Epistemology",
+    domain: "Knowledge classification and articulated qualification"
   },
-  E: {
-    name: "Efficiency",
-    detail: "Measurement execution, operational qualification, temporal continuity, and drift assessment.",
-    domain: "Measurement and temporal behavior",
-    sequenceRole: "Establishes measurable operational behavior."
+  "02": {
+    name: "Management Science",
+    domain: "Management functions and operational organization"
   },
-  I: {
-    name: "Integration",
-    detail: "Semantic fidelity, contextual continuity, referential integrity, and traceability.",
-    domain: "Correspondence and traceability",
-    sequenceRole: "Establishes relationships between substrate components."
+  "03": {
+    name: "Semantic Linguistics",
+    domain: "Interpretive consistency, semiotics, terminological precision"
   },
-  O: {
-    name: "Orbital",
-    detail: "Component position, relational correspondence, interface compatibility, and dependency calibration.",
-    domain: "Spatial and relational structure",
-    sequenceRole: "Establishes geometric and dependency correspondence."
+  "04": {
+    name: "Documentary Information Science",
+    domain: "Provenance, versioning, preservation, retrieval"
   },
-  U: {
-    name: "Understanding",
-    detail: "Unit coverage, discrete differentiation, participation distribution, and epistemic calibration.",
-    domain: "Coverage and epistemic evaluation",
-    sequenceRole: "Establishes evaluation coverage and interpretive support."
+  "05": {
+    name: "Metrology",
+    domain: "Measurement, calibration, accuracy, precision, uncertainty"
+  },
+  "06": {
+    name: "Chronology and Chronometry",
+    domain: "Ordering, temporal measurement, synchronization, intelligibility"
+  },
+  "07": {
+    name: "Functional Independence",
+    domain: "Operational systems engineering and sociolinguistic determination"
+  },
+  "08": {
+    name: "Relational Systems Science",
+    domain: "Mathematics, interdependency, hierarchy, structural delta"
+  },
+  "09": {
+    name: "Continuity and Equilibrium",
+    domain: "Consistency, alphanumeric momentum, amplitude, epistemic calibration"
   }
 });
 
-/* INDEPENDENT EVALUATION DIMENSIONS */
+export const AEIOU = Object.freeze({
+  A: {
+    name: "Atomicity",
+    operations: [
+      "Object identification; parent references; recursive depth",
+      "Schema validation; parent-child relationships; hierarchy-cycle detection",
+      "Invariant identification and preservation evaluation",
+      "Measurement methods; observed values; uncertainty; evidence",
+      "Recursive descent through subordinate objects",
+      "Parent-child comparison; structural and semantic drift",
+      "Coverage; homogeneity; invariant preservation; recursive drift",
+      "Validation records; unresolved discrepancies; final validation status",
+      "Original and transformed representations; validation history; retrieval references"
+    ]
+  },
 
-export const dimensionDefinitions = Object.freeze({
-  continuity: "Connection integrity, sequence continuity, and preservation of required relationships.",
-  temporal: "Temporal ordering, interval validity, timestamp provenance, and chronology.",
-  structural: "Geometric containment, graph topology, component correspondence, and structural constraints.",
-  epistemic: "Evidence identity, provenance, source traceability, and support for evaluation."
+  E: {
+    name: "Efficiency",
+    operations: [
+      "Epistemic qualification of knowledge units",
+      "Management of documentary and organizational functions",
+      "Terminological invariance",
+      "Documentary provenance and information-science controls",
+      "Metrological measurement and calibration",
+      "Chronometric continuity",
+      "Recursive systems engineering and functional independence",
+      "Hierarchical dependency preservation",
+      "Aggregate homogeneity and drift assessment"
+    ]
+  },
+
+  I: {
+    name: "Integration",
+    operations: [
+      "Volumetric semantic fidelity and pragmatic validity",
+      "Terminological precision",
+      "Contextual pragmatics and continuity",
+      "Syntactic correspondence",
+      "Referential integrity and orbital reference semantics",
+      "Interpretive hermeneutic consistency",
+      "Representational information-science fidelity",
+      "Inferential validity and determinant alphanumeric logic",
+      "Documentary traceability of interpretation"
+    ]
+  },
+
+  O: {
+    name: "Orbital",
+    operations: [
+      "Component identity and reference position",
+      "Compatible relational correspondence",
+      "Interface compatibility and exchange requirements",
+      "Semantic interoperability",
+      "Documentary coupling and provenance relationships",
+      "Temporal synchronization",
+      "Intercomponent dependency calibration",
+      "Epistemic qualification of exchanged knowledge",
+      "System-wide coupling equilibrium"
+    ]
+  },
+
+  U: {
+    name: "Understanding",
+    operations: [
+      "Identifiable-unit coverage and atomic identification",
+      "Constituent identification and subunit resolution",
+      "Discrete differentiation and unit colorization",
+      "State-change measurement; delta magnitude; invariant preservation; recursive consistency",
+      "Participation relative to volumetric capacity; participation-density calibration",
+      "Distributional diversity and participation entropy",
+      "Relational connectivity number and relationship structure",
+      "Modular independence and independently operable functions",
+      "Measurement conformity; equilibrium payload; epistemic calibration; articulated arrangement accuracy"
+    ]
+  }
 });
 
-/* STATUS ENUMERATIONS */
+export const CRIO_QUALIFICATION_DIMENSIONS = Object.freeze([
+  "continuity",
+  "temporal",
+  "structural",
+  "epistemic"
+]);
 
-export const evaluationStatuses = Object.freeze([
+export const EVALUATION_STATES = Object.freeze([
   "PASS",
   "FAIL",
   "INDETERMINATE",
   "NOT_EVALUATED"
 ]);
 
-export const terminalStatuses = Object.freeze([
-  "IDENTIFIED",
-  "CALIBRATED",
-  "PROPAGATING",
-  "SEQUENCE_COMPLETED",
-  "EVALUATED",
-  "PROPAGATION_ELIGIBLE",
-  "RECONSTITUTED",
-  "FAILED"
-]);
-
-/* LIFECYCLE DEFINITIONS */
-
-export const lifecycleDefinitions = Object.freeze({
-  IDENTIFIED: {
-    label: "Identified",
-    description: "A substrate or terminal has been identified and assigned an inspectable identity.",
-    next: ["CALIBRATED", "FAILED"]
-  },
-  CALIBRATED: {
-    label: "Calibrated",
-    description: "Required geometry and topology checks have been performed.",
-    next: ["PROPAGATING", "FAILED"]
-  },
-  PROPAGATING: {
-    label: "Propagating",
-    description: "A deterministic terminal sequence is traversing its permitted substrate nodes.",
-    next: ["SEQUENCE_COMPLETED", "FAILED"]
-  },
-  SEQUENCE_COMPLETED: {
-    label: "Sequence completed",
-    description: "Traversal has completed. Completion does not establish qualification.",
-    next: ["EVALUATED", "FAILED"]
-  },
-  EVALUATED: {
-    label: "Evaluated",
-    description: "Independent evaluation dimensions have been assessed against recorded evidence.",
-    next: ["PROPAGATION_ELIGIBLE", "FAILED"]
-  },
-  PROPAGATION_ELIGIBLE: {
-    label: "Propagation eligible",
-    description: "All mandatory evaluation dimensions have passed with evidence references.",
-    next: ["RECONSTITUTED", "FAILED"]
-  },
-  RECONSTITUTED: {
-    label: "Reconstituted",
-    description: "A new state has been created while preserving its historical parent relationship.",
-    next: []
-  },
-  FAILED: {
-    label: "Failed",
-    description: "A transition or validation requirement failed. The failure remains inspectable.",
-    next: ["IDENTIFIED"]
-  }
+export const DETERMINANT_QUALIFICATION_MAP = Object.freeze({
+  continuity: ["01", "04", "06", "09"],
+  temporal: ["05", "06", "08", "09"],
+  structural: ["02", "07", "08"],
+  epistemic: ["01", "03", "04", "05", "09"]
 });
 
-/* EVALUATION REQUIREMENTS */
+/*
+ * Initialization 00
+ *
+ * A root identifier must be supplied by the caller.
+ * No identifier is silently invented.
+ */
+export function initializeCRIO({
+  rootIdentifier,
+  schemaVersion = CRIO_SCHEMA_VERSION,
+  invariantRegistry,
+  metricDefinitions
+}) {
+  const missing = [];
 
-export const evaluationRequirements = Object.freeze({
-  requiredDimensions: [
-    "continuity",
-    "temporal",
-    "structural",
-    "epistemic"
-  ],
-  qualifyingStatus: "PASS",
-  requireEvidenceReference: true,
-  allowEmptyEvidenceReference: false,
-  allowVisualQualification: false,
-  requireGeometryHistory: true,
-  preserveFailedEvaluations: true
-});
+  if (!rootIdentifier) missing.push("rootIdentifier");
+  if (!schemaVersion) missing.push("schemaVersion");
+  if (!invariantRegistry) missing.push("invariantRegistry");
+  if (!metricDefinitions) missing.push("metricDefinitions");
 
-/* DISTURBANCE DEFINITIONS */
-
-export const disturbanceStatuses = Object.freeze([
-  "OPEN",
-  "UNDER_REVIEW",
-  "RESOLVED",
-  "UNRESOLVED",
-  "REJECTED"
-]);
-
-export const magnitudeStatuses = Object.freeze([
-  "MEASURED",
-  "UNMEASURED",
-  "ESTIMATED",
-  "INDETERMINATE"
-]);
-
-export const attributionStatuses = Object.freeze([
-  "ASSIGNED",
-  "UNASSIGNED",
-  "DISPUTED",
-  "INDETERMINATE"
-]);
-
-/* EVIDENCE CLASSIFICATION */
-
-export const epistemicCategories = Object.freeze([
-  "OBSERVATION",
-  "MEASUREMENT",
-  "EVIDENCE",
-  "EVALUATION",
-  "HYPOTHESIS",
-  "CONCLUSION"
-]);
-
-export const epistemicDefinitions = Object.freeze({
-  OBSERVATION: "A recorded occurrence or condition without an automatic claim of verification.",
-  MEASUREMENT: "A quantified result associated with a method, unit, and measurement context.",
-  EVIDENCE: "A traceable source or record submitted in support of an evaluation.",
-  EVALUATION: "An assessment of evidence against an explicitly defined criterion.",
-  HYPOTHESIS: "A proposed explanation that remains subject to testing.",
-  CONCLUSION: "A finding supported by the documented evaluation process."
-});
-
-/* TERMINAL LOOKUP */
-
-export function getTerminalDefinition(letter) {
-  if (!terminalOrder.includes(letter)) {
-    throw new Error(`Unknown terminal: ${letter}.`);
+  if (missing.length) {
+    throw new Error(
+      `CRIO initialization incomplete: ${missing.join(", ")}`
+    );
   }
 
-  return determinantDefinitions[letter];
+  return Object.freeze({
+    initialization: "00",
+    rootIdentifier,
+    schemaVersion,
+    invariantRegistry,
+    metricDefinitions,
+    determinantRegistry: DETERMINANTS,
+    subsystemRegistry: AEIOU,
+    qualificationDimensions: CRIO_QUALIFICATION_DIMENSIONS,
+    initializedAt: new Date().toISOString()
+  });
 }
 
-/* DIMENSION LOOKUP */
+/*
+ * Retrieve a subsystem operation by its AEIOU letter
+ * and determinant position (01-09).
+ */
+export function getSubsystemOperation(letter, factor) {
+  const subsystem = AEIOU[letter];
 
-export function getDimensionDefinition(dimension) {
-  if (!Object.prototype.hasOwnProperty.call(dimensionDefinitions, dimension)) {
-    throw new Error(`Unknown evaluation dimension: ${dimension}.`);
+  if (!subsystem) {
+    throw new Error(`Unknown AEIOU subsystem: ${letter}`);
   }
 
-  return dimensionDefinitions[dimension];
+  const index = Number(factor) - 1;
+
+  if (!Number.isInteger(index) || index < 0 || index > 8) {
+    throw new Error(`Invalid determinant factor: ${factor}`);
+  }
+
+  return {
+    subsystem: letter,
+    subsystemName: subsystem.name,
+    determinant: String(factor).padStart(2, "0"),
+    determinantName: DETERMINANTS[
+      String(factor).padStart(2, "0")
+    ].name,
+    operation: subsystem.operations[index]
+  };
 }
 
-/* STATUS VALIDATION */
-
-export function isValidEvaluationStatus(status) {
-  return evaluationStatuses.includes(status);
-}
-
-export function isValidDisturbanceStatus(status) {
-  return disturbanceStatuses.includes(status);
-}
-
-export function isValidMagnitudeStatus(status) {
-  return magnitudeStatuses.includes(status);
-}
-
-export function isValidAttributionStatus(status) {
-  return attributionStatuses.includes(status);
-}
-
-export function isValidEpistemicCategory(category) {
-  return epistemicCategories.includes(category);
-}
-
-/* CANONICAL EVIDENCE REFERENCE VALIDATION */
-
-export function isValidEvidenceReference(evidenceReference) {
-  return (
-    typeof evidenceReference === "string" &&
-    evidenceReference.trim().length > 0
-  );
-}
-
-/* EVALUATION VALIDATION */
-
-export function validateEvaluation(evaluation) {
+/*
+ * Validate registry completeness.
+ * This checks structural completeness only.
+ * It does not evaluate operational performance.
+ */
+export function validateCRIORegistry() {
   const errors = [];
-  const dimensions = evaluationRequirements.requiredDimensions;
 
-  if (
-    !evaluation ||
-    typeof evaluation !== "object" ||
-    Array.isArray(evaluation)
-  ) {
-    return {
-      valid: false,
-      eligible: false,
-      errors: ["Evaluation object is missing or invalid."]
-    };
+  for (const [factor, definition] of Object.entries(DETERMINANTS)) {
+    if (!definition.name || !definition.domain) {
+      errors.push(`Determinant ${factor} is incomplete.`);
+    }
   }
 
-  for (const dimension of dimensions) {
-    const result = evaluation[dimension];
-
-    if (!result || typeof result !== "object") {
-      errors.push(`Missing evaluation dimension: ${dimension}.`);
-      continue;
-    }
-
-    if (!isValidEvaluationStatus(result.status)) {
-      errors.push(`Invalid status for ${dimension}.`);
-      continue;
-    }
-
-    if (
-      result.status === evaluationRequirements.qualifyingStatus &&
-      !isValidEvidenceReference(result.evidenceReference)
-    ) {
+  for (const [letter, subsystem] of Object.entries(AEIOU)) {
+    if (subsystem.operations.length !== 9) {
       errors.push(
-        `PASS requires an evidence reference for ${dimension}.`
+        `${letter} must contain exactly nine determinant operations.`
       );
     }
   }
 
-  const eligible =
-    errors.length === 0 &&
-    dimensions.every(dimension => {
-      const result = evaluation[dimension];
+  for (const dimension of CRIO_QUALIFICATION_DIMENSIONS) {
+    const factors = DETERMINANT_QUALIFICATION_MAP[dimension];
 
-      return (
-        result.status === evaluationRequirements.qualifyingStatus &&
-        isValidEvidenceReference(result.evidenceReference)
+    if (!factors || factors.length === 0) {
+      errors.push(
+        `Qualification dimension ${dimension} has no determinant mapping.`
       );
-    });
+    }
+  }
 
   return {
     valid: errors.length === 0,
-    eligible,
     errors
-  };
-}
-
-/* TERMINAL MAP VALIDATION */
-
-export function validateTerminalDefinitions() {
-  const errors = [];
-
-  for (const letter of terminalOrder) {
-    const definition = determinantDefinitions[letter];
-
-    if (!definition) {
-      errors.push(`Missing determinant definition: ${letter}.`);
-      continue;
-    }
-
-    if (
-      typeof definition.name !== "string" ||
-      definition.name.trim() === ""
-    ) {
-      errors.push(`Missing terminal name: ${letter}.`);
-    }
-
-    if (
-      typeof definition.detail !== "string" ||
-      definition.detail.trim() === ""
-    ) {
-      errors.push(`Missing terminal detail: ${letter}.`);
-    }
-  }
-
-  return {
-    valid: errors.length === 0,
-    errors,
-    terminalCount: terminalOrder.length
-  };
-}
-
-/* DETERMINANT INTEGRITY SUMMARY */
-
-export function validateDeterminants() {
-  const terminalValidation = validateTerminalDefinitions();
-  const dimensions = Object.keys(dimensionDefinitions);
-
-  const dimensionErrors =
-    dimensions.length !== evaluationRequirements.requiredDimensions.length
-      ? ["Evaluation dimension count does not match requirements."]
-      : [];
-
-  const errors = [
-    ...terminalValidation.errors,
-    ...dimensionErrors
-  ];
-
-  return {
-    valid: errors.length === 0,
-    errors,
-    terminals: terminalOrder.length,
-    dimensions: dimensions.length,
-    statuses: [...evaluationStatuses],
-    requirements: {
-      ...evaluationRequirements,
-      requiredDimensions: [
-        ...evaluationRequirements.requiredDimensions
-      ]
-    }
   };
 }
