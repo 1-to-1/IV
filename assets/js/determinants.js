@@ -4,85 +4,57 @@
    Epistemic evaluation and terminal correspondence.
    ========================================================= */
 
-/* =========================================================
-   TERMINAL ORDER
-   ========================================================= */
+/* TERMINAL ORDER */
 
 export const terminalOrder = Object.freeze([
-  "A",
-  "E",
-  "I",
-  "O",
-  "U"
+  "A", "E", "I", "O", "U"
 ]);
 
-/* =========================================================
-   TERMINAL DEFINITIONS
-   ========================================================= */
+/* TERMINAL DEFINITIONS */
 
 export const determinantDefinitions = Object.freeze({
   A: {
     name: "Atomicity",
-    detail:
-      "Object identity, schema validation, invariant evaluation, and recursive preservation.",
+    detail: "Object identity, schema validation, invariant evaluation, and recursive preservation.",
     domain: "Identity and invariants",
     sequenceRole: "Establishes identifiable substrate units."
   },
-
   E: {
     name: "Efficiency",
-    detail:
-      "Measurement execution, operational qualification, temporal continuity, and drift assessment.",
+    detail: "Measurement execution, operational qualification, temporal continuity, and drift assessment.",
     domain: "Measurement and temporal behavior",
     sequenceRole: "Establishes measurable operational behavior."
   },
-
   I: {
     name: "Integration",
-    detail:
-      "Semantic fidelity, contextual continuity, referential integrity, and traceability.",
+    detail: "Semantic fidelity, contextual continuity, referential integrity, and traceability.",
     domain: "Correspondence and traceability",
     sequenceRole: "Establishes relationships between substrate components."
   },
-
   O: {
     name: "Orbital",
-    detail:
-      "Component position, relational correspondence, interface compatibility, and dependency calibration.",
+    detail: "Component position, relational correspondence, interface compatibility, and dependency calibration.",
     domain: "Spatial and relational structure",
     sequenceRole: "Establishes geometric and dependency correspondence."
   },
-
   U: {
     name: "Understanding",
-    detail:
-      "Unit coverage, discrete differentiation, participation distribution, and epistemic calibration.",
+    detail: "Unit coverage, discrete differentiation, participation distribution, and epistemic calibration.",
     domain: "Coverage and epistemic evaluation",
     sequenceRole: "Establishes evaluation coverage and interpretive support."
   }
 });
 
-/* =========================================================
-   INDEPENDENT EVALUATION DIMENSIONS
-   ========================================================= */
+/* INDEPENDENT EVALUATION DIMENSIONS */
 
 export const dimensionDefinitions = Object.freeze({
-  continuity:
-    "Connection integrity, sequence continuity, and preservation of required relationships.",
-
-  temporal:
-    "Temporal ordering, interval validity, timestamp provenance, and chronology.",
-
-  structural:
-    "Geometric containment, graph topology, component correspondence, and structural constraints.",
-
-  epistemic:
-    "Evidence identity, provenance, source traceability, and support for evaluation."
+  continuity: "Connection integrity, sequence continuity, and preservation of required relationships.",
+  temporal: "Temporal ordering, interval validity, timestamp provenance, and chronology.",
+  structural: "Geometric containment, graph topology, component correspondence, and structural constraints.",
+  epistemic: "Evidence identity, provenance, source traceability, and support for evaluation."
 });
 
-/* =========================================================
-   EVALUATION STATUS ENUMERATION
-   ========================================================= */
+/* STATUS ENUMERATIONS */
 
 export const evaluationStatuses = Object.freeze([
   "PASS",
@@ -102,71 +74,52 @@ export const terminalStatuses = Object.freeze([
   "FAILED"
 ]);
 
-/* =========================================================
-   LIFECYCLE DEFINITIONS
-   ========================================================= */
+/* LIFECYCLE DEFINITIONS */
 
 export const lifecycleDefinitions = Object.freeze({
   IDENTIFIED: {
     label: "Identified",
-    description:
-      "A substrate or terminal has been identified and assigned an inspectable identity.",
+    description: "A substrate or terminal has been identified and assigned an inspectable identity.",
     next: ["CALIBRATED", "FAILED"]
   },
-
   CALIBRATED: {
     label: "Calibrated",
-    description:
-      "Required geometry and topology checks have been performed.",
+    description: "Required geometry and topology checks have been performed.",
     next: ["PROPAGATING", "FAILED"]
   },
-
   PROPAGATING: {
     label: "Propagating",
-    description:
-      "A deterministic terminal sequence is traversing its permitted substrate nodes.",
+    description: "A deterministic terminal sequence is traversing its permitted substrate nodes.",
     next: ["SEQUENCE_COMPLETED", "FAILED"]
   },
-
   SEQUENCE_COMPLETED: {
     label: "Sequence completed",
-    description:
-      "The traversal has completed. Completion does not establish qualification.",
+    description: "Traversal has completed. Completion does not establish qualification.",
     next: ["EVALUATED", "FAILED"]
   },
-
   EVALUATED: {
     label: "Evaluated",
-    description:
-      "Independent evaluation dimensions have been assessed against recorded evidence.",
+    description: "Independent evaluation dimensions have been assessed against recorded evidence.",
     next: ["PROPAGATION_ELIGIBLE", "FAILED"]
   },
-
   PROPAGATION_ELIGIBLE: {
     label: "Propagation eligible",
-    description:
-      "All mandatory evaluation dimensions have passed with evidence references.",
+    description: "All mandatory evaluation dimensions have passed with evidence references.",
     next: ["RECONSTITUTED", "FAILED"]
   },
-
   RECONSTITUTED: {
     label: "Reconstituted",
-    description:
-      "A new state has been created while preserving its historical parent relationship.",
+    description: "A new state has been created while preserving its historical parent relationship.",
     next: []
   },
-
   FAILED: {
     label: "Failed",
-    description:
-      "A transition or validation requirement failed. The failure remains inspectable.",
+    description: "A transition or validation requirement failed. The failure remains inspectable.",
     next: ["IDENTIFIED"]
   }
 });
 
-/* =========================================================
-   EVALUATION REQUIREMENTS
-   ========================================================= */
+/* EVALUATION REQUIREMENTS */
 
 export const evaluationRequirements = Object.freeze({
   requiredDimensions: [
@@ -175,23 +128,15 @@ export const evaluationRequirements = Object.freeze({
     "structural",
     "epistemic"
   ],
-
   qualifyingStatus: "PASS",
-
   requireEvidenceReference: true,
-
   allowEmptyEvidenceReference: false,
-
   allowVisualQualification: false,
-
   requireGeometryHistory: true,
-
   preserveFailedEvaluations: true
 });
 
-/* =========================================================
-   DISTURBANCE DEFINITIONS
-   ========================================================= */
+/* DISTURBANCE DEFINITIONS */
 
 export const disturbanceStatuses = Object.freeze([
   "OPEN",
@@ -215,9 +160,7 @@ export const attributionStatuses = Object.freeze([
   "INDETERMINATE"
 ]);
 
-/* =========================================================
-   EVIDENCE CLASSIFICATION
-   ========================================================= */
+/* EVIDENCE CLASSIFICATION */
 
 export const epistemicCategories = Object.freeze([
   "OBSERVATION",
@@ -229,28 +172,15 @@ export const epistemicCategories = Object.freeze([
 ]);
 
 export const epistemicDefinitions = Object.freeze({
-  OBSERVATION:
-    "A recorded occurrence or condition without an automatic claim of verification.",
-
-  MEASUREMENT:
-    "A quantified result associated with a method, unit, and measurement context.",
-
-  EVIDENCE:
-    "A traceable source or record submitted in support of an evaluation.",
-
-  EVALUATION:
-    "An assessment of evidence against an explicitly defined criterion.",
-
-  HYPOTHESIS:
-    "A proposed explanation that remains subject to testing.",
-
-  CONCLUSION:
-    "A finding supported by the documented evaluation process."
+  OBSERVATION: "A recorded occurrence or condition without an automatic claim of verification.",
+  MEASUREMENT: "A quantified result associated with a method, unit, and measurement context.",
+  EVIDENCE: "A traceable source or record submitted in support of an evaluation.",
+  EVALUATION: "An assessment of evidence against an explicitly defined criterion.",
+  HYPOTHESIS: "A proposed explanation that remains subject to testing.",
+  CONCLUSION: "A finding supported by the documented evaluation process."
 });
 
-/* =========================================================
-   TERMINAL LOOKUP
-   ========================================================= */
+/* TERMINAL LOOKUP */
 
 export function getTerminalDefinition(letter) {
   if (!terminalOrder.includes(letter)) {
@@ -260,24 +190,17 @@ export function getTerminalDefinition(letter) {
   return determinantDefinitions[letter];
 }
 
-/* =========================================================
-   DIMENSION LOOKUP
-   ========================================================= */
+/* DIMENSION LOOKUP */
 
 export function getDimensionDefinition(dimension) {
-  if (!Object.prototype.hasOwnProperty.call(
-    dimensionDefinitions,
-    dimension
-  )) {
+  if (!Object.prototype.hasOwnProperty.call(dimensionDefinitions, dimension)) {
     throw new Error(`Unknown evaluation dimension: ${dimension}.`);
   }
 
   return dimensionDefinitions[dimension];
 }
 
-/* =========================================================
-   STATUS VALIDATION
-   ========================================================= */
+/* STATUS VALIDATION */
 
 export function isValidEvaluationStatus(status) {
   return evaluationStatuses.includes(status);
@@ -299,20 +222,16 @@ export function isValidEpistemicCategory(category) {
   return epistemicCategories.includes(category);
 }
 
-/* =========================================================
-   EVIDENCE REFERENCE VALIDATION
-   ========================================================= */
+/* CANONICAL EVIDENCE REFERENCE VALIDATION */
 
-export function isValidEvidenceReference(reference) {
+export function isValidEvidenceReference(evidenceReference) {
   return (
-    typeof reference === "string" &&
-    reference.trim().length > 0
+    typeof evidenceReference === "string" &&
+    evidenceReference.trim().length > 0
   );
 }
 
-/* =========================================================
-   EVALUATION VALIDATION
-   ========================================================= */
+/* EVALUATION VALIDATION */
 
 export function validateEvaluation(evaluation) {
   const errors = [];
@@ -330,28 +249,28 @@ export function validateEvaluation(evaluation) {
     };
   }
 
-  dimensions.forEach(dimension => {
+  for (const dimension of dimensions) {
     const result = evaluation[dimension];
 
     if (!result || typeof result !== "object") {
       errors.push(`Missing evaluation dimension: ${dimension}.`);
-      return;
+      continue;
     }
 
     if (!isValidEvaluationStatus(result.status)) {
       errors.push(`Invalid status for ${dimension}.`);
-      return;
+      continue;
     }
 
     if (
       result.status === evaluationRequirements.qualifyingStatus &&
-      !isValidEvidenceReference(result.reference)
+      !isValidEvidenceReference(result.evidenceReference)
     ) {
       errors.push(
         `PASS requires an evidence reference for ${dimension}.`
       );
     }
-  });
+  }
 
   const eligible =
     errors.length === 0 &&
@@ -360,7 +279,7 @@ export function validateEvaluation(evaluation) {
 
       return (
         result.status === evaluationRequirements.qualifyingStatus &&
-        isValidEvidenceReference(result.reference)
+        isValidEvidenceReference(result.evidenceReference)
       );
     });
 
@@ -371,20 +290,18 @@ export function validateEvaluation(evaluation) {
   };
 }
 
-/* =========================================================
-   TERMINAL MAP VALIDATION
-   ========================================================= */
+/* TERMINAL MAP VALIDATION */
 
 export function validateTerminalDefinitions() {
   const errors = [];
 
-  terminalOrder.forEach(letter => {
-    if (!determinantDefinitions[letter]) {
-      errors.push(`Missing determinant definition: ${letter}.`);
-      return;
-    }
-
+  for (const letter of terminalOrder) {
     const definition = determinantDefinitions[letter];
+
+    if (!definition) {
+      errors.push(`Missing determinant definition: ${letter}.`);
+      continue;
+    }
 
     if (
       typeof definition.name !== "string" ||
@@ -399,7 +316,7 @@ export function validateTerminalDefinitions() {
     ) {
       errors.push(`Missing terminal detail: ${letter}.`);
     }
-  });
+  }
 
   return {
     valid: errors.length === 0,
@@ -408,18 +325,14 @@ export function validateTerminalDefinitions() {
   };
 }
 
-/* =========================================================
-   DETERMINANT INTEGRITY SUMMARY
-   ========================================================= */
+/* DETERMINANT INTEGRITY SUMMARY */
 
 export function validateDeterminants() {
   const terminalValidation = validateTerminalDefinitions();
-
   const dimensions = Object.keys(dimensionDefinitions);
 
   const dimensionErrors =
-    dimensions.length !==
-    evaluationRequirements.requiredDimensions.length
+    dimensions.length !== evaluationRequirements.requiredDimensions.length
       ? ["Evaluation dimension count does not match requirements."]
       : [];
 
@@ -431,12 +344,9 @@ export function validateDeterminants() {
   return {
     valid: errors.length === 0,
     errors,
-
     terminals: terminalOrder.length,
     dimensions: dimensions.length,
-
     statuses: [...evaluationStatuses],
-
     requirements: {
       ...evaluationRequirements,
       requiredDimensions: [
