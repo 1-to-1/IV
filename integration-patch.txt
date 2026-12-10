@@ -1,0 +1,29 @@
+HTML integration (index.html)
+============================
+
+1. Replace the existing fixed dock:
+
+<div class="dock" aria-label="Emergent control dock"><span>A</span><span>E</span><span>I</span><span>O</span><span>U</span></div>
+
+with:
+
+<div class="dock" id="controlDock" aria-label="Reconstituted control dock" aria-live="polite"></div>
+
+2. Immediately after the existing Propose resolution button, add:
+
+<button class="control-btn quiet" id="verifyBtn" disabled>Verify proposal</button>
+
+3. Change the visible version text from PREVIEW / 0.1.0 to PREVIEW / 0.2.0.
+
+CSS integration (append to assets/css/cmg.css)
+==============================================
+
+/* CRIO v0.2 state and emergent-dock refinements */
+.honey { transition: fill .42s, stroke .42s, filter .42s, opacity .42s; }
+.honey.active { opacity: calc(1 - min(var(--echo-order, 0) * .035, .24)); }
+.dock { min-width: 42px; min-height: 41px; justify-content:center; max-width: min(82%, 560px); overflow-x:auto; }
+.dock span { flex: 0 0 27px; animation: dock-arrive .32s both; animation-delay: calc(var(--dock-order, 0) * 35ms); }
+.control-btn:disabled { opacity:.38; cursor:not-allowed; }
+.control-btn:focus-visible,.nav-item:focus-visible { outline:2px solid var(--ivory); outline-offset:3px; }
+@keyframes dock-arrive { from { opacity:0; transform:translateY(5px) scale(.92); } to { opacity:1; transform:translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .dock span { animation:none; } }
