@@ -8,7 +8,7 @@ import { terminalOrder } from "./determinants.js";
 
 export const NODE_COUNT = 8;
 
-export const NODE_LAYOUT = [
+export const NODE_LAYOUT = Object.freeze([
   { id: 0, x: 400, y: 125 },
   { id: 1, x: 510, y: 190 },
   { id: 2, x: 510, y: 310 },
@@ -17,13 +17,11 @@ export const NODE_LAYOUT = [
   { id: 5, x: 290, y: 190 },
   { id: 6, x: 400, y: 250 },
   { id: 7, x: 620, y: 250 }
-];
+]);
 
-/*
- * Explicit undirected topology.
- * An edge exists only when declared here.
- */
-export const EDGES = [
+/* Explicit undirected substrate topology. */
+
+export const EDGES = Object.freeze([
   [0, 1],
   [1, 2],
   [2, 3],
@@ -40,19 +38,17 @@ export const EDGES = [
 
   [1, 7],
   [2, 7]
-];
+].map(edge => Object.freeze(edge)));
 
-/*
- * Terminal-to-substrate correspondence.
- * Node indices reference NODE_LAYOUT.
- */
-export const TERMINAL_MAP = {
-  A: [0, 1, 6],
-  E: [1, 2, 7],
-  I: [2, 3, 6],
-  O: [3, 4, 5],
-  U: [5, 0, 6]
-};
+/* Terminal-to-substrate correspondence. */
+
+export const TERMINAL_MAP = Object.freeze({
+  A: Object.freeze([0, 1, 6]),
+  E: Object.freeze([1, 2, 7]),
+  I: Object.freeze([2, 3, 6]),
+  O: Object.freeze([3, 4, 5]),
+  U: Object.freeze([5, 0, 6])
+});
 
 /* =========================================================
    GEOMETRY CONSTANTS
@@ -90,6 +86,30 @@ function hasFiniteCoordinates(node) {
     Number.isFinite(node?.x) &&
     Number.isFinite(node?.y)
   );
+}
+
+function pointOnSegment(point, a, b, tolerance) {
+  const cross =
+    (point.y - a.y) * (b.x - a.x) -
+    (point.x - a.x) * (b.y - a.y);
+
+  if (Math.abs(cross) > tolerance) {
+    return false;
+  }
+
+  const dot =
+    (point.x - a.x) * (b.x - a.x) +
+    (point.y - a.y) * (b.y - a.y);
+
+  if (dot < -tolerance) {
+    return false;
+  }
+
+  const lengthSquared =
+    (b.x - a.x) ** 2 +
+    (b.y - a.y) ** 2;
+
+  return dot <= lengthSquared + tolerance;
 }
 
 /* =========================================================
@@ -197,14 +217,18 @@ export function validateTopology() {
     const mapping = TERMINAL_MAP[letter];
 
     if (!Array.isArray(mapping) || mapping.length === 0) {
-      errors.push(`Missing or empty terminal mapping: ${letter}.`);
+      errors.push(
+        `Missing or empty terminal mapping: ${letter}.`
+      );
       return;
     }
 
     const uniqueNodes = new Set(mapping);
 
     if (uniqueNodes.size !== mapping.length) {
-      errors.push(`Duplicate node in terminal mapping: ${letter}.`);
+      errors.push(
+        `Duplicate node in terminal mapping: ${letter}.`
+      );
     }
 
     mapping.forEach(node => {
@@ -218,7 +242,9 @@ export function validateTopology() {
 
   Object.keys(TERMINAL_MAP).forEach(letter => {
     if (!terminalOrder.includes(letter)) {
-      errors.push(`Unregistered terminal mapping: ${letter}.`);
+      errors.push(
+        `Unregistered terminal mapping: ${letter}.`
+      );
     }
   });
 
@@ -274,16 +300,23 @@ export function hexagonPoints(
     !Number.isFinite(x) ||
     !Number.isFinite(y) ||
     !Number.isFinite(radius) ||
-    radius <= 0
+    radius <= 0 ||
+    !Number.isFinite(rotation)
   ) {
-    throw new Error("Invalid hexagon geometry parameters.");
+    throw new Error(
+      "Invalid hexagon geometry parameters."
+    );
   }
 
   return Array.from({ length: 6 }, (_, index) => {
-    const angle = (Math.PI / 3 * index) + rotation;
+    const angle =
+      (Math.PI / 3 * index) + rotation;
 
-    const pointX = x + radius * Math.cos(angle);
-    const pointY = y + radius * Math.sin(angle);
+    const pointX =
+      x + radius * Math.cos(angle);
+
+    const pointY =
+      y + radius * Math.sin(angle);
 
     return `${pointX},${pointY}`;
   }).join(" ");
@@ -299,13 +332,17 @@ export function getHexagonVertices(
     !Number.isFinite(x) ||
     !Number.isFinite(y) ||
     !Number.isFinite(radius) ||
-    radius <= 0
+    radius <= 0 ||
+    !Number.isFinite(rotation)
   ) {
-    throw new Error("Invalid hexagon geometry parameters.");
+    throw new Error(
+      "Invalid hexagon geometry parameters."
+    );
   }
 
   return Array.from({ length: 6 }, (_, index) => {
-    const angle = (Math.PI / 3 * index) + rotation;
+    const angle =
+      (Math.PI / 3 * index) + rotation;
 
     return {
       x: x + radius * Math.cos(angle),
@@ -316,9 +353,14 @@ export function getHexagonVertices(
 
 /* =========================================================
    POINT-IN-POLYGON TEST
+   Boundary points are considered contained.
    ========================================================= */
 
-export function pointInPolygon(point, polygon) {
+export function pointInPolygon(
+  point,
+  polygon,
+  tolerance = GEOMETRY_CONFIG.coordinateTolerance
+) {
   if (
     !point ||
     !Number.isFinite(point.x) ||
@@ -326,6 +368,10 @@ export function pointInPolygon(point, polygon) {
     !Array.isArray(polygon) ||
     polygon.length < 3
   ) {
+    return false;
+  }
+
+  if (!Number.isFinite(tolerance) || tolerance < 0) {
     return false;
   }
 
@@ -338,6 +384,15 @@ export function pointInPolygon(point, polygon) {
   ) {
     const a = polygon[i];
     const b = polygon[j];
+
+    if (!hasFiniteCoordinates(a) ||
+        !hasFiniteCoordinates(b)) {
+      return false;
+    }
+
+    if (pointOnSegment(point, a, b, tolerance)) {
+      return true;
+    }
 
     const intersects =
       (a.y > point.y) !== (b.y > point.y) &&
@@ -355,7 +410,7 @@ export function pointInPolygon(point, polygon) {
 
 /* =========================================================
    CELL CONTAINMENT VALIDATION
-   Validates cell centers and all six cell vertices.
+   Validates centers and all six vertices.
    ========================================================= */
 
 export function validateCellContainment() {
@@ -369,7 +424,8 @@ export function validateCellContainment() {
       node.y
     );
 
-    const centerInside = pointInPolygon(node, polygon);
+    const centerInside =
+      pointInPolygon(node, polygon);
 
     const invalidVertices = vertices
       .map((point, index) => ({
@@ -413,7 +469,8 @@ export function validateConnectivity() {
       valid: false,
       connected: false,
       errors: topology.errors,
-      components: []
+      components: [],
+      componentCount: null
     };
   }
 
@@ -455,7 +512,9 @@ export function validateConnectivity() {
     components,
     errors: components.length === 1
       ? []
-      : ["The substrate graph contains disconnected components."]
+      : [
+          "The substrate graph contains disconnected components."
+        ]
   };
 }
 
@@ -481,23 +540,31 @@ export function traverse(start, permittedNodes) {
     !Array.isArray(permittedNodes) ||
     permittedNodes.length === 0
   ) {
-    throw new Error("Traversal requires permitted nodes.");
+    throw new Error(
+      "Traversal requires permitted nodes."
+    );
   }
 
   const permitted = new Set(permittedNodes);
 
   if (permitted.size !== permittedNodes.length) {
-    throw new Error("Traversal contains duplicate permitted nodes.");
+    throw new Error(
+      "Traversal contains duplicate permitted nodes."
+    );
   }
 
   for (const node of permitted) {
     if (!isValidNodeIndex(node)) {
-      throw new Error(`Invalid permitted node: ${node}.`);
+      throw new Error(
+        `Invalid permitted node: ${node}.`
+      );
     }
   }
 
   if (!permitted.has(start)) {
-    throw new Error("Start node is not permitted.");
+    throw new Error(
+      "Start node is not permitted."
+    );
   }
 
   const graph = topology.graph;
@@ -528,7 +595,8 @@ export function traverse(start, permittedNodes) {
     }
   }
 
-  const complete = order.length === permitted.size;
+  const complete =
+    order.length === permitted.size;
 
   return {
     order,
@@ -549,13 +617,25 @@ export function traverse(start, permittedNodes) {
 
 export function createTerminalSequence(letter) {
   if (!terminalOrder.includes(letter)) {
-    throw new Error(`Unknown terminal: ${letter}.`);
+    throw new Error(
+      `Unknown terminal: ${letter}.`
+    );
   }
 
   const permitted = TERMINAL_MAP[letter];
 
   if (!Array.isArray(permitted) || permitted.length === 0) {
-    throw new Error(`Terminal ${letter} has no valid mapping.`);
+    throw new Error(
+      `Terminal ${letter} has no valid mapping.`
+    );
+  }
+
+  const topology = validateTopology();
+
+  if (!topology.valid) {
+    throw new Error(
+      `Terminal topology invalid: ${topology.errors.join("; ")}`
+    );
   }
 
   const result = traverse(
@@ -607,5 +687,4 @@ export function validateGeometry() {
       shieldVertexCount: GEOMETRY_CONFIG.shieldVertices
     }
   };
-    }
-  
+}
