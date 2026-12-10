@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090b0d">
   <meta name="description" content="Community Modernization Grid — Humanitarian Project (+1HP).">
+  <link rel="icon" href="assets/svg/cmg-shield.svg" type="image/svg+xml">
   <title>Community Modernization Grid | +1HP</title>
   <link rel="stylesheet" href="assets/css/cmg.css">
+  <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/substrate.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
   <script src="assets/js/cmg.js" defer></script>
@@ -35,18 +37,44 @@
         <a href="#initiatives"><span>II</span> Initiatives</a>
         <a href="#efforts"><span>III</span> Efforts</a>
         <a href="#operational"><span>IV</span> Operational</a>
+        <a href="#architecture"><span>V</span> Architecture</a>
+        <a href="#integrity"><span>VI</span> Integrity</a>
+        <a href="#documents"><span>VII</span> Documents</a>
+        <a href="#bio"><span>VIII</span> Bio</a>
+        <a href="#communications"><span>IX</span> Communications</a>
       </nav>
       <div class="directory-divider"></div>
-      <button class="profile-toggle" type="button" aria-expanded="false" aria-controls="profile-panel">
+      <button class="profile-toggle" id="directory-profile-toggle" type="button" aria-expanded="false" aria-controls="profile-drawer-panel">
         Jonathan Edward Bower <span aria-hidden="true">⌄</span>
       </button>
-      <div class="profile-panel" id="profile-panel" hidden>
-        <a href="https://github.com/1-to-1/IV" target="_blank" rel="noopener">Documentation ↗</a>
-        <p>Biography and identification materials will appear here only when verified source records are connected.</p>
-      </div>
-      <a class="connect-link" href="#contact">Get Involved <small>Connect with the Project ↗</small></a>
+      <a class="connect-link" href="#communications">Get Involved <small>Connect with the Project ↗</small></a>
       <a class="repo-link" href="https://github.com/1-to-1/IV" target="_blank" rel="noopener">GitHub / IV ↗</a>
       <div class="directory-foot">ARCHITECTURAL SUBSTRATE<br>INFORMATION INTEGRITY<br>CONNECTIONAL SYSTEM</div>
+    </aside>
+
+    <aside class="profile-drawer" id="profile-drawer" aria-label="Retractable project profile">
+      <div class="profile-drawer-panel" id="profile-drawer-panel" aria-hidden="true">
+        <p class="eyebrow">PROJECT PROFILE</p>
+        <button class="profile-person-toggle" id="profile-person-toggle" type="button" aria-expanded="false" aria-controls="profile-person-details">
+          Jonathan Edward Bower <span aria-hidden="true">+</span>
+        </button>
+        <div class="profile-person-details" id="profile-person-details" hidden>
+          <section aria-labelledby="drawer-identification-title">
+            <h2 id="drawer-identification-title">Identification</h2>
+            <p>Profile ID: <strong>Pending registry assignment</strong></p>
+          </section>
+          <section aria-labelledby="drawer-bio-title">
+            <h2 id="drawer-bio-title">Bio</h2>
+            <p>Biography text has not been published in this repository. No personal details are inferred.</p>
+            <a href="#bio">View Bio section ↗</a>
+          </section>
+          <section aria-labelledby="drawer-documents-title">
+            <h2 id="drawer-documents-title">Documentations</h2>
+            <a href="#documents">Browse document index ↗</a>
+          </section>
+        </div>
+      </div>
+      <button class="profile-drawer-toggle" id="profile-drawer-toggle" type="button" aria-expanded="false" aria-controls="profile-drawer-panel" aria-label="Open profile drawer">:D</button>
     </aside>
 
     <main id="main">
@@ -69,6 +97,85 @@
         <div><span>II</span><strong>GOLD SIGHT CIRCUITRY</strong><small>Reference pathways</small></div>
         <div><span>III</span><strong>OBSIDIAN GLASS SHIELD</strong><small>Containment surface</small></div>
         <div><span>IV</span><strong>OVERSIGHT SURFACE</strong><small>Information presentation</small></div>
+      </section>
+
+      <section class="content-section documentation-section" id="documents">
+        <header class="section-heading"><span>+1HP</span><div><p class="eyebrow">REPOSITORY INDEX</p><h2>Documentations</h2></div></header>
+        <div class="documentation-layout">
+          <div class="document-list">
+            <h3>Project documents</h3>
+            <div class="document-row document-row-heading"><span>DOCUMENTATION</span><span>IDENTIFICATION · REPOSITORY PATH</span></div>
+            <div class="document-row">
+              <a href="https://github.com/1-to-1/IV/blob/main/README.md" target="_blank" rel="noopener">Project README <span aria-hidden="true">↗</span></a>
+              <code>README.md</code>
+            </div>
+            <div class="document-row">
+              <a href="https://github.com/1-to-1/IV/blob/main/docs/IMPLEMENTATION-STATUS.md" target="_blank" rel="noopener">Implementation status <span aria-hidden="true">↗</span></a>
+              <code>docs/IMPLEMENTATION-STATUS.md</code>
+            </div>
+          </div>
+          <aside class="identification-column" id="identification">
+            <p class="eyebrow">IDENTIFICATION</p>
+            <h3>Profile record</h3>
+            <p class="profile-id">PENDING REGISTRY ASSIGNMENT</p>
+            <p class="module-note">No profile identifier has been assigned. Document identifiers above are their exact repository-relative paths.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="content-section bio-section" id="bio">
+        <header class="section-heading"><span>BIO</span><div><p class="eyebrow">PROFILE BIOGRAPHY</p><h2>Jonathan Edward Bower</h2></div></header>
+        <div class="bio-placeholder">
+          <p>Biography text has not been published in this repository.</p>
+          <p>Verified biography content can be added when an approved source record is available. No biographical details are inferred here.</p>
+        </div>
+      </section>
+
+      <section class="contact-section" id="communications">
+        <header class="section-heading"><span>+1HP</span><div><p class="eyebrow">CONNECTION TERMINAL</p><h2>Communications</h2><p>Connect with the Project</p></div></header>
+        <div class="correspondence-grid">
+          <article class="contact-module correspondence-compose">
+            <div class="module-heading"><span>01 · CORRESPONDENCE TERMINAL</span><small>COMPOSE / SEND</small></div>
+            <div class="public-address"><span>PUBLIC COMPOSE ADDRESS</span><strong>1hp.xenograph@proton.me</strong></div>
+            <form id="public-compose-form">
+              <label for="public-handle">Temporary hot-seat handle <span id="handle-count">0 / 24</span></label>
+              <input id="public-handle" name="handle" maxlength="24" autocomplete="nickname" placeholder="Choose a temporary handle" required>
+              <label for="public-subject">Subject <span id="subject-count">0 / 80</span></label>
+              <input id="public-subject" name="subject" maxlength="80" autocomplete="off" placeholder="Subject" required>
+              <label for="public-message">Public message <span id="public-count">0 / 555</span></label>
+              <textarea id="public-message" name="message" maxlength="555" aria-describedby="public-service-note" placeholder="Write a public-facing message…" required></textarea>
+              <label class="public-consent"><input id="public-consent" type="checkbox" required> I understand this message will be publicly viewable after successful destination receipt.</label>
+              <button type="submit" id="public-submit">OPEN SECURE EMAIL COMPOSER</button>
+            </form>
+            <p class="module-note" id="public-service-note">This page prepares an email to the public compose address. It does not claim delivery or publish the message until the secure destination feed confirms receipt.</p>
+            <p class="delivery-status" id="public-compose-status" role="status" aria-live="polite">COMPOSER READY · NOT SENT</p>
+          </article>
+          <article class="contact-module correspondence-nexus">
+            <div class="module-heading"><span>02 · CORRESPONDENCE NEXUS</span><small>DESTINATION / INBOX</small></div>
+            <div class="nexus-display">
+              <p class="eyebrow">PUBLIC CORRESPONDENCE DESTINATION</p>
+              <strong>Xenograph.1hp@proton.me</strong>
+              <span class="nexus-indicator" aria-hidden="true"></span>
+            </div>
+            <div class="telegram-status"><span>PUBLIC INBOX FEED</span><strong>BACKEND NOT CONNECTED</strong></div>
+            <p class="module-note">Message bodies are public after successful receipt, displayed with temporary handles and subjects. Email addresses and sensitive personal fields are not intended for public display.</p>
+            <div class="feed-placeholder">LATEST 5 CORRESPONDENCES · NO LIVE FEED</div>
+          </article>
+          <article class="contact-module">
+            <div class="module-heading"><span>VOICE OVERHEAD</span><small class="status-pending">UNCONFIGURED</small></div>
+            <div class="voice-state"><span class="voice-indicator"></span><strong>[Voice_Overhead]</strong></div>
+            <p class="module-note">Administrator-controlled broadcast surface. No active broadcast service is connected.</p>
+          </article>
+          <article class="contact-module private-module">
+            <div class="module-heading"><span>PRIVATE CORRESPONDENCE</span><small>FRONT-END PREVIEW</small></div>
+            <label for="private-message">Private message <span id="private-count">0 / 555</span></label>
+            <textarea id="private-message" maxlength="555" placeholder="Private correspondence…" disabled></textarea>
+            <label for="reply-email">Optional reply email</label>
+            <input id="reply-email" type="email" placeholder="name@example.com" disabled>
+            <button type="button" disabled>PRIVATE CHANNEL NOT CONNECTED</button>
+            <p class="module-note">Email delivery, receiving, dashboard synchronization, retention, and access controls require backend implementation.</p>
+          </article>
+        </div>
       </section>
 
       <section class="content-section" id="mission">
@@ -105,11 +212,52 @@
         <header class="section-heading"><span>IV</span><div><p class="eyebrow">PROGRAM BRANCHES</p><h2>Operational</h2></div></header>
         <p class="section-intro">Four interconnected program branches constitute the principal CMG modernization structure. Expand a branch to inspect its current program description.</p>
         <div class="program-list">
-          <details class="program"><summary><span>01</span><strong>Community Infrastructure</strong><i>+</i></summary><div class="program-detail"><p>Support modernization of communication, resource access, accessibility, and systemic coordination through sustainable infrastructure and articulated development.</p><a href="#contact">Explore incentives ↗</a></div></details>
-          <details class="program"><summary><span>02</span><strong>Humanitarian Response</strong><i>+</i></summary><div class="program-detail"><p>Build scalable frameworks for crisis response, preparedness, mutual assistance, quantitative sourcing, and communicative resilience.</p><a href="#contact">Explore participation ↗</a></div></details>
-          <details class="program"><summary><span>03</span><strong>Technology Integration</strong><i>+</i></summary><div class="program-detail"><p>Leverage digital tools, automation, interoperable systems, and AI-assisted workflows to support humanitarian outcomes and evidence-based technical implementation.</p><a href="#contact">Explore architecture ↗</a></div></details>
-          <details class="program"><summary><span>04</span><strong>Governance & Incentives</strong><i>+</i></summary><div class="program-detail"><p>Develop transparent and adaptable governance structures, modernization-integrity frameworks, and traceable documentation.</p><a href="#contact">Explore integrity ↗</a></div></details>
+          <details class="program"><summary><span>01</span><strong>Community Infrastructure</strong><i>+</i></summary><div class="program-detail"><p>Support modernization of communication, resource access, accessibility, and systemic coordination through sustainable infrastructure and articulated development.</p><a href="#communications">Explore incentives ↗</a></div></details>
+          <details class="program"><summary><span>02</span><strong>Humanitarian Response</strong><i>+</i></summary><div class="program-detail"><p>Build scalable frameworks for crisis response, preparedness, mutual assistance, quantitative sourcing, and communicative resilience.</p><a href="#communications">Explore participation ↗</a></div></details>
+          <details class="program"><summary><span>03</span><strong>Technology Integration</strong><i>+</i></summary><div class="program-detail"><p>Leverage digital tools, automation, interoperable systems, and AI-assisted workflows to support humanitarian outcomes and evidence-based technical implementation.</p><a href="#communications">Explore architecture ↗</a></div></details>
+          <details class="program"><summary><span>04</span><strong>Governance & Incentives</strong><i>+</i></summary><div class="program-detail"><p>Develop transparent and adaptable governance structures, modernization-integrity frameworks, and traceable documentation.</p><a href="#communications">Explore integrity ↗</a></div></details>
         </div>
+      </section>
+
+      <section class="content-section architecture-section" id="architecture">
+        <header class="section-heading"><span>V</span><div><p class="eyebrow">STRUCTURAL FOUNDATION</p><h2>CMG Architecture</h2></div></header>
+        <p class="section-intro">A visual register of the proposed geometric substrate. These diagrams describe a design model; they do not represent live monitoring, verified connectivity, or diagnostic output.</p>
+        <div class="architecture-grid">
+          <article class="architecture-card"><img src="assets/svg/cmg-substrate.svg" alt=""><h3>CMG Substrate</h3><p>Four complementary layers: directional topology, reference pathways, containment, and information presentation.</p></article>
+          <article class="architecture-card"><img src="assets/svg/honeycomb-nexus.svg" alt=""><h3>Honeycomb Nexus</h3><p>Interlocking cells with persistent negative space and a centric I reference.</p></article>
+          <article class="architecture-card"><img src="assets/svg/red-fork-sequence.svg" alt=""><h3>Red Fork Sequence</h3><p>A proposed path for representing and tracing a disturbance; no discrepancy is measured here.</p></article>
+          <article class="architecture-card"><img src="assets/svg/gold-sight-circuitry.svg" alt=""><h3>Golden Sight</h3><p>Reference pathways for expressing qualified geometric correspondence.</p></article>
+          <article class="architecture-card"><img src="assets/svg/oversight-surface.svg" alt=""><h3>Oversight Surface</h3><p>A presentation surface that keeps visual state distinct from evidence and measurement.</p></article>
+          <article class="architecture-card"><img src="assets/svg/cmg-shield.svg" alt=""><h3>Obsidian Glass Shield</h3><p>An enclosing frame for inner structure and its corresponding outer representation.</p></article>
+        </div>
+
+        <article class="axial-panel">
+          <div>
+            <p class="eyebrow">ALPHANUMERIC MASS · AXIAL SKELETON</p>
+            <h3>AEIOU correspondence</h3>
+            <p>A, E, I, O, and U are shown as proposed geometric positions. Centric I is an accumulation reference, not a physical mass measurement. Zero is distinct from missing or uninitialized data.</p>
+          </div>
+          <img src="assets/svg/aeiou-axial-skeleton.svg" alt="Five-node AEIOU diagram with A and U above, E and O below, and I centered">
+        </article>
+
+        <article class="crio-panel">
+          <div class="crio-heading">
+            <div><p class="eyebrow">LOCAL VISUAL DEMONSTRATION</p><h3>CRIO geometric sequence</h3></div>
+            <span class="demo-badge">NO DIAGNOSTIC CLAIM</span>
+          </div>
+          <p class="crio-intro">Run a bounded visual sequence through six illustrative phases. It uses no external data, tests no connectivity, and makes no integrity assessment.</p>
+          <button class="terminal-button" id="terminal-demo" type="button" aria-controls="terminal-stage">RUN TERMINAL SEQUENCE</button>
+          <div class="terminal-stage" id="terminal-stage" data-phase="0">
+            <div class="terminal-shield" aria-hidden="true">
+              <div class="terminal-honeycomb">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <span class="terminal-axis">I</span>
+            </div>
+            <p id="terminal-status" role="status" aria-live="polite">STANDBY · NO SEQUENCE RUN</p>
+          </div>
+          <p class="module-note">Parallax and illumination are visual effects only. A displayed phase is not evidence that a system is aligned, connected, or operating correctly.</p>
+        </article>
       </section>
 
       <section class="content-section notation-section" id="notation">
@@ -127,7 +275,7 @@
       </section>
 
       <section class="content-section integrity-section" id="integrity">
-        <header class="section-heading"><span>V</span><div><p class="eyebrow">EPISTEMIC IMPLEMENTATION</p><h2>Information Integrity</h2></div></header>
+        <header class="section-heading"><span>VI</span><div><p class="eyebrow">EPISTEMIC IMPLEMENTATION</p><h2>Information Integrity</h2></div></header>
         <div class="integrity-list">
           <p><b>Observation</b><span>Directly observable interface state or recorded event.</span></p>
           <p><b>Source record</b><span>Artifact retrieved from an identified repository or authorized source.</span></p>
@@ -136,34 +284,6 @@
           <p><b>Hypothesis</b><span>Provisional proposition requiring further verification.</span></p>
           <p><b>Proposed implementation</b><span>Design or engineering requirement not yet deployed.</span></p>
           <p><b>Operational status</b><span>Capability confirmed to be functioning in the deployed environment.</span></p>
-        </div>
-      </section>
-
-      <section class="contact-section" id="contact">
-        <header class="section-heading"><span>+1HP</span><div><p class="eyebrow">CONNECTION TERMINAL</p><h2>Get Involved</h2><p>Connect with the Project</p></div></header>
-        <div class="contact-grid">
-          <article class="contact-module">
-            <div class="module-heading"><span>PUBLIC CHANNEL</span><small>FRONT-END PREVIEW</small></div>
-            <label for="public-message">Public message <span id="public-count">0 / 124</span></label>
-            <textarea id="public-message" maxlength="124" placeholder="Compose a public message…" disabled></textarea>
-            <button type="button" disabled>SUBMIT · SERVICE NOT CONNECTED</button>
-            <p class="module-note">Five most recent approved responses, pseudonymous indicators, moderation, and authorized relay require a configured server service.</p>
-            <div class="feed-placeholder">PUBLIC FEED · NOT CONFIGURED</div>
-          </article>
-          <article class="contact-module">
-            <div class="module-heading"><span>VOICE OVERHEAD</span><small class="status-pending">UNCONFIGURED</small></div>
-            <div class="voice-state"><span class="voice-indicator"></span><strong>[Voice_Overhead]</strong></div>
-            <p class="module-note">Administrator-controlled broadcast surface. No active broadcast service is connected.</p>
-          </article>
-          <article class="contact-module private-module">
-            <div class="module-heading"><span>PRIVATE CORRESPONDENCE</span><small>FRONT-END PREVIEW</small></div>
-            <label for="private-message">Private message <span id="private-count">0 / 555</span></label>
-            <textarea id="private-message" maxlength="555" placeholder="Private correspondence…" disabled></textarea>
-            <label for="reply-email">Optional reply email</label>
-            <input id="reply-email" type="email" placeholder="name@example.com" disabled>
-            <button type="button" disabled>PRIVATE CHANNEL NOT CONNECTED</button>
-            <p class="module-note">Email delivery, receiving, dashboard synchronization, retention, and access controls require backend implementation.</p>
-          </article>
         </div>
       </section>
 

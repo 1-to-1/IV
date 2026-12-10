@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" role="img" aria-labelledby="title desc">
+  <title id="title">Red Fork Sequence</title>
+  <desc id="desc">A central path branches into two directional paths with open nodes.</desc>
+  <g fill="none" stroke="#b94a43" stroke-width="2">
+    <path d="M180 125V77M180 77 110 35M180 77l70-42"/>
+    <path d="M180 125V104m-70-69h26m114 0h-26"/>
+  </g>
+  <g fill="#090b0d" stroke="#b94a43" stroke-width="2">
+    <circle cx="180" cy="125" r="6"/><circle cx="110" cy="35" r="6"/><circle cx="250" cy="35" r="6"/>
+  </g>
+  <path d="M89 35h-22m204 0h22" stroke="#a88a4c" stroke-opacity=".55" stroke-dasharray="3 5"/>
+</svg>

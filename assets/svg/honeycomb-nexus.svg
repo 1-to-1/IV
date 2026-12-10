@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" role="img" aria-labelledby="title desc">
+  <title id="title">Honeycomb Nexus</title>
+  <desc id="desc">Interlocking outlined hexagonal cells with charcoal interiors and a central I node.</desc>
+  <defs><g id="cell" fill="#101719" stroke="#a88a4c" stroke-width="1.5"><path d="m0-23 20-11 20 11v23L20 11 0 0Z"/></g></defs>
+  <g transform="translate(160 74)">
+    <use href="#cell" x="-40" y="0"/><use href="#cell" x="0" y="0"/><use href="#cell" x="40" y="0"/>
+    <use href="#cell" x="-20" y="-34"/><use href="#cell" x="20" y="-34"/>
+    <use href="#cell" x="-20" y="34"/><use href="#cell" x="20" y="34"/>
+  </g>
+  <circle cx="180" cy="74" r="13" fill="#090b0d" stroke="#68a9a4"/>
+  <text x="180" y="78" fill="#e7e3d8" font-family="Arial,sans-serif" font-size="11" text-anchor="middle">I</text>
+</svg>

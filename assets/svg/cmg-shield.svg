@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220" role="img" aria-labelledby="title desc">
+  <title id="title">Obsidian Glass Shield</title>
+  <desc id="desc">A layered shield enclosing a honeycomb node and branching paths.</desc>
+  <path d="M120 8 220 50l-16 108-84 54-84-54L20 50Z" fill="#101719" stroke="#a88a4c" stroke-width="3"/>
+  <path d="m120 25 82 34-14 88-68 43-68-43-14-88Z" fill="none" stroke="#e7e3d8" stroke-opacity=".35"/>
+  <path d="m120 65 36 21v42l-36 21-36-21V86Z" fill="none" stroke="#68a9a4" stroke-width="2"/>
+  <path d="M120 65V42m36 44 24-14m-24 56 24 14m-60-7v38m-36-45-24 14m24-56L60 72" fill="none" stroke="#a88a4c" stroke-width="2"/>
+  <path d="M120 107V82m0 25-15 15m15-15 15 15" fill="none" stroke="#b94a43" stroke-width="4" stroke-linecap="round"/>
+</svg>

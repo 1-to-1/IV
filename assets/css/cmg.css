@@ -42,7 +42,7 @@ input:focus-visible, textarea:focus-visible {
 .directory-toggle { justify-self: end; color: var(--ivory); border: 1px solid var(--line); background: transparent; padding: 9px 14px; cursor: pointer; letter-spacing: .08em; font-size: .72rem; }
 .directory-toggle:hover { border-color: var(--gold); }
 .page-frame { display: grid; grid-template-columns: 230px minmax(0, 1fr); max-width: 1600px; margin: 0 auto; }
-.directory { align-self: stretch; border-right: 1px solid var(--line); padding: 28px 18px; min-height: calc(100vh - 82px); position: sticky; top: 82px; height: calc(100vh - 82px); display: flex; flex-direction: column; }
+.directory { align-self: stretch; border-right: 1px solid var(--line); padding: 28px 18px; min-height: calc(100vh - 82px); position: sticky; top: 82px; height: calc(100vh - 82px); display: flex; flex-direction: column; overflow-y: auto; }
 .directory-top { padding-bottom: 18px; border-bottom: 1px solid var(--soft-line); }
 .directory-label, .directory-route { display: block; font-size: .65rem; letter-spacing: .18em; }
 .directory-label { color: var(--muted); }

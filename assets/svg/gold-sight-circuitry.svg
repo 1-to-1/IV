@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" role="img" aria-labelledby="title desc">
+  <title id="title">Golden Sight Circuitry</title>
+  <desc id="desc">Symmetric gold reference pathways converge on a central outlined node.</desc>
+  <g fill="none" stroke="#a88a4c" stroke-width="1.5">
+    <path d="M45 75h62l25-25h96l25 25h62M45 75h62l25 25h96l25-25h62"/>
+    <path d="M180 28v22m0 50v22"/>
+  </g>
+  <g fill="#090b0d" stroke="#c0a36a" stroke-width="2">
+    <circle cx="45" cy="75" r="5"/><circle cx="315" cy="75" r="5"/>
+    <circle cx="180" cy="75" r="12"/>
+  </g>
+  <circle cx="180" cy="75" r="3" fill="#c0a36a"/>
+</svg>

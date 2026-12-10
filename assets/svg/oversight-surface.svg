@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" role="img" aria-labelledby="title desc">
+  <title id="title">Oversight Surface</title>
+  <desc id="desc">A layered display frame separates a visible state from its evidence and measurement rows.</desc>
+  <rect x="45" y="22" width="270" height="106" rx="2" fill="#101719" stroke="#a88a4c"/>
+  <rect x="57" y="34" width="246" height="44" fill="#0b0e10" stroke="#68a9a4" stroke-opacity=".55"/>
+  <path d="M72 65 112 52l34 8 42-17 42 13 47-8" fill="none" stroke="#a88a4c" stroke-width="2"/>
+  <path d="M70 94h72m-72 12h114m15-12h70m-70 12h48" stroke="#929b9b" stroke-opacity=".55"/>
+  <circle cx="286" cy="94" r="4" fill="#b94a43"/>
+</svg>

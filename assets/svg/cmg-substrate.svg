@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" role="img" aria-labelledby="title desc">
+  <title id="title">CMG four-layer substrate</title>
+  <desc id="desc">Four outlined layers labeled fork, sight, shield, and surface.</desc>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <path d="M28 34h304v82H28z" fill="#0b0e10" stroke="#a88a4c" stroke-opacity=".45"/>
+    <path d="M46 47h268v64H46z" fill="#111719" stroke="#a88a4c" stroke-opacity=".55"/>
+    <path d="M64 60h232v46H64z" fill="#151d20" stroke="#68a9a4" stroke-opacity=".7"/>
+    <path d="M82 73h196v28H82z" fill="#0b0e10" stroke="#b94a43" stroke-opacity=".8"/>
+    <g fill="#e7e3d8" font-size="9" letter-spacing="1.5">
+      <text x="180" y="92">I · RED FORK</text>
+      <text x="180" y="83">II · GOLD SIGHT</text>
+      <text x="180" y="74">III · OBSIDIAN SHIELD</text>
+      <text x="180" y="65">IV · OVERSIGHT SURFACE</text>
+    </g>
+  </g>
+</svg>
