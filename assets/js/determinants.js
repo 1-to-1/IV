@@ -1,3 +1,6 @@
+
+export const terminalOrder = ["A", "E", "I", "O", "U"];
+
 export const determinantDefinitions = {
   A: {
     name: "Atomicity",
@@ -9,7 +12,7 @@ export const determinantDefinitions = {
   },
   I: {
     name: "Integration",
-    detail: "Semantic fidelity, terminology, contextual continuity, referential integrity, and traceability."
+    detail: "Semantic fidelity, contextual continuity, referential integrity, and traceability."
   },
   O: {
     name: "Orbital",
@@ -21,4 +24,16 @@ export const determinantDefinitions = {
   }
 };
 
-export const terminalOrder = ["A", "E", "I", "O", "U"];
+export const dimensionDefinitions = {
+  continuity: "Connection and sequence continuity",
+  temporal: "Temporal relationships and interval support",
+  structural: "Geometric and topological constraints",
+  epistemic: "Evidence identity and evaluation support"
+};
+
+export const evaluationStatuses = [
+  "PASS",
+  "FAIL",
+  "INDETERMINATE",
+  "NOT_EVALUATED"
+];
