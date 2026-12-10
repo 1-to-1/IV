@@ -1,621 +1,240 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090b0d">
-  <meta
-    name="description"
-    content="Community Modernization Grid — CRIO geometric oversight preview"
-  >
-  <title>CMG · CRIO Geometry Preview</title>
+  <meta name="description" content="Community Modernization Grid — CRIO geometric oversight architecture">
+  <title>CMG · CRIO v0.4</title>
+
   <link rel="stylesheet" href="assets/css/cmg.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/substrate.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+
+  <script type="module" src="assets/js/main.js"></script>
 </head>
-
 <body>
-  <div class="shell">
+<div class="cmg-shell">
 
-    <!-- HEADER -->
-    <header class="topline">
-      <div class="brand">
-        <div class="sigil" aria-hidden="true"></div>
-
-        <div class="brand-copy">
-          <div class="eyebrow">Humanitarian Project · +1HP</div>
-          <h1>Community <span>Modernization</span> Grid</h1>
-        </div>
+  <header class="topline">
+    <div class="brand">
+      <div class="sigil" aria-hidden="true"></div>
+      <div>
+        <div class="eyebrow">Humanitarian Project · +1HP</div>
+        <h1>Community Modernization Grid</h1>
+        <p class="brand-subtitle">Architectural Substrate · Information Integrity · Connectional System</p>
       </div>
+    </div>
+    <div class="top-status">
+      <span class="status-dot"></span>
+      LOCAL PROTOTYPE
+      <span class="version-tag">CRIO v0.4</span>
+    </div>
+  </header>
 
-      <div class="top-status">
-        <span class="pulse" aria-hidden="true"></span>
-        LOCAL PREVIEW · SYSTEM OBSERVABLE
+  <main class="layout">
+
+    <aside class="rail left-rail">
+      <h2 class="rail-title">Directory / CMG</h2>
+      <nav class="nav-list" aria-label="CMG directory">
+        <button class="nav-item active" data-view="Mission">I · Mission</button>
+        <button class="nav-item" data-view="Initiatives">II · Initiatives</button>
+        <button class="nav-item" data-view="Efforts">III · Efforts</button>
+        <button class="nav-item" data-view="Operational">IV · Operational</button>
+        <button class="nav-item" data-view="Index / Codex">Index / Codex</button>
+        <button class="nav-item" data-view="Get Involved">Get Involved</button>
+      </nav>
+
+      <div class="rail-bottom">
+        <span class="eyebrow">Construct</span>
+        <p>Obsidian Glass Shield<br>Golden Sight · Red Fork<br>Honeycomb Nexus</p>
+        <span class="eyebrow">Integrity statement</span>
+        <p>Evidence Builds Trust.<br>Law Is To Be Made Clear.</p>
       </div>
-    </header>
+    </aside>
 
-    <!-- MAIN LAYOUT -->
-    <main class="layout">
+    <section class="main-column">
 
-      <!-- LEFT DIRECTORY -->
-      <aside class="rail left-rail" aria-label="CMG navigation">
-
-        <h2 class="rail-title">Directory / CMG</h2>
-
-        <nav class="nav-list">
-          <button class="nav-item" aria-current="page">
-            <i class="nav-mark"></i> I · Mission
-          </button>
-
-          <button class="nav-item">
-            <i class="nav-mark"></i> II · Initiatives
-          </button>
-
-          <button class="nav-item">
-            <i class="nav-mark"></i> III · Efforts
-          </button>
-
-          <button class="nav-item">
-            <i class="nav-mark"></i> IV · Operational
-          </button>
-
-          <button class="nav-item">
-            <i class="nav-mark"></i> Index / Codex
-          </button>
-
-          <button class="nav-item">
-            <i class="nav-mark"></i> Get Involved
-          </button>
-        </nav>
-
-        <div class="rail-rule"></div>
-
-        <h2 class="rail-title">AEIOU / Axial registry</h2>
-
-        <div class="metric-stack">
-          <div class="metric">
-            <span>A · Atomicity</span><b>01–09</b>
-          </div>
-          <div class="metric">
-            <span>E · Efficiency</span><b>01–09</b>
-          </div>
-          <div class="metric">
-            <span>I · Integration</span><b>01–09</b>
-          </div>
-          <div class="metric">
-            <span>O · Orbital</span><b>01–09</b>
-          </div>
-          <div class="metric">
-            <span>U · Understanding</span><b>01–09</b>
-          </div>
-        </div>
-
-        <div class="rail-rule"></div>
-
-        <p class="micro">
-          Evidence Builds Trust.<br>
-          Law Is To Be Made Clear.
-        </p>
-      </aside>
-
-      <!-- CENTRAL CRIO WORKSPACE -->
-      <section class="center" aria-labelledby="page-title">
-
-        <div class="hero">
+      <section class="panel stage-panel">
+        <div class="panel-heading">
           <div>
-            <div class="eyebrow">CRIO / Geometric mechanism</div>
-
-            <h2 id="page-title">Obsidian Glass Shield</h2>
-
-            <p>
-              Continuous Radiant Integrity Oversight ·
-              recursive terminal utilization, connectivity-dependent
-              propagation, and geometric reconstitution.
-            </p>
+            <span class="eyebrow">Continuous Radiant Integrity Oversight</span>
+            <h2>Obsidian Glass Shield</h2>
           </div>
-
-          <div class="version">PREVIEW / 0.2.0</div>
+          <span class="phase-tag" id="phaseTag">BASELINE</span>
         </div>
 
-        <!-- GEOMETRIC STAGE -->
-        <section
-          class="stage"
-          aria-label="Interactive CRIO geometric preview"
-        >
+        <div class="substrate-visual">
+          <svg id="crioGeometry" viewBox="0 0 800 500"
+               role="img" aria-label="Interactive CRIO honeycomb geometry">
+            <defs>
+              <linearGradient id="shieldGlass" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#a88a4c" stop-opacity=".12"/>
+                <stop offset=".5" stop-color="#101719" stop-opacity=".12"/>
+                <stop offset="1" stop-color="#75aeb0" stop-opacity=".04"/>
+              </linearGradient>
+              <filter id="goldGlow" x="-100%" y="-100%" width="300%" height="300%">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
 
-          <div class="stage-head">
-            <div>
-              <div class="stage-label">
-                Dual-magnification Nexus · axial reference
-              </div>
+            <path id="shieldBoundary"
+              fill="url(#shieldGlass)"
+              stroke="#929b9b"
+              stroke-opacity=".55"
+              stroke-width="1.5"/>
 
-              <div class="micro">
-                Static geometry / temporal parallax
-              </div>
-            </div>
+            <g id="geometryEdges"></g>
+            <g id="geometryEchoes"></g>
+            <g id="geometryCells"></g>
+            <g id="geometryTerminals"></g>
+            <g id="geometryRipples"></g>
+            <g id="geometryDock"></g>
 
-            <div
-              class="stage-state"
-              id="stageState"
-              aria-live="polite"
-            >
-              ● Preview initialized · simulated
-            </div>
-          </div>
-
-          <div class="geometry">
-
-            <svg
-              viewBox="0 0 640 480"
-              role="img"
-              aria-labelledby="svgTitle svgDesc"
-            >
-
-              <title id="svgTitle">
-                CRIO AEIOU axial honeycomb geometry
-              </title>
-
-              <desc id="svgDesc">
-                Five circumferential AEIOU terminals surround
-                a centric I accumulation reference inside a
-                transparent obsidian shield. Honeycomb cells
-                and red fork pathways show geometric relationships.
-              </desc>
-
-              <defs>
-                <linearGradient
-                  id="glass"
-                  x1="0" y1="0" x2="1" y2="1"
-                >
-                  <stop offset="0"
-                    stop-color="#8da09b"
-                    stop-opacity=".12"/>
-                  <stop offset=".5"
-                    stop-color="#263438"
-                    stop-opacity=".02"/>
-                  <stop offset="1"
-                    stop-color="#b8c6be"
-                    stop-opacity=".09"/>
-                </linearGradient>
-
-                <radialGradient id="void">
-                  <stop offset="0"
-                    stop-color="#202a2d"
-                    stop-opacity=".45"/>
-                  <stop offset="1"
-                    stop-color="#080c0e"
-                    stop-opacity=".05"/>
-                </radialGradient>
-
-                <filter id="soft">
-                  <feGaussianBlur stdDeviation="5"/>
-                </filter>
-              </defs>
-
-              <!-- OBSIDIAN SHIELD -->
-              <path
-                class="shield"
-                d="M320 18
-                   C450 18 570 102 594 235
-                   C570 365 450 452 320 462
-                   C190 452 70 365 46 235
-                   C70 102 190 18 320 18Z"
-                fill="url(#glass)"
-              />
-
-              <path
-                class="shield-inner"
-                d="M320 39
-                   C438 39 548 116 570 235
-                   C548 351 438 430 320 441
-                   C202 430 92 351 70 235
-                   C92 116 202 39 320 39Z"
-              />
-
-              <ellipse
-                cx="320"
-                cy="238"
-                rx="222"
-                ry="166"
-                fill="url(#void)"
-              />
-
-              <!-- AXIAL REFERENCES -->
-              <path
-                class="axis"
-                d="
-                  M320 77 L320 404
-                  M115 235 L525 235
-                  M173 105 L467 365
-                  M467 105 L173 365
-                "
-              />
-
-              <!-- HONEYCOMB NEXUS -->
-              <g id="honeycomb">
-
-                <path class="honey"
-                  d="M320 145 l39 22 v45 l-39 22 -39-22 v-45Z"/>
-
-                <path class="honey"
-                  d="M242 190 l39 22 v45 l-39 22 -39-22 v-45Z"/>
-
-                <path class="honey"
-                  d="M398 190 l39 22 v45 l-39 22 -39-22 v-45Z"/>
-
-                <path class="honey"
-                  d="M281 257 l39 22 v45 l-39 22 -39-22 v-45Z"/>
-
-                <path class="honey"
-                  d="M359 257 l39 22 v45 l-39 22 -39-22 v-45Z"/>
-
-                <path class="honey"
-                  d="M203 257 l39 22 v45 l-39 22 -39-22 v-45Z"/>
-
-                <path class="honey"
-                  d="M437 257 l39 22 v45 l-39 22 -39-22 v-45Z"/>
-
-                <path class="honey"
-                  d="M320 324 l39 22 v45 l-39 22 -39-22 v-45Z"/>
-
-              </g>
-
-              <!-- NEXUS CONNECTIONS -->
-              <g id="nexusLinks">
-
-                <path
-                  class="nexus flow"
-                  d="
-                    M320 91 L320 168
-                    L242 212 L203 280
-                    M320 168 L398 212 L437 280
-                    M242 235 L281 279
-                    L320 347 L359 279 L398 235
-                  "
-                />
-
-                <path
-                  class="nexus"
-                  d="
-                    M165 113 L242 212
-                    L320 168 L398 212 L475 113
-                    M165 357 L242 302
-                    L320 347 L398 302 L475 357
-                  "
-                />
-
-              </g>
-
-              <!-- RED FORK DISTURBANCE PATHWAY -->
-              <g id="redFork" class="fork">
-
-                <path
-                  d="
-                    M320 238 L320 284
-                    L280 307
-                    M320 284 L360 307
-                    M320 284 L320 350
-                  "
-                />
-
-                <path
-                  d="
-                    M280 307 L258 332
-                    M360 307 L382 332
-                    M320 350 L302 373
-                    M320 350 L338 373
-                  "
-                />
-
-              </g>
-
-              <!-- NEXUS RIPPLE -->
-              <circle
-                class="ripple run"
-                cx="320" cy="238" r="58"
-              />
-
-              <circle
-                class="ripple"
-                cx="320" cy="238" r="82"
-              />
-
-              <!-- CENTRAL REFERENCE -->
-              <circle
-                class="center-core"
-                cx="320" cy="238" r="31"
-              />
-
-              <text
-                class="center-text"
-                x="320" y="239"
-              >I</text>
-
-              <text
-                class="orbit-label"
-                x="320" y="282"
-              >CENTRIC ACCUMULATION</text>
-
-              <!-- AEIOU TERMINALS -->
-              <g
-                class="node selected"
-                data-node="A"
-                tabindex="0"
-                role="button"
-                aria-pressed="true"
-                aria-label="Select A Atomicity"
-                transform="translate(453 113)"
-              >
-                <circle class="halo" r="24"/>
-                <circle class="core" r="15"/>
-                <text y="1">A</text>
-              </g>
-
-              <g
-                class="node"
-                data-node="E"
-                tabindex="0"
-                role="button"
-                aria-pressed="false"
-                aria-label="Select E Efficiency"
-                transform="translate(475 357)"
-              >
-                <circle class="halo" r="24"/>
-                <circle class="core" r="15"/>
-                <text y="1">E</text>
-              </g>
-
-              <g
-                class="node"
-                data-node="I"
-                tabindex="0"
-                role="button"
-                aria-pressed="false"
-                aria-label="Select I Integration"
-                transform="translate(320 404)"
-              >
-                <circle class="halo" r="24"/>
-                <circle class="core" r="15"/>
-                <text y="1">I</text>
-              </g>
-
-              <g
-                class="node"
-                data-node="O"
-                tabindex="0"
-                role="button"
-                aria-pressed="false"
-                aria-label="Select O Orbital"
-                transform="translate(165 357)"
-              >
-                <circle class="halo" r="24"/>
-                <circle class="core" r="15"/>
-                <text y="1">O</text>
-              </g>
-
-              <g
-                class="node"
-                data-node="U"
-                tabindex="0"
-                role="button"
-                aria-pressed="false"
-                aria-label="Select U Understanding"
-                transform="translate(187 113)"
-              >
-                <circle class="halo" r="24"/>
-                <circle class="core" r="15"/>
-                <text y="1">U</text>
-              </g>
-
-              <!-- TERMINAL LABELS -->
-              <text class="orbit-label" x="453" y="82">
-                01 / ATOMICITY
-              </text>
-
-              <text class="orbit-label" x="475" y="390">
-                02 / EFFICIENCY
-              </text>
-
-              <text class="orbit-label" x="320" y="440">
-                03 / INTEGRATION
-              </text>
-
-              <text class="orbit-label" x="165" y="390">
-                04 / ORBITAL
-              </text>
-
-              <text class="orbit-label" x="187" y="82">
-                05 / UNDERSTANDING
-              </text>
-
-            </svg>
-          </div>
-
-          <div class="stage-foot">
-            GEOMETRY IS THE MECHANISM ·
-            ILLUMINATION IS ITS VISUAL LANGUAGE
-          </div>
-
-          <!-- EMERGENT CONTROL DOCK -->
-          <div
-            class="dock"
-            id="controlDock"
-            aria-label="Emergent control dock"
-            aria-live="polite"
-          >
-            <span>A</span>
-            <span>E</span>
-            <span>I</span>
-            <span>O</span>
-            <span>U</span>
-          </div>
-
-        </section>
-
-        <!-- INTERACTION CONTROLS -->
-        <div class="controls" aria-label="Preview controls">
-
-          <button
-            class="control-btn"
-            id="activateBtn"
-          >
-            Activate terminal
-          </button>
-
-          <button
-            class="control-btn danger"
-            id="disturbBtn"
-          >
-            Simulate disturbance
-          </button>
-
-          <button
-            class="control-btn quiet"
-            id="resolveBtn"
-          >
-            Propose resolution
-          </button>
-
-          <button
-            class="control-btn quiet"
-            id="verifyBtn"
-            disabled
-          >
-            Verify resolution
-          </button>
-
-          <button
-            class="control-btn quiet"
-            id="resetBtn"
-          >
-            Reset geometry
-          </button>
-
-          <span
-            class="readout"
-            id="sequenceReadout"
-            aria-live="polite"
-          >
-            SEQUENCE 000 · OPEN 00 · NO OPEN DISCREPANCY
-          </span>
-
+            <circle cx="400" cy="250" r="38" class="geometry-core"/>
+            <text x="400" y="247" class="core-label">CRIO</text>
+            <text x="400" y="265" class="core-sub">NEXUS</text>
+          </svg>
         </div>
 
+        <div class="stage-readout">
+          <span>Topology <strong id="topologyValue">—</strong></span>
+          <span>Sequence <strong id="sequenceValue">—</strong></span>
+          <span>Provenance <strong id="provenanceValue">—</strong></span>
+        </div>
+
+        <div class="button-row">
+          <button class="btn btn-primary" id="activateBtn">Run terminal sequence</button>
+          <button class="btn" id="resetBtn">Reset geometry</button>
+          <button class="btn btn-danger" id="disturbBtn">Record disturbance</button>
+        </div>
       </section>
 
-      <!-- RIGHT STATUS PANEL -->
-      <aside
-        class="rail right-rail"
-        aria-label="CRIO status and legend"
-      >
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Terminal utilization</h2>
+          <span class="eyebrow">AEIOU</span>
+        </div>
+        <div class="terminal-grid" id="terminalGrid">
+          <button class="terminal-btn selected" data-terminal="A"><strong>A</strong><small>Atomicity</small></button>
+          <button class="terminal-btn" data-terminal="E"><strong>E</strong><small>Efficiency</small></button>
+          <button class="terminal-btn" data-terminal="I"><strong>I</strong><small>Integration</small></button>
+          <button class="terminal-btn" data-terminal="O"><strong>O</strong><small>Orbital</small></button>
+          <button class="terminal-btn" data-terminal="U"><strong>U</strong><small>Understanding</small></button>
+        </div>
+        <p id="terminalDescription" class="muted-copy">Terminal A selected.</p>
+      </section>
 
-        <section>
-          <h2 class="rail-title">Radiant oversight</h2>
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Independent evaluation</h2>
+          <span class="eyebrow">Four mandatory dimensions</span>
+        </div>
 
-          <div class="legend">
+        <p class="notice">
+          Propagation requires all four dimensions to PASS and each to contain
+          an evidence reference. User-entered references are not independently authenticated.
+        </p>
 
-            <div class="legend-row">
-              <i class="swatch"></i>
-              <div>
-                Golden Sight
-                <small>Terminal qualification / alignment</small>
-              </div>
-            </div>
-
-            <div class="legend-row">
-              <i class="swatch green"></i>
-              <div>
-                Qualified state
-                <small>Qualified preview state</small>
-              </div>
-            </div>
-
-            <div class="legend-row">
-              <i class="swatch cyan"></i>
-              <div>
-                Nexus propagation
-                <small>Connectivity-dependent pathway</small>
-              </div>
-            </div>
-
-            <div class="legend-row">
-              <i class="swatch red"></i>
-              <div>
-                Red Fork
-                <small>Simulated disturbance pathway</small>
-              </div>
-            </div>
-
-            <div class="legend-row">
-              <i class="swatch glass"></i>
-              <div>
-                Obsidian envelope
-                <small>Continuous geometric containment</small>
-              </div>
-            </div>
-
-          </div>
-        </section>
-
-        <div class="rail-rule"></div>
-
-        <section>
-          <h2 class="rail-title">Selected terminal</h2>
-
-          <div class="readout-box">
-            <label>Identity / determinant</label>
-            <strong id="selectedName">A · Atomicity</strong>
-            <p id="selectedDetail">
-              Object identity, schema validation, invariant evaluation,
-              and recursive preservation.
-            </p>
+        <div class="evaluation-grid">
+          <div class="dimension">
+            <label for="continuityStatus">Continuity</label>
+            <select id="continuityStatus" data-dimension="continuity">
+              <option>NOT_EVALUATED</option>
+              <option>INDETERMINATE</option>
+              <option>PASS</option>
+              <option>FAIL</option>
+            </select>
+            <input id="continuityEvidence" data-evidence="continuity" placeholder="Evidence reference">
           </div>
 
-          <div class="readout-box">
-            <label>Structural correspondence</label>
-            <strong id="connectivityValue">
-              Preview · 5/5
-            </strong>
-            <div class="bar">
-              <i id="connectivityBar"></i>
-            </div>
-            <p>
-              Preview connectivity state; not a physical
-              hardware measurement.
-            </p>
+          <div class="dimension">
+            <label for="temporalStatus">Temporal</label>
+            <select id="temporalStatus" data-dimension="temporal">
+              <option>NOT_EVALUATED</option>
+              <option>INDETERMINATE</option>
+              <option>PASS</option>
+              <option>FAIL</option>
+            </select>
+            <input id="temporalEvidence" data-evidence="temporal" placeholder="Evidence reference">
           </div>
 
-          <div class="readout-box">
-            <label>Disturbance record</label>
-            <strong id="disturbanceValue">
-              None recorded
-            </strong>
-            <p id="disturbanceDetail">
-              No simulated discrepancy is active.
-            </p>
+          <div class="dimension">
+            <label for="structuralStatus">Structural</label>
+            <select id="structuralStatus" data-dimension="structural">
+              <option>NOT_EVALUATED</option>
+              <option>INDETERMINATE</option>
+              <option>PASS</option>
+              <option>FAIL</option>
+            </select>
+            <input id="structuralEvidence" data-evidence="structural" placeholder="Evidence reference">
           </div>
 
-        </section>
-      </aside>
+          <div class="dimension">
+            <label for="epistemicStatus">Epistemic</label>
+            <select id="epistemicStatus" data-dimension="epistemic">
+              <option>NOT_EVALUATED</option>
+              <option>INDETERMINATE</option>
+              <option>PASS</option>
+              <option>FAIL</option>
+            </select>
+            <input id="epistemicEvidence" data-evidence="epistemic" placeholder="Evidence reference">
+          </div>
+        </div>
 
-    </main>
+        <div class="button-row">
+          <button class="btn btn-primary" id="evaluateBtn">Evaluate eligibility</button>
+          <button class="btn" id="reconstructBtn">Create reconstruction</button>
+          <button class="btn" id="clearEvaluationBtn">Clear evaluation</button>
+        </div>
+        <div id="eligibilityMessage" class="notice warning">
+          Propagation is currently ineligible.
+        </div>
+      </section>
+    </section>
 
-    <!-- FOOTER -->
-    <footer class="footer">
-      <span>CMG / CRIO · GEOMETRIC MECHANISM PREVIEW</span>
+    <aside class="right-column">
 
-      <span class="notice">
-        Illustrative interaction model · diagnostic values are simulated
-      </span>
+      <section class="panel">
+        <div class="panel-heading"><h2>Oversight surface</h2></div>
+        <div class="metric"><span>Terminal</span><strong id="selectedTerminal">A</strong></div>
+        <div class="metric"><span>Lifecycle</span><strong id="lifecycleValue">IDENTIFIED</strong></div>
+        <div class="metric"><span>Evaluation</span><strong id="evaluationValue">NOT EVALUATED</strong></div>
+        <div class="metric"><span>Propagation</span><strong id="propagationValue">BLOCKED</strong></div>
+        <div class="metric"><span>Disturbances</span><strong id="disturbanceValue">0</strong></div>
+        <div class="metric"><span>Events</span><strong id="eventCount">0</strong></div>
+      </section>
 
-      <span>+1HP · EVIDENCE BUILDS TRUST</span>
-    </footer>
+      <section class="panel">
+        <div class="panel-heading"><h2>Red Fork sequence</h2></div>
+        <p class="notice danger">
+          Unresolved discrepancies remain visible after terminal execution.
+          Animation cannot resolve a disturbance.
+        </p>
+        <div id="disturbanceList" class="record-list">
+          <p class="muted-copy">No records in this session.</p>
+        </div>
+      </section>
 
-  </div>
+      <section class="panel">
+        <div class="panel-heading"><h2>Event provenance</h2></div>
+        <div id="eventList" class="event-list">
+          <p class="muted-copy">Session initialized.</p>
+        </div>
+      </section>
+    </aside>
+  </main>
 
-  <!-- JAVASCRIPT MODULE ENTRY -->
-  <script
-    type="module"
-    src="assets/js/main.js"
-  ></script>
-
+  <footer class="footer">
+    <span>CMG · CRIO v0.4 · +1HP</span>
+    <span>Geometry makes the mechanism observable. Evaluation determines whether conditions are satisfied.</span>
+  </footer>
+</div>
 </body>
 </html>
