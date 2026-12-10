@@ -263,4 +263,4 @@ export function validateCRIORegistry() {
     valid: errors.length === 0,
     errors
   };
-}
+      }
