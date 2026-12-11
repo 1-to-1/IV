@@ -513,21 +513,250 @@ function bindNavigation() {
     .querySelectorAll(".nav-item")
     .forEach(button => {
       button.addEventListener("click", () => {
-        document
-          .querySelectorAll(".nav-item")
-          .forEach(item => {
-            item.classList.remove("active");
-          });
-
-        button.classList.add("active");
-
-        appendEvent(state, "DIRECTORY_SELECTED", {
-          view: button.dataset.view
-        });
-
-        refresh();
+        showView(button.dataset.view);
       });
     });
+
+  document
+    .querySelectorAll("[data-go]")
+    .forEach(button => {
+      button.addEventListener("click", () => {
+        showView(button.dataset.go);
+      });
+    });
+}
+
+const PUBLIC_VIEWS = Object.freeze([
+  "mission",
+  "initiatives",
+  "efforts",
+  "codex",
+  "involved",
+  "profile",
+  "inbox"
+]);
+
+function showView(viewName) {
+  const requestedView =
+    PUBLIC_VIEWS.includes(viewName) ||
+    viewName === "operational"
+      ? viewName
+      : "mission";
+
+  document
+    .querySelectorAll(".directory-view")
+    .forEach(viewElement => {
+      viewElement.classList.toggle(
+        "active",
+        viewElement.id === `view-${requestedView}`
+      );
+    });
+
+  document
+    .querySelectorAll(".nav-item")
+    .forEach(button => {
+      button.classList.toggle(
+        "active",
+        button.dataset.view === requestedView
+      );
+    });
+
+  const rightColumn =
+    document.querySelector(".right-column");
+  const layout =
+    document.querySelector(".layout");
+
+  if (layout) {
+    layout.classList.toggle(
+      "public-view",
+      requestedView !== "operational"
+    );
+  }
+
+  if (rightColumn) {
+    rightColumn.hidden =
+      requestedView !== "operational";
+  }
+
+  appendEvent(state, "DIRECTORY_SELECTED", {
+    view: requestedView
+  });
+
+  refresh();
+
+  history.replaceState(
+    null,
+    "",
+    `#${requestedView}`
+  );
+
+  if (requestedView === "inbox") {
+    loadInbox();
+  }
+}
+
+function escapePublicText(value) {
+  return String(value ?? "").replace(
+    /[&<>"']/g,
+    character => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[character]
+  );
+}
+
+async function loadInbox() {
+  const inboxList =
+    document.getElementById("inboxList");
+
+  if (!inboxList) {
+    return;
+  }
+
+  inboxList.innerHTML =
+    '<article class="panel"><p class="muted-copy">Loading public messages…</p></article>';
+
+  try {
+    const response =
+      await fetch("/api/public-messages");
+
+    if (!response.ok) {
+      throw new Error(
+        "The public inbox service is not configured."
+      );
+    }
+
+    const data = await response.json();
+    const messages = data.messages || [];
+
+    inboxList.innerHTML = messages.length
+      ? messages.map(message => `
+          <article class="panel inbox-card">
+            <div class="inbox-meta">
+              ${escapePublicText(message.public_id)} ·
+              ${escapePublicText(
+                new Date(message.created_at).toLocaleString()
+              )}
+            </div>
+            <h3>${escapePublicText(message.subject)}</h3>
+            <p>${escapePublicText(message.message)}</p>
+          </article>
+        `).join("")
+      : '<article class="panel"><p class="muted-copy">No approved public messages are currently available.</p></article>';
+
+  } catch (error) {
+    inboxList.innerHTML =
+      `<article class="panel"><p class="muted-copy">${escapePublicText(error.message)}</p></article>`;
+  }
+}
+
+function bindPublicViews() {
+  const documentSearch =
+    document.getElementById("documentSearch");
+
+  if (documentSearch) {
+    documentSearch.addEventListener("input", event => {
+      const query =
+        event.target.value.trim().toLowerCase();
+
+      document
+        .querySelectorAll("#documentTable tbody tr")
+        .forEach(row => {
+          row.hidden =
+            !row.textContent.toLowerCase().includes(query);
+        });
+    });
+  }
+
+  const printDocuments =
+    document.getElementById("printDocuments");
+
+  if (printDocuments) {
+    printDocuments.addEventListener(
+      "click",
+      () => window.print()
+    );
+  }
+
+  const refreshInbox =
+    document.getElementById("refreshInbox");
+
+  if (refreshInbox) {
+    refreshInbox.addEventListener(
+      "click",
+      loadInbox
+    );
+  }
+
+  const submissionForm =
+    document.getElementById("submissionForm");
+
+  if (submissionForm) {
+    submissionForm.addEventListener(
+      "submit",
+      async event => {
+        event.preventDefault();
+
+        const result =
+          document.getElementById("submissionResult");
+
+        if (!result) {
+          return;
+        }
+
+        result.textContent = "Submitting…";
+
+        const payload = {
+          name: document
+            .getElementById("senderName")
+            .value.trim(),
+          email: document
+            .getElementById("senderEmail")
+            .value.trim(),
+          subject: document
+            .getElementById("submissionSubject")
+            .value.trim(),
+          message: document
+            .getElementById("submissionMessage")
+            .value.trim(),
+          consent: document
+            .getElementById("submissionConsent")
+            .checked
+        };
+
+        try {
+          const response =
+            await fetch("/api/submit", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify(payload)
+            });
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            throw new Error(
+              data.error || "Submission failed."
+            );
+          }
+
+          result.textContent =
+            `Received. Reference: ${data.public_id}. Messages are reviewed before public display.`;
+
+          submissionForm.reset();
+
+        } catch (error) {
+          result.textContent =
+            `Submission service unavailable: ${error.message}`;
+        }
+      }
+    );
+  }
 }
 
 /* =========================================================
@@ -556,6 +785,7 @@ function bindEvents() {
 
   bindTerminalControls();
   bindNavigation();
+  bindPublicViews();
 }
 
 /* =========================================================
@@ -569,6 +799,12 @@ function initialize() {
     bindEvents();
 
     select("A");
+
+    const initialView =
+      window.location.hash.slice(1) ||
+      "mission";
+
+    showView(initialView);
 
     appendEvent(state, "SESSION_INITIALIZED", {
       version: CONFIG.version,

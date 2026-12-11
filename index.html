@@ -42,12 +42,14 @@
     <aside class="rail left-rail">
       <h2 class="rail-title">Directory / CMG</h2>
       <nav class="nav-list" aria-label="CMG directory">
-        <button class="nav-item active" data-view="Mission">I · Mission</button>
-        <button class="nav-item" data-view="Initiatives">II · Initiatives</button>
-        <button class="nav-item" data-view="Efforts">III · Efforts</button>
-        <button class="nav-item" data-view="Operational">IV · Operational</button>
-        <button class="nav-item" data-view="Index / Codex">Index / Codex</button>
-        <button class="nav-item" data-view="Get Involved">Get Involved</button>
+        <button class="nav-item active" data-view="mission">I · Mission</button>
+        <button class="nav-item" data-view="initiatives">II · Initiatives</button>
+        <button class="nav-item" data-view="efforts">III · Efforts</button>
+        <button class="nav-item" data-view="operational">IV · Operational</button>
+        <button class="nav-item" data-view="codex">Index / Codex</button>
+        <button class="nav-item" data-view="involved">Get Involved</button>
+        <button class="nav-item" data-view="profile">Profile</button>
+        <button class="nav-item" data-view="inbox">Public Inbox</button>
       </nav>
 
       <div class="rail-bottom">
@@ -67,6 +69,179 @@
 
     <section class="main-column">
 
+      <section class="directory-view active" id="view-mission">
+        <section class="panel public-hero">
+          <div>
+            <span class="eyebrow">Community Modernization Grid</span>
+            <h2>Evidence builds trust.<br><span>Clarity enables action.</span></h2>
+            <p>
+              A public framework for humanitarian initiatives, documentary provenance,
+              accountable participation, and observable operational systems.
+            </p>
+            <button class="btn btn-primary" data-go="initiatives">Explore initiatives</button>
+          </div>
+          <div class="public-sigil" aria-hidden="true">
+            <span>+1HP</span>
+            <small>GROUNDZERO</small>
+          </div>
+        </section>
+        <div class="public-card-grid">
+          <article class="panel public-card">
+            <span class="eyebrow">Principle 01</span>
+            <h3>Evidence</h3>
+            <p>Distinguish source records, observations, hypotheses, and conclusions.</p>
+          </article>
+          <article class="panel public-card">
+            <span class="eyebrow">Principle 02</span>
+            <h3>Ethics</h3>
+            <p>Make participation, handling, and accountability expectations clear.</p>
+          </article>
+          <article class="panel public-card">
+            <span class="eyebrow">Principle 03</span>
+            <h3>Epistemics</h3>
+            <p>Preserve uncertainty, interpretation, and provenance across records.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="directory-view" id="view-initiatives">
+        <div class="section-heading">
+          <span class="eyebrow">Directory / II</span>
+          <h2>Initiatives</h2>
+          <p>Approved areas of work and implementation records.</p>
+        </div>
+        <div class="public-card-grid">
+          <article class="panel public-card">
+            <span class="eyebrow">Framework</span>
+            <h3>Institutional Accountability</h3>
+            <p>Documentary traceability, review processes, and accountable operational relationships.</p>
+            <small>INIT-001 · PROPOSED</small>
+          </article>
+          <article class="panel public-card">
+            <span class="eyebrow">Infrastructure</span>
+            <h3>Community Modernization</h3>
+            <p>Accessible systems and modular infrastructure for public participation.</p>
+            <small>INIT-002 · PROPOSED</small>
+          </article>
+          <article class="panel public-card">
+            <span class="eyebrow">Research</span>
+            <h3>Epistemic Articulacy</h3>
+            <p>Terminology and classification practices that preserve evidentiary distinctions.</p>
+            <small>INIT-003 · PROPOSED</small>
+          </article>
+        </div>
+      </section>
+
+      <section class="directory-view" id="view-efforts">
+        <div class="section-heading">
+          <span class="eyebrow">Directory / III</span>
+          <h2>Efforts</h2>
+          <p>Active workstreams and dated progress records.</p>
+        </div>
+        <div class="panel public-table">
+          <table>
+            <thead><tr><th>Effort ID</th><th>Workstream</th><th>Status</th><th>Record type</th></tr></thead>
+            <tbody>
+              <tr><td>EFF-001</td><td>CMG public interface</td><td><span class="status-green">IN DEVELOPMENT</span></td><td>Implementation</td></tr>
+              <tr><td>EFF-002</td><td>CRIO architecture</td><td><span class="status-gold">PROTOTYPE</span></td><td>Operational system</td></tr>
+              <tr><td>EFF-003</td><td>Document registry</td><td><span class="status-muted">PLANNED</span></td><td>Records</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="directory-view" id="view-codex">
+        <div class="section-heading">
+          <span class="eyebrow">Index / Codex</span>
+          <h2>Document catalogue</h2>
+          <p>Search the public registry and print or save the catalogue.</p>
+        </div>
+        <div class="public-toolbar">
+          <input id="documentSearch" type="search" placeholder="Search document ID or title" aria-label="Search documents">
+          <button class="btn" id="printDocuments">Print / Save PDF</button>
+        </div>
+        <div class="panel public-table">
+          <table id="documentTable">
+            <thead><tr><th>Document ID</th><th>Title</th><th>Version</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>GZ-CMG-001</td><td>Community Modernization Grid — Foundation</td><td>0.1</td><td>Draft</td></tr>
+              <tr><td>GZ-CRIO-001</td><td>Continuous Radiant Integrity Oversight</td><td>0.5</td><td>Prototype</td></tr>
+              <tr><td>GZ-REG-001</td><td>Document Registry Specification</td><td>0.1</td><td>Draft</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="directory-view" id="view-involved">
+        <div class="section-heading">
+          <span class="eyebrow">Get Involved</span>
+          <h2>Public correspondence</h2>
+          <p>Submit a public project message. Do not include sensitive personal, financial, or medical information.</p>
+        </div>
+        <section class="panel public-form">
+          <form id="submissionForm">
+            <label for="senderName">Display name <span>(optional)</span></label>
+            <input id="senderName" name="name" maxlength="80" autocomplete="name">
+            <label for="senderEmail">Reply email <span>(optional)</span></label>
+            <input id="senderEmail" name="email" type="email" maxlength="254" autocomplete="email">
+            <label for="submissionSubject">Subject</label>
+            <input id="submissionSubject" name="subject" required maxlength="120">
+            <label for="submissionMessage">Message</label>
+            <textarea id="submissionMessage" name="message" required maxlength="2000" rows="7"></textarea>
+            <label class="consent">
+              <input id="submissionConsent" name="consent" type="checkbox" required>
+              I understand the submission may be reviewed and published only when approved.
+            </label>
+            <button class="btn btn-primary" type="submit">Submit message</button>
+            <p id="submissionResult" class="muted-copy" role="status"></p>
+          </form>
+        </section>
+      </section>
+
+      <section class="directory-view" id="view-profile">
+        <div class="section-heading">
+          <span class="eyebrow">Profile</span>
+          <h2>Public project identity</h2>
+        </div>
+        <div class="profile-layout">
+          <section class="panel profile-card">
+            <div class="public-profile-mark">+1HP</div>
+            <span class="eyebrow">Jonathan Edward Bower</span>
+            <h3>Humanitarian Project · GROUNDZERO</h3>
+            <p>Community Modernization Grid project profile.</p>
+            <div class="profile-links">
+              <a href="https://github.com/Project-1HP" target="_blank" rel="noreferrer">GitHub ↗</a>
+              <a href="https://linktr.ee/1HP_Project" target="_blank" rel="noreferrer">Project links ↗</a>
+            </div>
+          </section>
+          <section class="panel profile-card">
+            <span class="eyebrow">Biography</span>
+            <p>
+              GROUNDZERO +1HP is a developing humanitarian project focused on institutional
+              accountability, documentary provenance, accessible communication, cybersecurity
+              integrity, and community modernization.
+            </p>
+            <p class="muted-copy">Biography and registry details remain subject to publication review.</p>
+          </section>
+        </div>
+      </section>
+
+      <section class="directory-view" id="view-inbox">
+        <div class="section-heading">
+          <span class="eyebrow">Public Correspondence</span>
+          <h2>Destination feed</h2>
+          <p>Only correspondence approved for public publication appears here.</p>
+        </div>
+        <div class="public-toolbar">
+          <span class="eyebrow">Public message feed</span>
+          <button class="btn" id="refreshInbox">Refresh inbox</button>
+        </div>
+        <div id="inboxList" class="inbox-list">
+          <article class="panel"><p class="muted-copy">Loading approved messages…</p></article>
+        </div>
+      </section>
+
+      <section class="directory-view" id="view-operational">
       <section class="panel stage-panel">
         <div class="panel-heading">
           <div>
@@ -262,6 +437,7 @@
         <div id="eligibilityMessage" class="notice warning">
           Propagation is currently ineligible.
         </div>
+      </section>
       </section>
     </section>
 
